@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">Nhật ký trực tiếp</string>
+    <string name="log_live">Trực tiếp · %1$d sự kiện · %2$d bị chặn</string>
+    <string name="log_paused">Tạm dừng · %1$d sự kiện · %2$d bị chặn</string>
+    <string name="log_filter_all">Tất cả</string>
+    <string name="log_filter_blocked">Đã chặn</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">Kết nối</string>
+    <string name="log_blocked">Đã chặn</string>
+    <string name="log_empty_title">Hiện đang yên ắng</string>
+    <string name="log_empty_body">Bật NetSentry và mọi kết nối sẽ hiện ở đây ngay khi xảy ra.</string>
+    <string name="log_filtered_title">Chưa có gì</string>
+    <string name="log_filtered_body">Không có sự kiện gần đây nào khớp bộ lọc này.</string>
+    <string name="rule_default">Mặc định</string>
+    <string name="rule_allow_here">Cho phép với ứng dụng này</string>
+    <string name="rule_block_here">Chặn với ứng dụng này</string>
+    <string name="rule_allow_everywhere">Cho phép mọi nơi</string>
+    <string name="rule_block_everywhere">Chặn mọi nơi</string>
+    <string name="log_export">Xuất lịch sử ra CSV</string>
+    <string name="log_export_share">Chia sẻ bản sao</string>
+    <string name="log_export_save">Lưu vào thiết bị</string>
+    <string name="log_export_busy">Đang chuẩn bị tệp</string>
+    <string name="log_export_failed">Không lưu được tệp</string>
+    <plurals name="log_exported">
+        <item quantity="other">Đã lưu %1$d dòng</item>
+    </plurals>
+</resources>

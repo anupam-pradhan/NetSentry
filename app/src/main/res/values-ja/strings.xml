@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">ホーム</string>
+    <string name="tab_apps">アプリ</string>
+    <string name="tab_map">マップ</string>
+    <string name="tab_log">ログ</string>
+    <string name="tab_settings">設定</string>
+    <string name="uid_unknown">不明またはシステム</string>
+    <string name="uid_system">Android システム</string>
+    <string name="onb_local_title">*スマホの中*で動くファイアウォール</string>
+    <string name="onb_local_body">NetSentry は Android の VPN 枠を使い、アプリの通信を一つずつ確認します。ローカル VPN なので、通信が当社のサーバーに送られることはありません。そもそもサーバーがありません。</string>
+    <string name="onb_private_title">データは*一切*外に出ません</string>
+    <string name="onb_private_body">アカウント不要、分析なし、クラウドなし。通信内容が当社に送られたり広告に使われたりすることはありません。ダウンロードするのは選んだブロックリストだけで、オフにもできます。</string>
+    <string name="onb_tls_title">*どこへ*かだけ、中身は見ません</string>
+    <string name="onb_tls_body">NetSentry が読むのは graph.facebook.com のような接続先だけ。HTTPS は復号しないので、メッセージやパスワードは守られたままです。</string>
+    <string name="onb_vpn_title">*ローカル VPN* を許可</string>
+    <string name="onb_vpn_body">確認は一度だけです。VPN アプリは同時に一つしか動かせないため、NetSentry は他の VPN と併用できません。</string>
+    <string name="onb_notif_title">*控えめな*通知を一つだけ</string>
+    <string name="onb_notif_body">NetSentry の動作中は Android の仕様で通知が必要です。ブロック状況と停止ボタンが表示されます。</string>
+    <string name="onb_battery_title">NetSentry を*動かし続ける*</string>
+    <string name="onb_battery_body">%1$s など一部のスマホは、電池節約のためにバックグラウンドのアプリを止めます。アプリ情報で「バッテリー」を開き「制限なし」を選ぶと、保護が勝手にオフになりません。</string>
+    <string name="onb_next">続ける</string>
+    <string name="onb_skip">スキップ</string>
+    <string name="onb_vpn_action">VPN を許可</string>
+    <string name="onb_notif_action">通知を許可</string>
+    <string name="onb_battery_action">アプリ情報を開く</string>
+    <string name="onb_not_now">後で</string>
+    <string name="onb_finish">完了</string>
+    <string name="onb_permission_step">ステップ %1$d / %2$d</string>
+    <string name="onb_progress">ページ %1$d / %2$d</string>
+    <string name="widget_label">NetSentry 保護</string>
+    <string name="widget_description">保護のオン/オフと、今日ブロックした数。</string>
+    <string name="widget_on">保護中</string>
+    <string name="widget_off">保護オフ</string>
+    <string name="widget_turn_on">オンにする</string>
+    <string name="widget_turn_off">オフにする</string>
+    <string name="widget_blocked_label">今日のブロック</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="other">今日 %s 件ブロック</item>
+    </plurals>
+</resources>

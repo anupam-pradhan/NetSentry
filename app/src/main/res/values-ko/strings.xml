@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">홈</string>
+    <string name="tab_apps">앱</string>
+    <string name="tab_map">지도</string>
+    <string name="tab_log">로그</string>
+    <string name="tab_settings">설정</string>
+    <string name="uid_unknown">알 수 없음 또는 시스템</string>
+    <string name="uid_system">Android 시스템</string>
+    <string name="onb_local_title">*내 폰 안에서* 작동하는 방화벽</string>
+    <string name="onb_local_body">NetSentry는 Android의 VPN 슬롯을 이용해 앱이 만드는 연결을 하나하나 확인해요. 로컬 VPN이라 트래픽이 저희 서버로 가지 않아요. 애초에 서버가 없거든요.</string>
+    <string name="onb_private_title">*아무것도* 폰 밖으로 나가지 않아요</string>
+    <string name="onb_private_body">계정도, 분석도, 클라우드도 없어요. 트래픽은 저희에게 전송되거나 광고에 쓰이지 않아요. 다운로드하는 건 직접 고른 차단 목록뿐이고, 이것도 끌 수 있어요.</string>
+    <string name="onb_tls_title">*어디로* 가는지만, 내용은 보지 않아요</string>
+    <string name="onb_tls_body">NetSentry는 graph.facebook.com 같은 목적지만 읽어요. HTTPS는 복호화하지 않으니 메시지와 비밀번호는 안전하게 유지돼요.</string>
+    <string name="onb_vpn_title">*로컬 VPN* 허용하기</string>
+    <string name="onb_vpn_body">Android가 한 번만 물어봐요. VPN 앱은 한 번에 하나만 실행할 수 있어서 NetSentry는 다른 VPN과 함께 쓸 수 없어요.</string>
+    <string name="onb_notif_title">*조용한* 알림 하나</string>
+    <string name="onb_notif_body">NetSentry가 실행되는 동안 Android에서 알림이 필요해요. 차단된 항목과 중지 버튼이 표시돼요.</string>
+    <string name="onb_battery_title">NetSentry *계속 실행하기*</string>
+    <string name="onb_battery_body">%1$s 등 일부 폰은 배터리를 아끼려고 백그라운드 앱을 멈춰요. 앱 정보에서 배터리를 열고 제한 없음을 선택하면 보호가 몰래 꺼지지 않아요.</string>
+    <string name="onb_next">계속</string>
+    <string name="onb_skip">소개 건너뛰기</string>
+    <string name="onb_vpn_action">VPN 허용</string>
+    <string name="onb_notif_action">알림 허용</string>
+    <string name="onb_battery_action">앱 정보 열기</string>
+    <string name="onb_not_now">나중에</string>
+    <string name="onb_finish">완료</string>
+    <string name="onb_permission_step">%2$d단계 중 %1$d단계</string>
+    <string name="onb_progress">%2$d페이지 중 %1$d페이지</string>
+    <string name="widget_label">NetSentry 보호</string>
+    <string name="widget_description">보호 켜기/끄기와 오늘 차단한 항목.</string>
+    <string name="widget_on">보호 중</string>
+    <string name="widget_off">보호 꺼짐</string>
+    <string name="widget_turn_on">켜기</string>
+    <string name="widget_turn_off">끄기</string>
+    <string name="widget_blocked_label">오늘 차단</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="other">오늘 %s개 차단</item>
+    </plurals>
+</resources>

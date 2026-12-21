@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">首页</string>
+    <string name="tab_apps">应用</string>
+    <string name="tab_map">地图</string>
+    <string name="tab_log">日志</string>
+    <string name="tab_settings">设置</string>
+    <string name="uid_unknown">未知或系统</string>
+    <string name="uid_system">Android 系统</string>
+    <string name="onb_local_title">就在*你手机上*运行的防火墙</string>
+    <string name="onb_local_body">NetSentry 借用 Android 的 VPN 通道，查看应用发起的每个连接。这是本地 VPN：你的流量不会发往我们的服务器，因为我们根本没有服务器。</string>
+    <string name="onb_private_title">*任何数据*都不会离开手机</string>
+    <string name="onb_private_body">无需账号，没有统计，没有云端。你的流量不会发给我们，也不会用于广告。唯一的下载是你选择的拦截列表，而且可以关闭。</string>
+    <string name="onb_tls_title">只看*去向*，不看内容</string>
+    <string name="onb_tls_body">NetSentry 只读取目标地址，比如 graph.facebook.com。它从不解密 HTTPS，你的消息和密码始终加密。</string>
+    <string name="onb_vpn_title">允许*本地 VPN*</string>
+    <string name="onb_vpn_body">Android 只会询问一次。同一时间只能运行一个 VPN 应用，所以 NetSentry 无法与其他 VPN 同时使用。</string>
+    <string name="onb_notif_title">一条*安静的*通知</string>
+    <string name="onb_notif_body">NetSentry 运行时 Android 要求显示通知。通知会显示拦截情况，并带有停止按钮。</string>
+    <string name="onb_battery_title">让 NetSentry *保持运行*</string>
+    <string name="onb_battery_body">部分手机（包括 %1$s）会为省电而停止后台应用。在应用信息中打开电池，选择“无限制”，保护就不会悄悄关闭。</string>
+    <string name="onb_next">继续</string>
+    <string name="onb_skip">跳过介绍</string>
+    <string name="onb_vpn_action">允许 VPN</string>
+    <string name="onb_notif_action">允许通知</string>
+    <string name="onb_battery_action">打开应用信息</string>
+    <string name="onb_not_now">以后再说</string>
+    <string name="onb_finish">完成</string>
+    <string name="onb_permission_step">第 %1$d 步，共 %2$d 步</string>
+    <string name="onb_progress">第 %1$d 页，共 %2$d 页</string>
+    <string name="widget_label">NetSentry 保护</string>
+    <string name="widget_description">保护开关及今日拦截情况。</string>
+    <string name="widget_on">已保护</string>
+    <string name="widget_off">保护已关闭</string>
+    <string name="widget_turn_on">开启</string>
+    <string name="widget_turn_off">关闭</string>
+    <string name="widget_blocked_label">今日拦截</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="other">今日已拦截 %s 次</item>
+    </plurals>
+</resources>

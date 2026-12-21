@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">Trang chủ</string>
+    <string name="tab_apps">Ứng dụng</string>
+    <string name="tab_map">Bản đồ</string>
+    <string name="tab_log">Nhật ký</string>
+    <string name="tab_settings">Cài đặt</string>
+    <string name="uid_unknown">Không rõ hoặc hệ thống</string>
+    <string name="uid_system">Hệ thống Android</string>
+    <string name="onb_local_title">Tường lửa ngay trên *điện thoại của bạn*</string>
+    <string name="onb_local_body">NetSentry dùng khe VPN của Android để xem từng kết nối mà ứng dụng tạo ra. Đây là VPN cục bộ: lưu lượng của bạn không bao giờ đi đến máy chủ của chúng tôi, vì chúng tôi không có máy chủ nào.</string>
+    <string name="onb_private_title">*Không gì* rời khỏi điện thoại</string>
+    <string name="onb_private_body">Không tài khoản, không phân tích, không đám mây. Lưu lượng của bạn không bao giờ được gửi cho chúng tôi hay dùng cho quảng cáo. Chỉ tải về danh sách chặn bạn chọn, và bạn có thể tắt chúng.</string>
+    <string name="onb_tls_title">Chỉ biết *đi đâu*, không xem nội dung</string>
+    <string name="onb_tls_body">NetSentry chỉ đọc đích đến, như graph.facebook.com. Ứng dụng không bao giờ giải mã HTTPS, nên tin nhắn và mật khẩu vẫn được bảo mật.</string>
+    <string name="onb_vpn_title">Cho phép *VPN cục bộ*</string>
+    <string name="onb_vpn_body">Android chỉ hỏi một lần. Mỗi lúc chỉ chạy được một ứng dụng VPN, nên NetSentry không thể chạy cùng VPN khác.</string>
+    <string name="onb_notif_title">Một thông báo *nhẹ nhàng*</string>
+    <string name="onb_notif_body">Android yêu cầu thông báo này khi NetSentry chạy. Nó hiện những gì đã bị chặn và có nút Dừng.</string>
+    <string name="onb_battery_title">Giữ NetSentry *luôn chạy*</string>
+    <string name="onb_battery_body">Một số điện thoại, gồm cả %1$s, dừng ứng dụng nền để tiết kiệm pin. Trong Thông tin ứng dụng, mở Pin và chọn Không hạn chế để bảo vệ không tự tắt.</string>
+    <string name="onb_next">Tiếp tục</string>
+    <string name="onb_skip">Bỏ qua giới thiệu</string>
+    <string name="onb_vpn_action">Cho phép VPN</string>
+    <string name="onb_notif_action">Cho phép thông báo</string>
+    <string name="onb_battery_action">Mở thông tin ứng dụng</string>
+    <string name="onb_not_now">Để sau</string>
+    <string name="onb_finish">Hoàn tất</string>
+    <string name="onb_permission_step">Bước %1$d/%2$d</string>
+    <string name="onb_progress">Trang %1$d/%2$d</string>
+    <string name="widget_label">Bảo vệ NetSentry</string>
+    <string name="widget_description">Bật/tắt bảo vệ và số mục bị chặn hôm nay.</string>
+    <string name="widget_on">Đang bảo vệ</string>
+    <string name="widget_off">Đã tắt bảo vệ</string>
+    <string name="widget_turn_on">Bật</string>
+    <string name="widget_turn_off">Tắt</string>
+    <string name="widget_blocked_label">Đã chặn hôm nay</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="other">Hôm nay đã chặn %s</item>
+    </plurals>
+</resources>

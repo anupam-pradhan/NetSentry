@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">保護の状態</string>
+    <string name="engine_notif_title">NetSentry 動作中</string>
+    <string name="engine_notif_lockdown">ロックダウン中</string>
+    <string name="engine_notif_text">アプリの通信をこのスマホ内だけで監視しています。</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="other">NetSentry 開始から %d 件の接続をブロックしました。</item>
+    </plurals>
+    <string name="engine_notif_stop">停止</string>
+    <string name="engine_tile">保護</string>
+    <string name="engine_tile_on">オン</string>
+    <string name="engine_tile_off">オフ</string>
+    <string name="ch_new_apps">新しいアプリ</string>
+    <string name="ch_alerts">セキュリティ警告</string>
+    <string name="ch_digest">週間プライバシーレポート</string>
+    <string name="ch_caps">データ上限</string>
+    <string name="ch_focus">集中モード</string>
+    <string name="n_new_app_title">%1$s がインストールされました</string>
+    <string name="n_new_app_text">インターネットを使えます。許可する内容を選んでください。</string>
+    <string name="n_new_app_blocked_text">新しいアプリの既定設定によりブロックしました。</string>
+    <string name="n_new_app_wifi_text">新しいアプリの既定設定により Wi-Fi のみ。</string>
+    <string name="n_update_internet_title">%1$s がインターネットを使えるようになりました</string>
+    <string name="n_update_internet_text">最新のアップデートでインターネット接続が追加されました。</string>
+    <string name="a_block">ブロック</string>
+    <string name="a_allow">許可</string>
+    <string name="a_wifi_only">Wi-Fi のみ</string>
+    <string name="a_allow_30">30 分許可</string>
+    <string name="a_end_early">今すぐ終了</string>
+    <string name="a_turn_on">オンにする</string>
+    <string name="n_malware_title">危険なサイトをブロック</string>
+    <string name="n_malware_text">%1$s が既知のマルウェア/フィッシングサイト %2$s に接続しようとしました。</string>
+    <string name="n_stopped_title">保護がオフです</string>
+    <string name="n_stopped_text">NetSentry が停止しました。タップして再開します。</string>
+    <string name="n_tamper_title">保護がオフにされました</string>
+    <string name="n_tamper_text">PIN ロック中に NetSentry が停止されました。</string>
+    <string name="n_cap_warn_title">%1$s がデータ上限の 80%% を使用</string>
+    <string name="n_cap_full_title">%1$s がデータ上限に達しました</string>
+    <string name="n_cap_text">%3$s、%2$s で %1$s 使用しました。</string>
+    <string name="n_cap_blocked">上限がリセットされるまでブロックします。</string>
+    <string name="n_pack_warn_title">モバイルプランの 80%% を使用</string>
+    <string name="n_pack_full_title">モバイルプランを使い切りました</string>
+    <string name="n_pack_text">今日の残り %1$s。</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">モバイルデータ</string>
+    <string name="period_day">今日</string>
+    <string name="period_month">今月</string>
+    <string name="n_digest_title">今週のプライバシー</string>
+    <string name="n_digest_text">%1$d 件の接続をブロック。%3$d 社のトラッカー %2$d 件。</string>
+    <string name="n_focus_title">集中モード</string>
+    <plurals name="n_focus_text">
+        <item quantity="other">タイマー終了まで %d 個のアプリがオフラインです。</item>
+    </plurals>
+    <string name="n_first_minute_title">%1$s の最初の 1 分</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="other">%d 台のサーバーに接続しました。</item>
+    </plurals>
+    <string name="panic_tile">すべてブロック</string>
+    <string name="ch_game">ゲームモード</string>
+    <string name="a_allow_hour">1 時間許可</string>
+    <string name="a_end">終了</string>
+    <string name="n_game_title">ゲームモード中</string>
+    <plurals name="n_game_text">
+        <item quantity="other">オンラインにできるのは %d 個のゲームとボイスチャットだけ。ダウンロードと更新は後回しです。</item>
+    </plurals>
+</resources>

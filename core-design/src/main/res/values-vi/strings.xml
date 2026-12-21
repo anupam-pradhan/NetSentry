@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_description">Bảo vệ</string>
+    <string name="power_state_off">Tắt</string>
+    <string name="power_state_connecting">Đang bật</string>
+    <string name="power_state_on">Bật</string>
+    <string name="state_retry">Thử lại</string>
+    <string name="state_loading">Đang tải</string>
+    <string name="nav_back">Quay lại</string>
+    <string name="kit_done">Xong</string>
+    <string name="kit_save">Lưu</string>
+    <string name="kit_cancel">Hủy</string>
+    <string name="kit_search_apps">Tìm ứng dụng</string>
+    <string name="kit_no_apps">Không có ứng dụng phù hợp.</string>
+    <string name="kit_every_day">Hằng ngày</string>
+    <string name="kit_from">Từ %1$s</string>
+    <string name="kit_to">Đến %1$s</string>
+    <string name="kit_overnight">Chạy qua đêm, sang ngày hôm sau.</string>
+    <string name="kit_minutes">%1$d phút</string>
+    <string name="kit_hours_minutes">%1$d giờ %2$d phút</string>
+</resources>

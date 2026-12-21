@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_description">保護</string>
+    <string name="power_state_off">オフ</string>
+    <string name="power_state_connecting">開始中</string>
+    <string name="power_state_on">オン</string>
+    <string name="state_retry">再試行</string>
+    <string name="state_loading">読み込み中</string>
+    <string name="nav_back">戻る</string>
+    <string name="kit_done">完了</string>
+    <string name="kit_save">保存</string>
+    <string name="kit_cancel">キャンセル</string>
+    <string name="kit_search_apps">アプリを検索</string>
+    <string name="kit_no_apps">一致するアプリはありません。</string>
+    <string name="kit_every_day">毎日</string>
+    <string name="kit_from">開始 %1$s</string>
+    <string name="kit_to">終了 %1$s</string>
+    <string name="kit_overnight">日をまたいで翌日まで続きます。</string>
+    <string name="kit_minutes">%1$d 分</string>
+    <string name="kit_hours_minutes">%1$d 時間 %2$d 分</string>
+</resources>

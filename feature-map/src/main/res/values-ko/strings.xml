@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">어디로 갔나</string>
+    <string name="map_empty">NetSentry를 켜면 앱이 연결될 때마다 궤적이 나타나요.</string>
+    <string name="map_hint">드래그해서 돌려 보세요. 점이나 국가를 탭하면 전체 트래픽을 볼 수 있어요.</string>
+    <plurals name="map_globe_description">
+        <item quantity="other">%d개 국가로의 연결을 보여 주는 지구본. 아래 목록에도 같은 내용이 있어요.</item>
+    </plurals>
+    <string name="map_all_apps">모든 앱</string>
+    <string name="map_search_apps">앱 검색</string>
+    <string name="map_done">완료</string>
+    <plurals name="map_n_apps">
+        <item quantity="other">앱 %d개</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="other">앱 %d개 보기</item>
+    </plurals>
+    <string name="map_edge">%1$s 엣지</string>
+    <string name="map_edge_explain">회사 본국이 아닌 가까운 서버에서 제공돼요.</string>
+    <string name="map_see_all">모두 보기</string>
+    <string name="map_countries">국가</string>
+    <string name="map_back">지구본으로 돌아가기</string>
+    <string name="map_apps">여기로 간 앱</string>
+    <plurals name="map_all_traffic">
+        <item quantity="other">전체 트래픽 · 연결 %d개</item>
+    </plurals>
+    <string name="map_sq_connections">연결</string>
+    <string name="map_sq_apps">앱</string>
+    <string name="map_sq_domains">도메인</string>
+    <string name="map_sq_blocked">차단</string>
+    <plurals name="map_connections">
+        <item quantity="other">연결 %d개</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="other">%d개 차단</item>
+    </plurals>
+    <string name="map_scope_session">이번 세션</string>
+    <string name="map_scope_today">오늘</string>
+    <string name="map_scope_week">7일</string>
+    <string name="map_scope_month">30일</string>
+    <string name="map_blocked_only">차단됨</string>
+    <string name="map_trackers_only">트래커</string>
+    <string name="map_block_country">%1$s 차단</string>
+    <string name="map_block_country_body">어떤 앱도 이 국가의 서버에 연결할 수 없어요. 새 연결에만 적용돼요.</string>
+</resources>

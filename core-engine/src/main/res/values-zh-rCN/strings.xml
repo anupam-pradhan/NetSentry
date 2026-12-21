@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">保护状态</string>
+    <string name="engine_notif_title">NetSentry 已开启</string>
+    <string name="engine_notif_lockdown">锁定模式已开启</string>
+    <string name="engine_notif_text">正在监控应用的连接，仅在本机进行。</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="other">NetSentry 启动以来已拦截 %d 个连接。</item>
+    </plurals>
+    <string name="engine_notif_stop">停止</string>
+    <string name="engine_tile">保护</string>
+    <string name="engine_tile_on">开启</string>
+    <string name="engine_tile_off">关闭</string>
+    <string name="ch_new_apps">新应用</string>
+    <string name="ch_alerts">安全警报</string>
+    <string name="ch_digest">每周隐私报告</string>
+    <string name="ch_caps">流量上限</string>
+    <string name="ch_focus">专注模式</string>
+    <string name="n_new_app_title">已安装 %1$s</string>
+    <string name="n_new_app_text">它可以联网。选择允许它做什么。</string>
+    <string name="n_new_app_blocked_text">已按新应用默认设置拦截。</string>
+    <string name="n_new_app_wifi_text">已按新应用默认设置设为仅 Wi-Fi。</string>
+    <string name="n_update_internet_title">%1$s 现在可以联网了</string>
+    <string name="n_update_internet_text">最新更新增加了联网权限。</string>
+    <string name="a_block">拦截</string>
+    <string name="a_allow">允许</string>
+    <string name="a_wifi_only">仅 Wi-Fi</string>
+    <string name="a_allow_30">允许 30 分钟</string>
+    <string name="a_end_early">立即结束</string>
+    <string name="a_turn_on">开启</string>
+    <string name="n_malware_title">已拦截危险网站</string>
+    <string name="n_malware_text">%1$s 试图访问已知恶意软件或钓鱼网站 %2$s。</string>
+    <string name="n_stopped_title">保护已关闭</string>
+    <string name="n_stopped_text">NetSentry 已停止。点按即可重新开启。</string>
+    <string name="n_tamper_title">保护被关闭了</string>
+    <string name="n_tamper_text">PIN 锁开启期间 NetSentry 被停止。</string>
+    <string name="n_cap_warn_title">%1$s 已用 80%% 流量上限</string>
+    <string name="n_cap_full_title">%1$s 已达流量上限</string>
+    <string name="n_cap_text">%3$s通过%2$s已用 %1$s。</string>
+    <string name="n_cap_blocked">已拦截，直到上限重置。</string>
+    <string name="n_pack_warn_title">移动套餐已用 80%%</string>
+    <string name="n_pack_full_title">移动套餐已用完</string>
+    <string name="n_pack_text">今天还剩 %1$s。</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">移动数据</string>
+    <string name="period_day">今天</string>
+    <string name="period_month">本月</string>
+    <string name="n_digest_title">本周隐私回顾</string>
+    <string name="n_digest_text">拦截了 %1$d 个连接，来自 %3$d 家公司的 %2$d 个跟踪器。</string>
+    <string name="n_focus_title">专注模式</string>
+    <plurals name="n_focus_text">
+        <item quantity="other">计时结束前，%d 个应用处于离线状态。</item>
+    </plurals>
+    <string name="n_first_minute_title">%1$s 的第一分钟</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="other">连接了 %d 个服务器。</item>
+    </plurals>
+    <string name="panic_tile">全部拦截</string>
+    <string name="ch_game">游戏模式</string>
+    <string name="a_allow_hour">允许 1 小时</string>
+    <string name="a_end">结束</string>
+    <string name="n_game_title">游戏模式已开启</string>
+    <plurals name="n_game_text">
+        <item quantity="other">只有你的 %d 款游戏和语音聊天可以联网，下载和更新稍后进行。</item>
+    </plurals>
+</resources>

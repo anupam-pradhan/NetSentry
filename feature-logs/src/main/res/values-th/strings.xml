@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">บันทึกสด</string>
+    <string name="log_live">สด · %1$d เหตุการณ์ · บล็อก %2$d</string>
+    <string name="log_paused">หยุดชั่วคราว · %1$d เหตุการณ์ · บล็อก %2$d</string>
+    <string name="log_filter_all">ทั้งหมด</string>
+    <string name="log_filter_blocked">ถูกบล็อก</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">การเชื่อมต่อ</string>
+    <string name="log_blocked">ถูกบล็อก</string>
+    <string name="log_empty_title">ยังเงียบอยู่</string>
+    <string name="log_empty_body">เปิด NetSentry แล้วทุกการเชื่อมต่อจะแสดงที่นี่ทันทีที่เกิดขึ้น</string>
+    <string name="log_filtered_title">ยังไม่มีอะไร</string>
+    <string name="log_filtered_body">ไม่มีเหตุการณ์ล่าสุดที่ตรงกับตัวกรองนี้</string>
+    <string name="rule_default">ค่าเริ่มต้น</string>
+    <string name="rule_allow_here">อนุญาตสำหรับแอปนี้</string>
+    <string name="rule_block_here">บล็อกสำหรับแอปนี้</string>
+    <string name="rule_allow_everywhere">อนุญาตทุกที่</string>
+    <string name="rule_block_everywhere">บล็อกทุกที่</string>
+    <string name="log_export">ส่งออกประวัติเป็น CSV</string>
+    <string name="log_export_share">แชร์สำเนา</string>
+    <string name="log_export_save">บันทึกลงเครื่อง</string>
+    <string name="log_export_busy">กำลังเตรียมไฟล์</string>
+    <string name="log_export_failed">บันทึกไฟล์ไม่ได้</string>
+    <plurals name="log_exported">
+        <item quantity="other">บันทึกแล้ว %1$d แถว</item>
+    </plurals>
+</resources>

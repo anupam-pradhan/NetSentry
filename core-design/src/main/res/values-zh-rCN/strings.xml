@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_description">保护</string>
+    <string name="power_state_off">关闭</string>
+    <string name="power_state_connecting">正在启动</string>
+    <string name="power_state_on">开启</string>
+    <string name="state_retry">重试</string>
+    <string name="state_loading">正在加载</string>
+    <string name="nav_back">返回</string>
+    <string name="kit_done">完成</string>
+    <string name="kit_save">保存</string>
+    <string name="kit_cancel">取消</string>
+    <string name="kit_search_apps">搜索应用</string>
+    <string name="kit_no_apps">没有匹配的应用。</string>
+    <string name="kit_every_day">每天</string>
+    <string name="kit_from">从 %1$s</string>
+    <string name="kit_to">到 %1$s</string>
+    <string name="kit_overnight">跨夜运行，持续到第二天。</string>
+    <string name="kit_minutes">%1$d 分钟</string>
+    <string name="kit_hours_minutes">%1$d 小时 %2$d 分钟</string>
+</resources>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">보호 상태</string>
+    <string name="engine_notif_title">NetSentry 실행 중</string>
+    <string name="engine_notif_lockdown">잠금 모드 켜짐</string>
+    <string name="engine_notif_text">이 폰 안에서만 앱 연결을 지켜보고 있어요.</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="other">NetSentry 시작 후 연결 %d개 차단됨.</item>
+    </plurals>
+    <string name="engine_notif_stop">중지</string>
+    <string name="engine_tile">보호</string>
+    <string name="engine_tile_on">켜짐</string>
+    <string name="engine_tile_off">꺼짐</string>
+    <string name="ch_new_apps">새 앱</string>
+    <string name="ch_alerts">보안 경고</string>
+    <string name="ch_digest">주간 개인정보 요약</string>
+    <string name="ch_caps">데이터 한도</string>
+    <string name="ch_focus">집중 모드</string>
+    <string name="n_new_app_title">%1$s 설치됨</string>
+    <string name="n_new_app_text">인터넷을 사용할 수 있어요. 허용할 범위를 선택하세요.</string>
+    <string name="n_new_app_blocked_text">새 앱 기본 설정에 따라 차단했어요.</string>
+    <string name="n_new_app_wifi_text">새 앱 기본 설정에 따라 Wi-Fi만 허용해요.</string>
+    <string name="n_update_internet_title">이제 %1$s에서 인터넷을 쓸 수 있어요</string>
+    <string name="n_update_internet_text">최신 업데이트에서 인터넷 접근이 추가됐어요.</string>
+    <string name="a_block">차단</string>
+    <string name="a_allow">허용</string>
+    <string name="a_wifi_only">Wi-Fi만</string>
+    <string name="a_allow_30">30분 허용</string>
+    <string name="a_end_early">지금 종료</string>
+    <string name="a_turn_on">켜기</string>
+    <string name="n_malware_title">위험한 사이트 차단됨</string>
+    <string name="n_malware_text">%1$s 앱이 알려진 악성코드/피싱 사이트 %2$s에 접속하려 했어요.</string>
+    <string name="n_stopped_title">보호 꺼짐</string>
+    <string name="n_stopped_text">NetSentry가 중지됐어요. 탭해서 다시 켜세요.</string>
+    <string name="n_tamper_title">보호가 꺼졌어요</string>
+    <string name="n_tamper_text">PIN 잠금 중에 NetSentry가 중지됐어요.</string>
+    <string name="n_cap_warn_title">%1$s 데이터 한도 80%% 사용</string>
+    <string name="n_cap_full_title">%1$s 데이터 한도 도달</string>
+    <string name="n_cap_text">%3$s %2$s로 %1$s 사용했어요.</string>
+    <string name="n_cap_blocked">한도가 초기화될 때까지 차단해요.</string>
+    <string name="n_pack_warn_title">모바일 요금제 80%% 사용</string>
+    <string name="n_pack_full_title">모바일 요금제 모두 사용</string>
+    <string name="n_pack_text">오늘 %1$s 남음.</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">모바일 데이터</string>
+    <string name="period_day">오늘</string>
+    <string name="period_month">이번 달</string>
+    <string name="n_digest_title">이번 주 개인정보 리포트</string>
+    <string name="n_digest_text">연결 %1$d개 차단. %3$d개 회사의 트래커 %2$d개.</string>
+    <string name="n_focus_title">집중 모드</string>
+    <plurals name="n_focus_text">
+        <item quantity="other">타이머가 끝날 때까지 앱 %d개가 오프라인이에요.</item>
+    </plurals>
+    <string name="n_first_minute_title">%1$s의 첫 1분</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="other">서버 %d개에 접속했어요.</item>
+    </plurals>
+    <string name="panic_tile">모두 차단</string>
+    <string name="ch_game">게임 모드</string>
+    <string name="a_allow_hour">1시간 허용</string>
+    <string name="a_end">종료</string>
+    <string name="n_game_title">게임 모드 켜짐</string>
+    <plurals name="n_game_text">
+        <item quantity="other">게임 %d개와 음성 채팅만 온라인이에요. 다운로드와 업데이트는 나중에 진행돼요.</item>
+    </plurals>
+</resources>

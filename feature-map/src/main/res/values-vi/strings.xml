@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">Dữ liệu đi đâu</string>
+    <string name="map_empty">Bật NetSentry và các đường cung sẽ hiện khi ứng dụng kết nối.</string>
+    <string name="map_hint">Kéo để xoay. Nhấn vào chấm hoặc quốc gia để xem toàn bộ lưu lượng.</string>
+    <plurals name="map_globe_description">
+        <item quantity="other">Quả địa cầu với kết nối đến %d quốc gia. Danh sách bên dưới có cùng thông tin.</item>
+    </plurals>
+    <string name="map_all_apps">Tất cả ứng dụng</string>
+    <string name="map_search_apps">Tìm ứng dụng</string>
+    <string name="map_done">Xong</string>
+    <plurals name="map_n_apps">
+        <item quantity="other">%d ứng dụng</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="other">Hiện %d ứng dụng</item>
+    </plurals>
+    <string name="map_edge">Máy chủ biên %1$s</string>
+    <string name="map_edge_explain">Được phục vụ từ máy chủ gần bạn, không phải từ quốc gia gốc của công ty.</string>
+    <string name="map_see_all">Xem tất cả</string>
+    <string name="map_countries">Quốc gia</string>
+    <string name="map_back">Quay lại quả địa cầu</string>
+    <string name="map_apps">Ứng dụng đã kết nối tới đây</string>
+    <plurals name="map_all_traffic">
+        <item quantity="other">Toàn bộ lưu lượng · %d kết nối</item>
+    </plurals>
+    <string name="map_sq_connections">Kết nối</string>
+    <string name="map_sq_apps">Ứng dụng</string>
+    <string name="map_sq_domains">Tên miền</string>
+    <string name="map_sq_blocked">Đã chặn</string>
+    <plurals name="map_connections">
+        <item quantity="other">%d kết nối</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="other">%d bị chặn</item>
+    </plurals>
+    <string name="map_scope_session">Phiên này</string>
+    <string name="map_scope_today">Hôm nay</string>
+    <string name="map_scope_week">7 ngày</string>
+    <string name="map_scope_month">30 ngày</string>
+    <string name="map_blocked_only">Đã chặn</string>
+    <string name="map_trackers_only">Trình theo dõi</string>
+    <string name="map_block_country">Chặn %1$s</string>
+    <string name="map_block_country_body">Không ứng dụng nào được kết nối tới máy chủ ở quốc gia này. Chỉ áp dụng cho kết nối mới.</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">通信の行き先</string>
+    <string name="map_empty">NetSentry をオンにすると、アプリの接続に合わせて弧が表示されます。</string>
+    <string name="map_hint">ドラッグで回転。点や国をタップするとその通信をすべて表示します。</string>
+    <plurals name="map_globe_description">
+        <item quantity="other">%d か国への接続を示す地球儀。下のリストにも同じ詳細があります。</item>
+    </plurals>
+    <string name="map_all_apps">すべてのアプリ</string>
+    <string name="map_search_apps">アプリを検索</string>
+    <string name="map_done">完了</string>
+    <plurals name="map_n_apps">
+        <item quantity="other">%d 個のアプリ</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="other">%d 個のアプリを表示</item>
+    </plurals>
+    <string name="map_edge">%1$s エッジ</string>
+    <string name="map_edge_explain">企業の本拠国ではなく、近くのサーバーから配信されています。</string>
+    <string name="map_see_all">すべて表示</string>
+    <string name="map_countries">国</string>
+    <string name="map_back">地球儀に戻る</string>
+    <string name="map_apps">ここに接続したアプリ</string>
+    <plurals name="map_all_traffic">
+        <item quantity="other">すべての通信 · %d 件の接続</item>
+    </plurals>
+    <string name="map_sq_connections">接続</string>
+    <string name="map_sq_apps">アプリ</string>
+    <string name="map_sq_domains">ドメイン</string>
+    <string name="map_sq_blocked">ブロック</string>
+    <plurals name="map_connections">
+        <item quantity="other">%d 件の接続</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="other">%d 件ブロック</item>
+    </plurals>
+    <string name="map_scope_session">このセッション</string>
+    <string name="map_scope_today">今日</string>
+    <string name="map_scope_week">7 日間</string>
+    <string name="map_scope_month">30 日間</string>
+    <string name="map_blocked_only">ブロック</string>
+    <string name="map_trackers_only">トラッカー</string>
+    <string name="map_block_country">%1$s をブロック</string>
+    <string name="map_block_country_body">どのアプリもこの国のサーバーに接続できなくなります。新しい接続のみ対象です。</string>
+</resources>

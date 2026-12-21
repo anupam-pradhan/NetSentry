@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">ข้อมูลไปที่ไหน</string>
+    <string name="map_empty">เปิด NetSentry แล้วเส้นโค้งจะแสดงเมื่อแอปเชื่อมต่อ</string>
+    <string name="map_hint">ลากเพื่อหมุน แตะจุดหรือประเทศเพื่อดูการรับส่งข้อมูลทั้งหมด</string>
+    <plurals name="map_globe_description">
+        <item quantity="other">ลูกโลกแสดงการเชื่อมต่อไป %d ประเทศ รายการด้านล่างมีรายละเอียดเดียวกัน</item>
+    </plurals>
+    <string name="map_all_apps">แอปทั้งหมด</string>
+    <string name="map_search_apps">ค้นหาแอป</string>
+    <string name="map_done">เสร็จ</string>
+    <plurals name="map_n_apps">
+        <item quantity="other">%d แอป</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="other">แสดง %d แอป</item>
+    </plurals>
+    <string name="map_edge">เซิร์ฟเวอร์ปลายทาง %1$s</string>
+    <string name="map_edge_explain">ให้บริการจากเซิร์ฟเวอร์ใกล้คุณ ไม่ใช่จากประเทศต้นทางของบริษัท</string>
+    <string name="map_see_all">ดูทั้งหมด</string>
+    <string name="map_countries">ประเทศ</string>
+    <string name="map_back">กลับไปที่ลูกโลก</string>
+    <string name="map_apps">แอปที่เชื่อมต่อมาที่นี่</string>
+    <plurals name="map_all_traffic">
+        <item quantity="other">ข้อมูลทั้งหมด · %d การเชื่อมต่อ</item>
+    </plurals>
+    <string name="map_sq_connections">เชื่อมต่อ</string>
+    <string name="map_sq_apps">แอป</string>
+    <string name="map_sq_domains">โดเมน</string>
+    <string name="map_sq_blocked">บล็อก</string>
+    <plurals name="map_connections">
+        <item quantity="other">%d การเชื่อมต่อ</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="other">บล็อก %d</item>
+    </plurals>
+    <string name="map_scope_session">เซสชันนี้</string>
+    <string name="map_scope_today">วันนี้</string>
+    <string name="map_scope_week">7 วัน</string>
+    <string name="map_scope_month">30 วัน</string>
+    <string name="map_blocked_only">ถูกบล็อก</string>
+    <string name="map_trackers_only">ตัวติดตาม</string>
+    <string name="map_block_country">บล็อก %1$s</string>
+    <string name="map_block_country_body">ไม่มีแอปใดเชื่อมต่อเซิร์ฟเวอร์ในประเทศนี้ได้ มีผลกับการเชื่อมต่อใหม่เท่านั้น</string>
+</resources>

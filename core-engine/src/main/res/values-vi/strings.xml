@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">Trạng thái bảo vệ</string>
+    <string name="engine_notif_title">NetSentry đang bật</string>
+    <string name="engine_notif_lockdown">Đang khóa toàn bộ</string>
+    <string name="engine_notif_text">Đang theo dõi kết nối của ứng dụng, chỉ trên điện thoại này.</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="other">Đã chặn %d kết nối kể từ khi NetSentry bật.</item>
+    </plurals>
+    <string name="engine_notif_stop">Dừng</string>
+    <string name="engine_tile">Bảo vệ</string>
+    <string name="engine_tile_on">Bật</string>
+    <string name="engine_tile_off">Tắt</string>
+    <string name="ch_new_apps">Ứng dụng mới</string>
+    <string name="ch_alerts">Cảnh báo bảo mật</string>
+    <string name="ch_digest">Tóm tắt quyền riêng tư hằng tuần</string>
+    <string name="ch_caps">Giới hạn dữ liệu</string>
+    <string name="ch_focus">Chế độ tập trung</string>
+    <string name="n_new_app_title">Đã cài %1$s</string>
+    <string name="n_new_app_text">Ứng dụng này có thể dùng internet. Chọn quyền cho nó.</string>
+    <string name="n_new_app_blocked_text">Đã chặn theo mặc định cho ứng dụng mới.</string>
+    <string name="n_new_app_wifi_text">Chỉ Wi-Fi, theo mặc định cho ứng dụng mới.</string>
+    <string name="n_update_internet_title">%1$s giờ có thể dùng internet</string>
+    <string name="n_update_internet_text">Bản cập nhật mới nhất đã thêm quyền truy cập internet.</string>
+    <string name="a_block">Chặn</string>
+    <string name="a_allow">Cho phép</string>
+    <string name="a_wifi_only">Chỉ Wi-Fi</string>
+    <string name="a_allow_30">Cho phép 30 phút</string>
+    <string name="a_end_early">Kết thúc ngay</string>
+    <string name="a_turn_on">Bật</string>
+    <string name="n_malware_title">Đã chặn trang nguy hiểm</string>
+    <string name="n_malware_text">%1$s đã cố truy cập %2$s, một trang mã độc hoặc lừa đảo đã biết.</string>
+    <string name="n_stopped_title">Bảo vệ đang tắt</string>
+    <string name="n_stopped_text">NetSentry đã dừng. Nhấn để bật lại.</string>
+    <string name="n_tamper_title">Bảo vệ đã bị tắt</string>
+    <string name="n_tamper_text">NetSentry bị dừng khi khóa PIN đang bật.</string>
+    <string name="n_cap_warn_title">%1$s đã dùng 80%% giới hạn dữ liệu</string>
+    <string name="n_cap_full_title">%1$s đã chạm giới hạn dữ liệu</string>
+    <string name="n_cap_text">Đã dùng %1$s qua %2$s %3$s.</string>
+    <string name="n_cap_blocked">Bị chặn đến khi giới hạn được đặt lại.</string>
+    <string name="n_pack_warn_title">Đã dùng 80%% gói di động</string>
+    <string name="n_pack_full_title">Đã hết gói di động</string>
+    <string name="n_pack_text">Hôm nay còn %1$s.</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">dữ liệu di động</string>
+    <string name="period_day">hôm nay</string>
+    <string name="period_month">tháng này</string>
+    <string name="n_digest_title">Tuần qua về quyền riêng tư</string>
+    <string name="n_digest_text">Đã chặn %1$d kết nối. %2$d trình theo dõi từ %3$d công ty.</string>
+    <string name="n_focus_title">Chế độ tập trung</string>
+    <plurals name="n_focus_text">
+        <item quantity="other">%d ứng dụng sẽ ngoại tuyến đến khi hết giờ.</item>
+    </plurals>
+    <string name="n_first_minute_title">Phút đầu tiên của %1$s</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="other">Đã liên hệ %d máy chủ.</item>
+    </plurals>
+    <string name="panic_tile">Chặn tất cả</string>
+    <string name="ch_game">Chế độ chơi game</string>
+    <string name="a_allow_hour">Cho phép 1 giờ</string>
+    <string name="a_end">Kết thúc</string>
+    <string name="n_game_title">Chế độ chơi game đang bật</string>
+    <plurals name="n_game_text">
+        <item quantity="other">Chỉ %d trò chơi và trò chuyện thoại được lên mạng. Tải xuống và cập nhật sẽ đợi.</item>
+    </plurals>
+</resources>

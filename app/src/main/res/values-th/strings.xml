@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">หน้าแรก</string>
+    <string name="tab_apps">แอป</string>
+    <string name="tab_map">แผนที่</string>
+    <string name="tab_log">บันทึก</string>
+    <string name="tab_settings">ตั้งค่า</string>
+    <string name="uid_unknown">ไม่ทราบหรือระบบ</string>
+    <string name="uid_system">ระบบ Android</string>
+    <string name="onb_local_title">ไฟร์วอลล์ที่อยู่บน*มือถือของคุณ*</string>
+    <string name="onb_local_body">NetSentry ใช้ช่อง VPN ของ Android เพื่อดูการเชื่อมต่อทุกครั้งที่แอปสร้างขึ้น เป็น VPN ในเครื่อง ข้อมูลของคุณจึงไม่ถูกส่งไปเซิร์ฟเวอร์ของเรา เพราะเราไม่มีเซิร์ฟเวอร์เลย</string>
+    <string name="onb_private_title">*ไม่มีอะไร*ออกจากมือถือคุณ</string>
+    <string name="onb_private_body">ไม่ต้องมีบัญชี ไม่มีการวิเคราะห์ ไม่มีคลาวด์ ข้อมูลของคุณไม่ถูกส่งมาให้เราหรือใช้ทำโฆษณา สิ่งเดียวที่ดาวน์โหลดคือรายการบล็อกที่คุณเลือก และปิดได้</string>
+    <string name="onb_tls_title">รู้แค่*ไปที่ไหน* ไม่ดูเนื้อหา</string>
+    <string name="onb_tls_body">NetSentry อ่านแค่ปลายทาง เช่น graph.facebook.com ไม่เคยถอดรหัส HTTPS ข้อความและรหัสผ่านของคุณจึงปลอดภัย</string>
+    <string name="onb_vpn_title">อนุญาต *VPN ในเครื่อง*</string>
+    <string name="onb_vpn_body">Android จะถามแค่ครั้งเดียว เปิดแอป VPN ได้ทีละแอปเท่านั้น NetSentry จึงทำงานพร้อม VPN อื่นไม่ได้</string>
+    <string name="onb_notif_title">การแจ้งเตือน*เงียบๆ* หนึ่งรายการ</string>
+    <string name="onb_notif_body">Android กำหนดให้มีขณะ NetSentry ทำงาน จะแสดงสิ่งที่ถูกบล็อกและมีปุ่มหยุด</string>
+    <string name="onb_battery_title">ให้ NetSentry *ทำงานต่อเนื่อง*</string>
+    <string name="onb_battery_body">มือถือบางรุ่น รวมถึง %1$s จะหยุดแอปเบื้องหลังเพื่อประหยัดแบตเตอรี่ ในข้อมูลแอป ให้เปิดแบตเตอรี่แล้วเลือกไม่จำกัด เพื่อไม่ให้การป้องกันปิดเองเงียบๆ</string>
+    <string name="onb_next">ต่อไป</string>
+    <string name="onb_skip">ข้ามบทนำ</string>
+    <string name="onb_vpn_action">อนุญาต VPN</string>
+    <string name="onb_notif_action">อนุญาตการแจ้งเตือน</string>
+    <string name="onb_battery_action">เปิดข้อมูลแอป</string>
+    <string name="onb_not_now">ไว้ทีหลัง</string>
+    <string name="onb_finish">เสร็จสิ้น</string>
+    <string name="onb_permission_step">ขั้นตอน %1$d จาก %2$d</string>
+    <string name="onb_progress">หน้า %1$d จาก %2$d</string>
+    <string name="widget_label">การป้องกัน NetSentry</string>
+    <string name="widget_description">เปิดหรือปิดการป้องกัน และสิ่งที่ถูกบล็อกวันนี้</string>
+    <string name="widget_on">ป้องกันอยู่</string>
+    <string name="widget_off">ปิดการป้องกัน</string>
+    <string name="widget_turn_on">เปิด</string>
+    <string name="widget_turn_off">ปิด</string>
+    <string name="widget_blocked_label">บล็อกวันนี้</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="other">วันนี้บล็อก %s รายการ</item>
+    </plurals>
+</resources>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">สถานะการป้องกัน</string>
+    <string name="engine_notif_title">NetSentry เปิดอยู่</string>
+    <string name="engine_notif_lockdown">ล็อกดาวน์เปิดอยู่</string>
+    <string name="engine_notif_text">กำลังดูการเชื่อมต่อของแอป ภายในมือถือเครื่องนี้เท่านั้น</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="other">บล็อกการเชื่อมต่อ %d รายการตั้งแต่ NetSentry เริ่มทำงาน</item>
+    </plurals>
+    <string name="engine_notif_stop">หยุด</string>
+    <string name="engine_tile">การป้องกัน</string>
+    <string name="engine_tile_on">เปิด</string>
+    <string name="engine_tile_off">ปิด</string>
+    <string name="ch_new_apps">แอปใหม่</string>
+    <string name="ch_alerts">การแจ้งเตือนความปลอดภัย</string>
+    <string name="ch_digest">สรุปความเป็นส่วนตัวรายสัปดาห์</string>
+    <string name="ch_caps">ขีดจำกัดข้อมูล</string>
+    <string name="ch_focus">โหมดโฟกัส</string>
+    <string name="n_new_app_title">ติดตั้ง %1$s แล้ว</string>
+    <string name="n_new_app_text">แอปนี้ใช้อินเทอร์เน็ตได้ เลือกสิ่งที่อนุญาตให้ทำ</string>
+    <string name="n_new_app_blocked_text">บล็อกตามค่าเริ่มต้นสำหรับแอปใหม่</string>
+    <string name="n_new_app_wifi_text">Wi-Fi เท่านั้น ตามค่าเริ่มต้นสำหรับแอปใหม่</string>
+    <string name="n_update_internet_title">%1$s ใช้อินเทอร์เน็ตได้แล้ว</string>
+    <string name="n_update_internet_text">อัปเดตล่าสุดเพิ่มการเข้าถึงอินเทอร์เน็ต</string>
+    <string name="a_block">บล็อก</string>
+    <string name="a_allow">อนุญาต</string>
+    <string name="a_wifi_only">Wi-Fi เท่านั้น</string>
+    <string name="a_allow_30">อนุญาต 30 นาที</string>
+    <string name="a_end_early">จบเลย</string>
+    <string name="a_turn_on">เปิด</string>
+    <string name="n_malware_title">บล็อกเว็บไซต์อันตรายแล้ว</string>
+    <string name="n_malware_text">%1$s พยายามเข้าถึง %2$s ซึ่งเป็นเว็บมัลแวร์หรือฟิชชิงที่รู้จัก</string>
+    <string name="n_stopped_title">การป้องกันปิดอยู่</string>
+    <string name="n_stopped_text">NetSentry หยุดทำงาน แตะเพื่อเปิดอีกครั้ง</string>
+    <string name="n_tamper_title">การป้องกันถูกปิด</string>
+    <string name="n_tamper_text">NetSentry ถูกหยุดขณะเปิดล็อก PIN อยู่</string>
+    <string name="n_cap_warn_title">%1$s ใช้ไป 80%% ของขีดจำกัดข้อมูล</string>
+    <string name="n_cap_full_title">%1$s ถึงขีดจำกัดข้อมูลแล้ว</string>
+    <string name="n_cap_text">%3$sใช้ %2$s ไป %1$s</string>
+    <string name="n_cap_blocked">บล็อกจนกว่าขีดจำกัดจะรีเซ็ต</string>
+    <string name="n_pack_warn_title">ใช้แพ็กมือถือไป 80%%</string>
+    <string name="n_pack_full_title">แพ็กมือถือหมดแล้ว</string>
+    <string name="n_pack_text">วันนี้เหลือ %1$s</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">ข้อมูลมือถือ</string>
+    <string name="period_day">วันนี้</string>
+    <string name="period_month">เดือนนี้</string>
+    <string name="n_digest_title">ความเป็นส่วนตัวสัปดาห์นี้</string>
+    <string name="n_digest_text">บล็อกการเชื่อมต่อ %1$d รายการ ตัวติดตาม %2$d ตัวจาก %3$d บริษัท</string>
+    <string name="n_focus_title">โหมดโฟกัส</string>
+    <plurals name="n_focus_text">
+        <item quantity="other">%d แอปจะออฟไลน์จนกว่าจะหมดเวลา</item>
+    </plurals>
+    <string name="n_first_minute_title">นาทีแรกของ %1$s</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="other">ติดต่อเซิร์ฟเวอร์ %d แห่ง</item>
+    </plurals>
+    <string name="panic_tile">บล็อกทั้งหมด</string>
+    <string name="ch_game">โหมดเกม</string>
+    <string name="a_allow_hour">อนุญาต 1 ชั่วโมง</string>
+    <string name="a_end">จบ</string>
+    <string name="n_game_title">โหมดเกมเปิดอยู่</string>
+    <plurals name="n_game_text">
+        <item quantity="other">ออนไลน์ได้เฉพาะเกม %d เกมและแชทเสียง การดาวน์โหลดและอัปเดตจะรอไว้ก่อน</item>
+    </plurals>
+</resources>

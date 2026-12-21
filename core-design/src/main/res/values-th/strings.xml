@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_description">การป้องกัน</string>
+    <string name="power_state_off">ปิด</string>
+    <string name="power_state_connecting">กำลังเริ่ม</string>
+    <string name="power_state_on">เปิด</string>
+    <string name="state_retry">ลองอีกครั้ง</string>
+    <string name="state_loading">กำลังโหลด</string>
+    <string name="nav_back">กลับ</string>
+    <string name="kit_done">เสร็จ</string>
+    <string name="kit_save">บันทึก</string>
+    <string name="kit_cancel">ยกเลิก</string>
+    <string name="kit_search_apps">ค้นหาแอป</string>
+    <string name="kit_no_apps">ไม่มีแอปที่ตรงกัน</string>
+    <string name="kit_every_day">ทุกวัน</string>
+    <string name="kit_from">ตั้งแต่ %1$s</string>
+    <string name="kit_to">ถึง %1$s</string>
+    <string name="kit_overnight">ทำงานข้ามคืนไปจนถึงวันถัดไป</string>
+    <string name="kit_minutes">%1$d นาที</string>
+    <string name="kit_hours_minutes">%1$d ชม. %2$d นาที</string>
+</resources>

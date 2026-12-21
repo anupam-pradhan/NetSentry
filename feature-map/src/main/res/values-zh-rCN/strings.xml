@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">流量去向</string>
+    <string name="map_empty">开启 NetSentry 后，应用联网时会显示连线。</string>
+    <string name="map_hint">拖动旋转。点按圆点或国家可查看其全部流量。</string>
+    <plurals name="map_globe_description">
+        <item quantity="other">地球显示了到 %d 个国家/地区的连接。下方列表包含相同信息。</item>
+    </plurals>
+    <string name="map_all_apps">所有应用</string>
+    <string name="map_search_apps">搜索应用</string>
+    <string name="map_done">完成</string>
+    <plurals name="map_n_apps">
+        <item quantity="other">%d 个应用</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="other">显示 %d 个应用</item>
+    </plurals>
+    <string name="map_edge">%1$s 边缘节点</string>
+    <string name="map_edge_explain">由附近的服务器提供，而不是公司所在国家。</string>
+    <string name="map_see_all">查看全部</string>
+    <string name="map_countries">国家/地区</string>
+    <string name="map_back">返回地球</string>
+    <string name="map_apps">连到这里的应用</string>
+    <plurals name="map_all_traffic">
+        <item quantity="other">全部流量 · %d 个连接</item>
+    </plurals>
+    <string name="map_sq_connections">连接</string>
+    <string name="map_sq_apps">应用</string>
+    <string name="map_sq_domains">域名</string>
+    <string name="map_sq_blocked">已拦截</string>
+    <plurals name="map_connections">
+        <item quantity="other">%d 个连接</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="other">已拦截 %d</item>
+    </plurals>
+    <string name="map_scope_session">本次会话</string>
+    <string name="map_scope_today">今天</string>
+    <string name="map_scope_week">7 天</string>
+    <string name="map_scope_month">30 天</string>
+    <string name="map_blocked_only">已拦截</string>
+    <string name="map_trackers_only">跟踪器</string>
+    <string name="map_block_country">拦截 %1$s</string>
+    <string name="map_block_country_body">任何应用都不能连接此国家/地区的服务器。仅对新连接生效。</string>
+</resources>

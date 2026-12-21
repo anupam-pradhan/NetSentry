@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">실시간 로그</string>
+    <string name="log_live">실시간 · 이벤트 %1$d개 · %2$d개 차단</string>
+    <string name="log_paused">일시정지 · 이벤트 %1$d개 · %2$d개 차단</string>
+    <string name="log_filter_all">전체</string>
+    <string name="log_filter_blocked">차단됨</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">연결</string>
+    <string name="log_blocked">차단됨</string>
+    <string name="log_empty_title">아직 조용해요</string>
+    <string name="log_empty_body">NetSentry를 켜면 모든 연결이 발생하는 즉시 여기에 표시돼요.</string>
+    <string name="log_filtered_title">아직 아무것도 없어요</string>
+    <string name="log_filtered_body">이 필터에 맞는 최근 이벤트가 없어요.</string>
+    <string name="rule_default">기본값</string>
+    <string name="rule_allow_here">이 앱에서 허용</string>
+    <string name="rule_block_here">이 앱에서 차단</string>
+    <string name="rule_allow_everywhere">모든 곳에서 허용</string>
+    <string name="rule_block_everywhere">모든 곳에서 차단</string>
+    <string name="log_export">기록을 CSV로 내보내기</string>
+    <string name="log_export_share">사본 공유</string>
+    <string name="log_export_save">기기에 저장</string>
+    <string name="log_export_busy">파일 준비 중</string>
+    <string name="log_export_failed">파일을 저장하지 못했어요</string>
+    <plurals name="log_exported">
+        <item quantity="other">%1$d행 저장됨</item>
+    </plurals>
+</resources>
