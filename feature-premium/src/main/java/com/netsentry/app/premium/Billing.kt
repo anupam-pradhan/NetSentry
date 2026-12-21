@@ -30,8 +30,8 @@ import kotlinx.coroutines.flow.update
  * Google Play purchases and the ad-country rule.
  *
  * Prices are never written in the app: Google Play returns each plan's price in the buyer's own
- * currency. In [AdCountries.CODES] the app is paid for by ads instead, and premium items open one by
- * one with a rewarded ad; a paid plan removes the ads and opens everything.
+ * currency. In [AdCountries.CODES] the app is paid for by ads instead and every feature is free;
+ * a plan there only removes the ads. Elsewhere a plan opens the Pro features.
  */
 class Billing(context: Context, private val store: PremiumStore, private val forceCountry: String) : PurchasesUpdatedListener {
     data class Plan(

@@ -4,7 +4,6 @@ package com.netsentry.app.premium
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -30,28 +29,26 @@ class PremiumStateTest {
     }
 
     @Test
-    fun planOpensEveryFeature() {
-        val pro = PremiumState(pro = true)
-        Feature.entries.forEach { assertTrue(pro.has(it.key, day)) }
-        Feature.entries.forEach { assertFalse(PremiumState().has(it.key, day)) }
+    fun payingCountryNeedsAPlanForProFeatures() {
+        Feature.entries.forEach { assertFalse(PremiumState().has(it.key)) }
+        Feature.entries.forEach { assertTrue(PremiumState(pro = true).has(it.key)) }
     }
 
     @Test
-    fun adUnlockOpensOneFeatureFor24Hours() {
-        val state = PremiumState(adRegion = true).withUnlock(Feature.Tor.key, day)
-        assertTrue(state.has(Feature.Tor.key, day))
-        assertTrue(state.has(Feature.Tor.key, day + 24 * hour - 1))
-        assertFalse(state.has(Feature.Tor.key, day + 24 * hour))
-        assertFalse(state.has(Feature.Map.key, day))
-        assertEquals(day + 24 * hour, state.unlockedUntil(Feature.Tor.key, day))
-        assertNull(state.unlockedUntil(Feature.Tor.key, day + 25 * hour))
+    fun adCountryGetsEveryFeatureFreeAndAPlanOnlyRemovesAds() {
+        val free = PremiumState(adRegion = true)
+        Feature.entries.forEach { assertTrue(free.has(it.key)) }
+        assertTrue(free.showAds)
+        val paid = PremiumState(adRegion = true, pro = true)
+        Feature.entries.forEach { assertTrue(paid.has(it.key)) }
+        assertFalse(paid.showAds)
     }
 
     @Test
-    fun newUnlockDropsEndedOnes() {
-        val old = PremiumState().withUnlock(Feature.Map.key, day)
-        val later = old.withUnlock(Feature.Tor.key, day + 30 * hour)
-        assertEquals(setOf(Feature.Tor.key), later.unlocks.keys)
+    fun unknownCountryCountsAsPaying() {
+        val unknown = PremiumState() // Play country not read yet: adRegion stays false
+        assertFalse(unknown.showAds)
+        assertFalse(unknown.allOpen)
     }
 
     @Test
@@ -73,12 +70,5 @@ class PremiumStateTest {
         val tomorrow = day + 24 * hour
         assertEquals(0, state.adPassProgress(tomorrow))
         assertEquals(1, state.withAdWatched(tomorrow, tomorrow + 24 * hour).adPassProgress(tomorrow))
-    }
-
-    @Test
-    fun unlocksSurviveSavingAndBadEntriesAreSkipped() {
-        val unlocks = mapOf("tor" to 5L, "map" to 9L)
-        assertEquals(unlocks, PremiumState.parseUnlocks(PremiumState.formatUnlocks(unlocks)))
-        assertEquals(mapOf("tor" to 5L), PremiumState.parseUnlocks(setOf("tor|5", "broken", "|7", "map|x")))
     }
 }

@@ -30,7 +30,7 @@ import com.netsentry.app.design.R as DesignR
 /** Lock icon drawn on gated controls. */
 val LockIcon: Int = DesignR.drawable.ph_lock_simple
 
-/** The Pro state, re-read every minute so a 24-hour unlock closes on time. */
+/** The Pro state; recomposes when a plan or the Play country changes. */
 @Composable
 fun rememberPremiumState(): PremiumState {
     if (!Pro.ready) return PremiumState(pro = true)
@@ -50,13 +50,9 @@ fun rememberMinute(): Long {
     return now
 }
 
-/** True when [feature] is open right now; recomposes when Pro changes or an unlock runs out. */
+/** True when [feature] is open; recomposes when a plan or the Play country changes. */
 @Composable
-fun rememberProOpen(feature: Feature): Boolean {
-    val state = rememberPremiumState()
-    val now = rememberMinute()
-    return state.has(feature.key, now)
-}
+fun rememberProOpen(feature: Feature): Boolean = rememberPremiumState().has(feature.key)
 
 /** A small lock on a disc, for the corner of a round gated button. */
 @Composable

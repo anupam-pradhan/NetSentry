@@ -6,8 +6,8 @@ import androidx.annotation.StringRes
 
 /**
  * The extras that NetSentry Pro opens. Everything else (per-app blocking, the live log, domain rules,
- * built-in blocklists, DNS, today's dashboard) is free for everyone. In ad countries each extra can
- * also be opened for [PremiumState.UNLOCK_MS] with one rewarded ad.
+ * built-in blocklists, DNS, today's dashboard) is free for everyone. In ad countries these extras are free
+ * too, paid for by ads; everywhere else they need a plan.
  */
 enum class Feature(val key: String, @StringRes val title: Int) {
     Lockdown("lockdown", R.string.feature_lockdown),

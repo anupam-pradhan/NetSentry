@@ -13,7 +13,7 @@ What you can do:
 • Light and dark mode
 
 Free: per-app Wi-Fi and mobile data blocking, the live log, domain rules, built-in blocklists, encrypted DNS and today's numbers.
-NetSentry Pro (lifetime, yearly or monthly plan through Google Play) adds lockdown mode, your own blocklists, Tor and your own WireGuard VPN for chosen apps, the world map, past days and log export. In some countries NetSentry is free with a small banner, and any Pro feature can be opened for 24 hours by watching a short ad. A plan removes all ads.
+NetSentry Pro (lifetime, yearly or monthly plan through Google Play) adds lockdown mode, your own blocklists, Tor and your own WireGuard VPN for chosen apps, the world map, past days and log export. In some countries every feature, Pro included, is free with a small banner ad; there a plan simply removes the ads.
 
 NetSentry never opens encrypted traffic. It sees where an app connects, not what it sends.
 

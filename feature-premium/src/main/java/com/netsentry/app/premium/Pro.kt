@@ -45,16 +45,15 @@ object Pro {
         billing.refresh()
     }
 
-    /** True when [feature] may be used right now. Everything counts as open before [init] (previews). */
-    fun isOpen(feature: Feature, now: Long = System.currentTimeMillis()): Boolean =
-        !ready || store.value.has(feature.key, now)
+    /** True when [feature] may be used. Everything counts as open before [init] (previews). */
+    fun isOpen(feature: Feature): Boolean = !ready || store.value.has(feature.key)
 
     /** Runs [action] when [feature] is open, otherwise offers to unlock it. */
     fun runOrAsk(feature: Feature, action: () -> Unit) {
         if (isOpen(feature)) action() else ask(feature)
     }
 
-    /** Shows the unlock dialog for [feature] (an ad in ad countries, the plans everywhere). */
+    /** Shows the "part of Pro" dialog for [feature], which leads to the plans. */
     fun ask(feature: Feature) {
         if (!isOpen(feature)) asking.value = feature
     }

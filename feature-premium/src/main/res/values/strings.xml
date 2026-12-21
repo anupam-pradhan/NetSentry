@@ -14,17 +14,16 @@
     <string name="pro_back">Back</string>
     <string name="pro_settings_entry">NetSentry Pro</string>
     <string name="pro_settings_entry_pro">Pro is active. Thank you!</string>
-    <string name="pro_settings_entry_ads">Remove ads and open every extra</string>
+    <string name="pro_settings_entry_ads">Every feature is free here. Pro removes the ads.</string>
     <string name="pro_settings_entry_other">Lockdown, Tor, your VPN, the map and more</string>
     <string name="pro_active">Pro is active on this Google account. Every feature is open and there are no ads.</string>
     <string name="pro_ad_region">Every NetSentry feature is free here, with a small banner on the main tabs. Pick a plan to remove the ads, or watch 3 short ads for an ad-free day.</string>
     <string name="pro_other">NetSentry has no ads. Blocking, the live log, DNS and today\'s numbers are free. A plan opens the extras below and keeps the project going.</string>
     <string name="pro_plans">Plans</string>
-    <string name="pro_features">What Pro opens</string>
+    <string name="pro_features">Pro features</string>
     <string name="pro_item_open">Open</string>
-    <string name="pro_item_until">Open until %1$s</string>
+    <string name="pro_item_free_ads">Free here, with ads</string>
     <string name="pro_item_locked">With a plan</string>
-    <string name="pro_item_locked_ad">Tap to open for 24 hours with one ad</string>
     <string name="pro_restore">Restore purchases</string>
     <string name="pro_loading">Loading plans from Google Play…</string>
     <string name="pro_unavailable">Plans could not be loaded. Check that Google Play is signed in and try again later.</string>
@@ -45,15 +44,10 @@
     <string name="billing_failed">Google Play could not finish this. Please try again.</string>
 
     <string name="unlock_title">Unlock %1$s</string>
-    <string name="unlock_body_ads">Watch one short ad to use %1$s for the next 24 hours, or get a plan to open everything with no ads.</string>
     <string name="unlock_body_plans">%1$s is part of NetSentry Pro.</string>
-    <string name="unlock_watch">Watch an ad</string>
     <string name="unlock_loading">Loading ad…</string>
     <string name="unlock_plans">See plans</string>
     <string name="unlock_not_now">Not now</string>
-    <string name="unlock_closed">The ad was closed early, so nothing was unlocked.</string>
-    <string name="unlock_done">%1$s is open for 24 hours.</string>
-    <string name="unlock_gift">No ad was available, so %1$s is open for 24 hours anyway.</string>
 
     <string name="adfree_title">Ad-free day</string>
     <string name="adfree_body">Watch %1$d short ads today and the banners go away until tomorrow.</string>

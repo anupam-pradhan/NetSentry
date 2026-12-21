@@ -3,7 +3,6 @@
 package com.netsentry.app.premium
 
 import android.app.Activity
-import android.text.format.DateFormat
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.border
@@ -50,7 +49,6 @@ import com.netsentry.app.design.Spacing
 import com.netsentry.app.design.Tile
 import com.netsentry.app.design.tabular
 import java.util.Calendar
-import java.util.Date
 import kotlinx.coroutines.launch
 import com.netsentry.app.design.R as DesignR
 
@@ -206,22 +204,18 @@ private fun DayPass(state: PremiumState, activity: Activity?) {
     }
 }
 
-/** Every Pro feature with its state: open with Pro, open until a time, or locked. */
+/** Every Pro feature with its state: open (with a plan, or free here with ads) or needs a plan. */
 @Composable
 private fun Features(state: PremiumState) {
     val c = NetSentry.colors
-    val context = LocalContext.current
-    val now = rememberMinute()
     Tile(Modifier.fillMaxWidth()) {
         Feature.entries.forEachIndexed { i, feature ->
             if (i > 0) HorizontalDivider(color = c.outline)
-            val until = state.unlockedUntil(feature.key, now)
-            val open = state.has(feature.key, now)
+            val open = state.has(feature.key)
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .clickable(enabled = !open && state.showAds) { Pro.ask(feature) },
+                    .heightIn(min = 56.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
@@ -234,12 +228,11 @@ private fun Features(state: PremiumState) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(feature.title), style = NetSentry.type.body)
                     val note = when {
-                        state.pro -> stringResource(R.string.pro_item_open)
-                        until != null -> stringResource(R.string.pro_item_until, DateFormat.getTimeFormat(context).format(Date(until)))
-                        state.showAds -> stringResource(R.string.pro_item_locked_ad)
-                        else -> stringResource(R.string.pro_item_locked)
+                        state.pro -> R.string.pro_item_open
+                        state.adRegion -> R.string.pro_item_free_ads
+                        else -> R.string.pro_item_locked
                     }
-                    Text(note, style = NetSentry.type.label, color = c.muted)
+                    Text(stringResource(note), style = NetSentry.type.label, color = c.muted)
                 }
             }
         }

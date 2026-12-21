@@ -65,7 +65,7 @@
 
 **Built to be light and private**
 - No account, no analytics, no cloud. Nothing about your traffic leaves the phone, and it is never used for ads.
-- **NetSentry Pro** (Google Play plans) opens lockdown, your own blocklists, Tor and your VPN, the world map, past days and log export. In some countries the Play build shows a small AdMob banner on the main tabs instead, and a Pro feature can be opened for 24 hours with a rewarded ad; a plan removes ads everywhere.
+- **NetSentry Pro** (Google Play plans) opens lockdown, your own blocklists, Tor and your VPN, the world map, past days and log export. In some countries the Play build opens every feature for free and shows a small AdMob banner on the main tabs instead; a plan there only removes the ads. Optional rewarded ads buy an ad-free day.
 - Screens pause their work in the background and history is written in batches, to keep battery use low.
 
 ## Screenshots
