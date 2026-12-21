@@ -222,7 +222,7 @@ object History {
     fun start(range: Range): Long = when (range) {
         Range.Today -> UsageStore.dayStart(System.currentTimeMillis())
         Range.Week -> System.currentTimeMillis() - TimeUnit.DAYS.toMillis(WEEK_DAYS)
-        Range.Month -> System.currentTimeMillis() - TimeUnit.DAYS.toMillis(KEEP_DAYS)
+        Range.Month -> System.currentTimeMillis() - TimeUnit.DAYS.toMillis(MONTH_DAYS)
         Range.Year -> Calendar.getInstance().apply {
             timeInMillis = UsageStore.dayStart(System.currentTimeMillis())
             add(Calendar.YEAR, -1)
@@ -246,6 +246,7 @@ object History {
     private const val FLUSH_IDLE_MS = 10_000L
     private const val PRUNE_EVERY_MS = 3_600_000L
     private const val WEEK_DAYS = 7L
+    private const val MONTH_DAYS = 30L
     private const val KEEP_ROWS = 200_000
     private const val RECENT_ROWS = 1_000
     private const val MAP_ROWS = 5_000
