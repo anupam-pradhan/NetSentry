@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">लाइव लॉग</string>
+    <string name="log_live">लाइव · %1$d इवेंट · %2$d ब्लॉक</string>
+    <string name="log_paused">रुका हुआ · %1$d इवेंट · %2$d ब्लॉक</string>
+    <string name="log_filter_all">सभी</string>
+    <string name="log_filter_blocked">ब्लॉक</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">कनेक्शन</string>
+    <string name="log_blocked">ब्लॉक</string>
+    <string name="log_empty_title">अभी सब शांत है</string>
+    <string name="log_empty_body">NetSentry चालू करें, हर कनेक्शन होते ही यहाँ दिखेगा।</string>
+    <string name="log_filtered_title">अभी यहाँ कुछ नहीं</string>
+    <string name="log_filtered_body">इस फ़िल्टर से कोई हाल का इवेंट नहीं मिला।</string>
+    <string name="rule_default">डिफ़ॉल्ट</string>
+    <string name="rule_allow_here">इस ऐप के लिए अनुमति दें</string>
+    <string name="rule_block_here">इस ऐप के लिए ब्लॉक करें</string>
+    <string name="rule_allow_everywhere">हर जगह अनुमति दें</string>
+    <string name="rule_block_everywhere">हर जगह ब्लॉक करें</string>
+    <string name="log_export">हिस्ट्री CSV में एक्सपोर्ट करें</string>
+    <string name="log_export_share">कॉपी शेयर करें</string>
+    <string name="log_export_save">डिवाइस में सेव करें</string>
+    <string name="log_export_busy">फ़ाइल तैयार हो रही है</string>
+    <string name="log_export_failed">फ़ाइल सेव नहीं हो सकी</string>
+    <plurals name="log_exported">
+        <item quantity="one">%1$d पंक्ति सेव हुई</item>
+        <item quantity="other">%1$d पंक्तियाँ सेव हुईं</item>
+    </plurals>
+</resources>

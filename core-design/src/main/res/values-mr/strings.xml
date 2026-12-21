@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_description">संरक्षण</string>
+    <string name="power_state_off">बंद</string>
+    <string name="power_state_connecting">सुरू होत आहे</string>
+    <string name="power_state_on">सुरू</string>
+    <string name="state_retry">पुन्हा प्रयत्न करा</string>
+    <string name="state_loading">लोड होत आहे</string>
+    <string name="nav_back">मागे</string>
+    <string name="kit_done">झाले</string>
+    <string name="kit_save">सेव्ह करा</string>
+    <string name="kit_cancel">रद्द करा</string>
+    <string name="kit_search_apps">ॲप्स शोधा</string>
+    <string name="kit_no_apps">कोणतेही ॲप जुळले नाही.</string>
+    <string name="kit_every_day">दररोज</string>
+    <string name="kit_from">%1$s पासून</string>
+    <string name="kit_to">%1$s पर्यंत</string>
+    <string name="kit_overnight">रात्रभर चालते, दुसऱ्या दिवसापर्यंत.</string>
+    <string name="kit_minutes">%1$d मि</string>
+    <string name="kit_hours_minutes">%1$d तास %2$d मि</string>
+</resources>

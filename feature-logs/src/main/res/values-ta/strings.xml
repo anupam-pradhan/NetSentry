@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">நேரலைப் பதிவு</string>
+    <string name="log_live">நேரலை · %1$d நிகழ்வுகள் · %2$d தடுப்பு</string>
+    <string name="log_paused">இடைநிறுத்தம் · %1$d நிகழ்வுகள் · %2$d தடுப்பு</string>
+    <string name="log_filter_all">அனைத்தும்</string>
+    <string name="log_filter_blocked">தடுக்கப்பட்டவை</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">இணைப்புகள்</string>
+    <string name="log_blocked">தடுக்கப்பட்டது</string>
+    <string name="log_empty_title">இப்போதைக்கு அமைதி</string>
+    <string name="log_empty_body">NetSentry ஐ இயக்குங்கள், ஒவ்வொரு இணைப்பும் நடக்கும்போதே இங்கே தோன்றும்.</string>
+    <string name="log_filtered_title">இங்கே இன்னும் எதுவும் இல்லை</string>
+    <string name="log_filtered_body">இந்த ஃபில்டருக்குப் பொருந்தும் சமீபத்திய நிகழ்வுகள் இல்லை.</string>
+    <string name="rule_default">இயல்புநிலை</string>
+    <string name="rule_allow_here">இந்த ஆப்புக்கு அனுமதி</string>
+    <string name="rule_block_here">இந்த ஆப்புக்குத் தடு</string>
+    <string name="rule_allow_everywhere">எல்லா இடத்திலும் அனுமதி</string>
+    <string name="rule_block_everywhere">எல்லா இடத்திலும் தடு</string>
+    <string name="log_export">வரலாற்றை CSV ஆக ஏற்றுமதி செய்</string>
+    <string name="log_export_share">நகலைப் பகிர்</string>
+    <string name="log_export_save">சாதனத்தில் சேமி</string>
+    <string name="log_export_busy">கோப்பு தயாராகிறது</string>
+    <string name="log_export_failed">கோப்பைச் சேமிக்க முடியவில்லை</string>
+    <plurals name="log_exported">
+        <item quantity="one">%1$d வரிசை சேமிக்கப்பட்டது</item>
+        <item quantity="other">%1$d வரிசைகள் சேமிக்கப்பட்டன</item>
+    </plurals>
+</resources>

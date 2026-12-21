@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">लाइव्ह लॉग</string>
+    <string name="log_live">लाइव्ह · %1$d इव्हेंट · %2$d ब्लॉक</string>
+    <string name="log_paused">थांबवले · %1$d इव्हेंट · %2$d ब्लॉक</string>
+    <string name="log_filter_all">सर्व</string>
+    <string name="log_filter_blocked">ब्लॉक</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">कनेक्शन</string>
+    <string name="log_blocked">ब्लॉक</string>
+    <string name="log_empty_title">सध्या शांत आहे</string>
+    <string name="log_empty_body">NetSentry सुरू करा, प्रत्येक कनेक्शन होताच इथे दिसेल.</string>
+    <string name="log_filtered_title">इथे अजून काही नाही</string>
+    <string name="log_filtered_body">या फिल्टरशी जुळणारे अलीकडील इव्हेंट नाहीत.</string>
+    <string name="rule_default">डीफॉल्ट</string>
+    <string name="rule_allow_here">या ॲपसाठी परवानगी द्या</string>
+    <string name="rule_block_here">या ॲपसाठी ब्लॉक करा</string>
+    <string name="rule_allow_everywhere">सगळीकडे परवानगी द्या</string>
+    <string name="rule_block_everywhere">सगळीकडे ब्लॉक करा</string>
+    <string name="log_export">इतिहास CSV म्हणून एक्सपोर्ट करा</string>
+    <string name="log_export_share">कॉपी शेअर करा</string>
+    <string name="log_export_save">डिव्हाइसवर सेव्ह करा</string>
+    <string name="log_export_busy">फाइल तयार होत आहे</string>
+    <string name="log_export_failed">फाइल सेव्ह करता आली नाही</string>
+    <plurals name="log_exported">
+        <item quantity="one">%1$d ओळ सेव्ह केली</item>
+        <item quantity="other">%1$d ओळी सेव्ह केल्या</item>
+    </plurals>
+</resources>

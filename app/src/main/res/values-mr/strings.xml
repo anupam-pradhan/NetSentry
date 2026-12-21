@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">होम</string>
+    <string name="tab_apps">ॲप्स</string>
+    <string name="tab_map">नकाशा</string>
+    <string name="tab_log">लॉग</string>
+    <string name="tab_settings">सेटिंग्ज</string>
+    <string name="uid_unknown">अज्ञात किंवा सिस्टम</string>
+    <string name="uid_system">Android सिस्टम</string>
+    <string name="onb_local_title">फायरवॉल जे *तुमच्या फोनवरच* चालते</string>
+    <string name="onb_local_body">NetSentry Android च्या VPN स्लॉटमधून तुमची ॲप्स करत असलेले प्रत्येक कनेक्शन पाहते. हा लोकल VPN आहे: तुमचे ट्रॅफिक आमच्या कोणत्याही सर्व्हरवर जात नाही, कारण आमचा सर्व्हरच नाही.</string>
+    <string name="onb_private_title">फोनबाहेर *काहीही* जात नाही</string>
+    <string name="onb_private_body">ना अकाउंट, ना ॲनालिटिक्स, ना क्लाउड. तुमचे ट्रॅफिक आम्हाला पाठवले जात नाही किंवा जाहिरातींसाठी वापरले जात नाही. फक्त तुम्ही निवडलेल्या ब्लॉकलिस्ट डाउनलोड होतात, आणि त्याही बंद करता येतात.</string>
+    <string name="onb_tls_title">*कुठे* ते, काय ते कधीच नाही</string>
+    <string name="onb_tls_body">NetSentry फक्त गंतव्य वाचते, जसे graph.facebook.com. ते HTTPS कधीच डिक्रिप्ट करत नाही, त्यामुळे तुमचे मेसेज आणि पासवर्ड सुरक्षित राहतात.</string>
+    <string name="onb_vpn_title">*लोकल VPN* ला परवानगी द्या</string>
+    <string name="onb_vpn_body">Android एकदाच विचारते. एका वेळी एकच VPN ॲप चालू शकते, त्यामुळे NetSentry दुसऱ्या VPN सोबत चालू शकत नाही.</string>
+    <string name="onb_notif_title">एक *शांत* नोटिफिकेशन</string>
+    <string name="onb_notif_body">NetSentry चालू असताना Android ला ते लागते. त्यात काय ब्लॉक झाले ते दिसते आणि थांबवा बटणही असते.</string>
+    <string name="onb_battery_title">NetSentry *चालू* ठेवा</string>
+    <string name="onb_battery_body">%1$s सह काही फोन बॅटरी वाचवण्यासाठी बॅकग्राउंड ॲप्स थांबवतात. ॲप माहितीमध्ये बॅटरी उघडा आणि अनिर्बंधित निवडा, म्हणजे संरक्षण गुपचूप बंद होणार नाही.</string>
+    <string name="onb_next">पुढे चला</string>
+    <string name="onb_skip">ओळख वगळा</string>
+    <string name="onb_vpn_action">VPN ला परवानगी द्या</string>
+    <string name="onb_notif_action">नोटिफिकेशनना परवानगी द्या</string>
+    <string name="onb_battery_action">ॲप माहिती उघडा</string>
+    <string name="onb_not_now">आता नको</string>
+    <string name="onb_finish">पूर्ण करा</string>
+    <string name="onb_permission_step">पायरी %1$d / %2$d</string>
+    <string name="onb_progress">पान %1$d / %2$d</string>
+    <string name="widget_label">NetSentry संरक्षण</string>
+    <string name="widget_description">संरक्षण सुरू की बंद, आणि आज काय ब्लॉक झाले.</string>
+    <string name="widget_on">संरक्षित</string>
+    <string name="widget_off">संरक्षण बंद</string>
+    <string name="widget_turn_on">सुरू करा</string>
+    <string name="widget_turn_off">बंद करा</string>
+    <string name="widget_blocked_label">आज ब्लॉक</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="one">आज %s ब्लॉक</item>
+        <item quantity="other">आज %s ब्लॉक</item>
+    </plurals>
+</resources>

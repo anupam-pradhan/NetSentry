@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_description">सुरक्षा</string>
+    <string name="power_state_off">बंद</string>
+    <string name="power_state_connecting">शुरू हो रहा है</string>
+    <string name="power_state_on">चालू</string>
+    <string name="state_retry">फिर से कोशिश करें</string>
+    <string name="state_loading">लोड हो रहा है</string>
+    <string name="nav_back">वापस</string>
+    <string name="kit_done">हो गया</string>
+    <string name="kit_save">सेव करें</string>
+    <string name="kit_cancel">रद्द करें</string>
+    <string name="kit_search_apps">ऐप्स खोजें</string>
+    <string name="kit_no_apps">कोई ऐप नहीं मिला।</string>
+    <string name="kit_every_day">हर दिन</string>
+    <string name="kit_from">%1$s से</string>
+    <string name="kit_to">%1$s तक</string>
+    <string name="kit_overnight">रात भर चलता है, अगले दिन तक।</string>
+    <string name="kit_minutes">%1$d मिनट</string>
+    <string name="kit_hours_minutes">%1$d घं %2$d मिनट</string>
+</resources>

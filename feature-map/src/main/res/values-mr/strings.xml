@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">कुठे गेले</string>
+    <string name="map_empty">NetSentry सुरू करा, ॲप्स कनेक्ट होताच आर्क दिसतील.</string>
+    <string name="map_hint">फिरवण्यासाठी ओढा. एखाद्या बिंदूवर किंवा देशावर टॅप करून त्याचे सर्व ट्रॅफिक पाहा.</string>
+    <plurals name="map_globe_description">
+        <item quantity="one">%d देशाशी कनेक्शन असलेला ग्लोब. खालील यादीत तीच माहिती आहे.</item>
+        <item quantity="other">%d देशांशी कनेक्शन असलेला ग्लोब. खालील यादीत तीच माहिती आहे.</item>
+    </plurals>
+    <string name="map_all_apps">सर्व ॲप्स</string>
+    <string name="map_search_apps">ॲप्स शोधा</string>
+    <string name="map_done">झाले</string>
+    <plurals name="map_n_apps">
+        <item quantity="one">%d ॲप</item>
+        <item quantity="other">%d ॲप्स</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="one">%d ॲप दाखवा</item>
+        <item quantity="other">%d ॲप्स दाखवा</item>
+    </plurals>
+    <string name="map_edge">%1$s एज</string>
+    <string name="map_edge_explain">जवळच्या सर्व्हरवरून दिले, कंपनीच्या मूळ देशातून नाही.</string>
+    <string name="map_see_all">सर्व पाहा</string>
+    <string name="map_countries">देश</string>
+    <string name="map_back">ग्लोबवर परत</string>
+    <string name="map_apps">इथे गेलेली ॲप्स</string>
+    <plurals name="map_all_traffic">
+        <item quantity="one">सर्व ट्रॅफिक · %d कनेक्शन</item>
+        <item quantity="other">सर्व ट्रॅफिक · %d कनेक्शन</item>
+    </plurals>
+    <string name="map_sq_connections">कनेक्शन</string>
+    <string name="map_sq_apps">ॲप्स</string>
+    <string name="map_sq_domains">डोमेन</string>
+    <string name="map_sq_blocked">ब्लॉक</string>
+    <plurals name="map_connections">
+        <item quantity="one">%d कनेक्शन</item>
+        <item quantity="other">%d कनेक्शन</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="one">%d ब्लॉक</item>
+        <item quantity="other">%d ब्लॉक</item>
+    </plurals>
+    <string name="map_scope_session">हे सत्र</string>
+    <string name="map_scope_today">आज</string>
+    <string name="map_scope_week">7 दिवस</string>
+    <string name="map_scope_month">30 दिवस</string>
+    <string name="map_blocked_only">ब्लॉक</string>
+    <string name="map_trackers_only">ट्रॅकर</string>
+    <string name="map_block_country">%1$s ब्लॉक करा</string>
+    <string name="map_block_country_body">कोणतेही ॲप या देशातील सर्व्हरशी कनेक्ट होणार नाही. फक्त नवीन कनेक्शनसाठी.</string>
+</resources>

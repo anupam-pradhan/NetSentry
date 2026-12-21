@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">రక్షణ స్థితి</string>
+    <string name="engine_notif_title">NetSentry ఆన్‌లో ఉంది</string>
+    <string name="engine_notif_lockdown">లాక్‌డౌన్ ఆన్‌లో ఉంది</string>
+    <string name="engine_notif_text">మీ యాప్‌ల కనెక్షన్‌లను గమనిస్తోంది, ఈ ఫోన్‌లోనే.</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="one">NetSentry మొదలైనప్పటి నుండి %d కనెక్షన్ బ్లాక్ అయింది.</item>
+        <item quantity="other">NetSentry మొదలైనప్పటి నుండి %d కనెక్షన్‌లు బ్లాక్ అయ్యాయి.</item>
+    </plurals>
+    <string name="engine_notif_stop">ఆపండి</string>
+    <string name="engine_tile">రక్షణ</string>
+    <string name="engine_tile_on">ఆన్</string>
+    <string name="engine_tile_off">ఆఫ్</string>
+    <string name="ch_new_apps">కొత్త యాప్‌లు</string>
+    <string name="ch_alerts">భద్రతా హెచ్చరికలు</string>
+    <string name="ch_digest">వారపు ప్రైవసీ సారాంశం</string>
+    <string name="ch_caps">డేటా పరిమితులు</string>
+    <string name="ch_focus">ఫోకస్ మోడ్</string>
+    <string name="n_new_app_title">%1$s ఇన్‌స్టాల్ అయింది</string>
+    <string name="n_new_app_text">ఇది ఇంటర్నెట్ వాడగలదు. ఇది ఏమి చేయాలో ఎంచుకోండి.</string>
+    <string name="n_new_app_blocked_text">కొత్త యాప్‌లకు మీ డిఫాల్ట్ ప్రకారం బ్లాక్ అయింది.</string>
+    <string name="n_new_app_wifi_text">కొత్త యాప్‌లకు మీ డిఫాల్ట్ ప్రకారం Wi-Fi మాత్రమే.</string>
+    <string name="n_update_internet_title">%1$s ఇప్పుడు ఇంటర్నెట్ వాడగలదు</string>
+    <string name="n_update_internet_text">తాజా అప్‌డేట్ ఇంటర్నెట్ యాక్సెస్‌ను జోడించింది.</string>
+    <string name="a_block">బ్లాక్ చేయండి</string>
+    <string name="a_allow">అనుమతించండి</string>
+    <string name="a_wifi_only">Wi-Fi మాత్రమే</string>
+    <string name="a_allow_30">30 నిమి. అనుమతించండి</string>
+    <string name="a_end_early">ఇప్పుడే ముగించండి</string>
+    <string name="a_turn_on">ఆన్ చేయండి</string>
+    <string name="n_malware_title">ప్రమాదకర సైట్ బ్లాక్ చేయబడింది</string>
+    <string name="n_malware_text">%1$s, %2$s ను చేరడానికి ప్రయత్నించింది. ఇది తెలిసిన మాల్‌వేర్ లేదా ఫిషింగ్ సైట్.</string>
+    <string name="n_stopped_title">రక్షణ ఆఫ్‌లో ఉంది</string>
+    <string name="n_stopped_text">NetSentry ఆగిపోయింది. మళ్లీ ఆన్ చేయడానికి ట్యాప్ చేయండి.</string>
+    <string name="n_tamper_title">రక్షణ ఆఫ్ చేయబడింది</string>
+    <string name="n_tamper_text">మీ PIN లాక్ ఆన్‌లో ఉండగా NetSentry ఆపబడింది.</string>
+    <string name="n_cap_warn_title">%1$s తన డేటా పరిమితిలో 80%% వాడింది</string>
+    <string name="n_cap_full_title">%1$s తన డేటా పరిమితిని చేరింది</string>
+    <string name="n_cap_text">ఈ %3$s %2$s లో %1$s వాడింది.</string>
+    <string name="n_cap_blocked">పరిమితి రీసెట్ అయ్యే వరకు బ్లాక్.</string>
+    <string name="n_pack_warn_title">మీ మొబైల్ ప్యాక్‌లో 80%% వాడారు</string>
+    <string name="n_pack_full_title">మొబైల్ ప్యాక్ అయిపోయింది</string>
+    <string name="n_pack_text">ఈరోజు %1$s మిగిలి ఉంది.</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">మొబైల్ డేటా</string>
+    <string name="period_day">రోజు</string>
+    <string name="period_month">నెల</string>
+    <string name="n_digest_title">ప్రైవసీలో మీ వారం</string>
+    <string name="n_digest_text">%1$d కనెక్షన్‌లు బ్లాక్ అయ్యాయి. %3$d కంపెనీల నుండి %2$d ట్రాకర్‌లు.</string>
+    <string name="n_focus_title">ఫోకస్ మోడ్</string>
+    <plurals name="n_focus_text">
+        <item quantity="one">టైమర్ ముగిసే వరకు %d యాప్ ఆఫ్‌లైన్‌లో ఉంది.</item>
+        <item quantity="other">టైమర్ ముగిసే వరకు %d యాప్‌లు ఆఫ్‌లైన్‌లో ఉన్నాయి.</item>
+    </plurals>
+    <string name="n_first_minute_title">%1$s మొదటి నిమిషం</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="one">%d సర్వర్‌ను సంప్రదించింది.</item>
+        <item quantity="other">%d సర్వర్‌లను సంప్రదించింది.</item>
+    </plurals>
+    <string name="panic_tile">అన్నీ బ్లాక్ చేయండి</string>
+    <string name="ch_game">గేమ్ మోడ్</string>
+    <string name="a_allow_hour">1 గంట అనుమతించండి</string>
+    <string name="a_end">ముగించండి</string>
+    <string name="n_game_title">గేమ్ మోడ్ ఆన్‌లో ఉంది</string>
+    <plurals name="n_game_text">
+        <item quantity="one">మీ గేమ్, వాయిస్ చాట్ మాత్రమే ఆన్‌లైన్‌లో ఉంటాయి. డౌన్‌లోడ్‌లు, అప్‌డేట్‌లు ఆగుతాయి.</item>
+        <item quantity="other">మీ %d గేమ్‌లు, వాయిస్ చాట్ మాత్రమే ఆన్‌లైన్‌లో ఉంటాయి. డౌన్‌లోడ్‌లు, అప్‌డేట్‌లు ఆగుతాయి.</item>
+    </plurals>
+</resources>

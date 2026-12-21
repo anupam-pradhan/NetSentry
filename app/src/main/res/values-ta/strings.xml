@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">முகப்பு</string>
+    <string name="tab_apps">ஆப்ஸ்</string>
+    <string name="tab_map">வரைபடம்</string>
+    <string name="tab_log">பதிவு</string>
+    <string name="tab_settings">அமைப்புகள்</string>
+    <string name="uid_unknown">அறியப்படாதது அல்லது சிஸ்டம்</string>
+    <string name="uid_system">Android சிஸ்டம்</string>
+    <string name="onb_local_title">*உங்கள் ஃபோனிலேயே* இயங்கும் ஃபயர்வால்</string>
+    <string name="onb_local_body">உங்கள் ஆப்ஸ் செய்யும் ஒவ்வொரு இணைப்பையும் பார்க்க NetSentry, Android இன் VPN இடத்தைப் பயன்படுத்துகிறது. இது லோக்கல் VPN: உங்கள் டிராஃபிக் எங்கள் சர்வருக்குப் போவதில்லை, ஏனெனில் எங்களிடம் சர்வரே இல்லை.</string>
+    <string name="onb_private_title">ஃபோனிலிருந்து *எதுவும்* வெளியே போவதில்லை</string>
+    <string name="onb_private_body">கணக்கு இல்லை, அனலிட்டிக்ஸ் இல்லை, கிளவுட் இல்லை. உங்கள் டிராஃபிக் எங்களுக்கு அனுப்பப்படுவதில்லை, விளம்பரங்களுக்கும் பயன்படுத்தப்படுவதில்லை. நீங்கள் தேர்வுசெய்யும் பிளாக்லிஸ்ட்கள் மட்டுமே பதிவிறங்கும், அவற்றையும் முடக்கலாம்.</string>
+    <string name="onb_tls_title">*எங்கே* என்பது மட்டும், என்ன என்பதல்ல</string>
+    <string name="onb_tls_body">NetSentry graph.facebook.com போன்ற சேருமிடங்களை மட்டுமே படிக்கிறது. இது HTTPS ஐ ஒருபோதும் டீக்ரிப்ட் செய்வதில்லை, எனவே உங்கள் மெசேஜ்களும் கடவுச்சொற்களும் பாதுகாப்பாக இருக்கும்.</string>
+    <string name="onb_vpn_title">*லோக்கல் VPN* ஐ அனுமதியுங்கள்</string>
+    <string name="onb_vpn_body">Android ஒருமுறை மட்டுமே கேட்கும். ஒரே நேரத்தில் ஒரு VPN ஆப் மட்டுமே இயங்கும், எனவே NetSentry வேறு VPN உடன் சேர்ந்து இயங்காது.</string>
+    <string name="onb_notif_title">ஒரு *அமைதியான* அறிவிப்பு</string>
+    <string name="onb_notif_body">NetSentry இயங்கும்போது Android இதைக் கட்டாயமாக்குகிறது. எது தடுக்கப்பட்டது என்பதைக் காட்டும், நிறுத்த ஒரு பட்டனும் இருக்கும்.</string>
+    <string name="onb_battery_title">NetSentry ஐ *இயக்கத்தில்* வையுங்கள்</string>
+    <string name="onb_battery_body">%1$s உட்பட சில ஃபோன்கள் பேட்டரியைச் சேமிக்க பின்னணி ஆப்ஸை நிறுத்திவிடும். ஆப் தகவலில் பேட்டரியைத் திறந்து கட்டுப்பாடற்றது என்பதைத் தேர்வுசெய்யுங்கள், அப்போது பாதுகாப்பு அமைதியாக நின்றுவிடாது.</string>
+    <string name="onb_next">தொடர்க</string>
+    <string name="onb_skip">அறிமுகத்தைத் தவிர்</string>
+    <string name="onb_vpn_action">VPN ஐ அனுமதி</string>
+    <string name="onb_notif_action">அறிவிப்புகளை அனுமதி</string>
+    <string name="onb_battery_action">ஆப் தகவலைத் திற</string>
+    <string name="onb_not_now">இப்போது வேண்டாம்</string>
+    <string name="onb_finish">முடி</string>
+    <string name="onb_permission_step">படி %1$d / %2$d</string>
+    <string name="onb_progress">பக்கம் %1$d / %2$d</string>
+    <string name="widget_label">NetSentry பாதுகாப்பு</string>
+    <string name="widget_description">பாதுகாப்பு ஆன் அல்லது ஆஃப், இன்று தடுக்கப்பட்டவை.</string>
+    <string name="widget_on">பாதுகாக்கப்படுகிறது</string>
+    <string name="widget_off">பாதுகாப்பு ஆஃப்</string>
+    <string name="widget_turn_on">இயக்கு</string>
+    <string name="widget_turn_off">முடக்கு</string>
+    <string name="widget_blocked_label">இன்று தடுத்தவை</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="one">இன்று %s தடுக்கப்பட்டது</item>
+        <item quantity="other">இன்று %s தடுக்கப்பட்டன</item>
+    </plurals>
+</resources>

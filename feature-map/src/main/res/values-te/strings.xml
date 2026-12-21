@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">ఎక్కడికి వెళ్లింది</string>
+    <string name="map_empty">NetSentry ను ఆన్ చేయండి, యాప్‌లు కనెక్ట్ అయ్యే కొద్దీ ఆర్క్‌లు కనిపిస్తాయి.</string>
+    <string name="map_hint">తిప్పడానికి లాగండి. ఏదైనా చుక్క లేదా దేశంపై ట్యాప్ చేసి దాని మొత్తం ట్రాఫిక్ చూడండి.</string>
+    <plurals name="map_globe_description">
+        <item quantity="one">%d దేశంతో కనెక్షన్‌లు ఉన్న గ్లోబ్. కింది జాబితాలో అదే వివరాలు ఉన్నాయి.</item>
+        <item quantity="other">%d దేశాలతో కనెక్షన్‌లు ఉన్న గ్లోబ్. కింది జాబితాలో అదే వివరాలు ఉన్నాయి.</item>
+    </plurals>
+    <string name="map_all_apps">అన్ని యాప్‌లు</string>
+    <string name="map_search_apps">యాప్‌లను వెతకండి</string>
+    <string name="map_done">పూర్తయింది</string>
+    <plurals name="map_n_apps">
+        <item quantity="one">%d యాప్</item>
+        <item quantity="other">%d యాప్‌లు</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="one">%d యాప్ చూపండి</item>
+        <item quantity="other">%d యాప్‌లు చూపండి</item>
+    </plurals>
+    <string name="map_edge">%1$s ఎడ్జ్</string>
+    <string name="map_edge_explain">దగ్గరలోని సర్వర్ నుండి అందించబడింది, కంపెనీ స్వదేశం నుండి కాదు.</string>
+    <string name="map_see_all">అన్నీ చూడండి</string>
+    <string name="map_countries">దేశాలు</string>
+    <string name="map_back">గ్లోబ్‌కు తిరిగి</string>
+    <string name="map_apps">ఇక్కడికి వెళ్లిన యాప్‌లు</string>
+    <plurals name="map_all_traffic">
+        <item quantity="one">మొత్తం ట్రాఫిక్ · %d కనెక్షన్</item>
+        <item quantity="other">మొత్తం ట్రాఫిక్ · %d కనెక్షన్‌లు</item>
+    </plurals>
+    <string name="map_sq_connections">కనెక్షన్‌లు</string>
+    <string name="map_sq_apps">యాప్‌లు</string>
+    <string name="map_sq_domains">డొమైన్‌లు</string>
+    <string name="map_sq_blocked">బ్లాక్</string>
+    <plurals name="map_connections">
+        <item quantity="one">%d కనెక్షన్</item>
+        <item quantity="other">%d కనెక్షన్‌లు</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="one">%d బ్లాక్</item>
+        <item quantity="other">%d బ్లాక్</item>
+    </plurals>
+    <string name="map_scope_session">ఈ సెషన్</string>
+    <string name="map_scope_today">ఈరోజు</string>
+    <string name="map_scope_week">7 రోజులు</string>
+    <string name="map_scope_month">30 రోజులు</string>
+    <string name="map_blocked_only">బ్లాక్ అయినవి</string>
+    <string name="map_trackers_only">ట్రాకర్‌లు</string>
+    <string name="map_block_country">%1$s ను బ్లాక్ చేయండి</string>
+    <string name="map_block_country_body">ఈ దేశంలోని సర్వర్‌లకు ఏ యాప్ కనెక్ట్ కాలేదు. కొత్త కనెక్షన్‌లకు మాత్రమే.</string>
+</resources>

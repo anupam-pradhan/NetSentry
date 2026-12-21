@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">எங்கே போனது</string>
+    <string name="map_empty">NetSentry ஐ இயக்குங்கள், ஆப்ஸ் இணையும்போது வளைவுகள் தோன்றும்.</string>
+    <string name="map_hint">சுழற்ற இழுங்கள். ஒரு புள்ளி அல்லது நாட்டைத் தட்டி அதன் முழு டிராஃபிக்கையும் பாருங்கள்.</string>
+    <plurals name="map_globe_description">
+        <item quantity="one">%d நாட்டுடன் இணைப்புகள் உள்ள உலக உருண்டை. கீழே உள்ள பட்டியலில் அதே விவரங்கள் உள்ளன.</item>
+        <item quantity="other">%d நாடுகளுடன் இணைப்புகள் உள்ள உலக உருண்டை. கீழே உள்ள பட்டியலில் அதே விவரங்கள் உள்ளன.</item>
+    </plurals>
+    <string name="map_all_apps">அனைத்து ஆப்ஸும்</string>
+    <string name="map_search_apps">ஆப்ஸைத் தேடு</string>
+    <string name="map_done">முடிந்தது</string>
+    <plurals name="map_n_apps">
+        <item quantity="one">%d ஆப்</item>
+        <item quantity="other">%d ஆப்ஸ்</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="one">%d ஆப்பைக் காட்டு</item>
+        <item quantity="other">%d ஆப்ஸைக் காட்டு</item>
+    </plurals>
+    <string name="map_edge">%1$s எட்ஜ்</string>
+    <string name="map_edge_explain">அருகிலுள்ள சர்வரிலிருந்து வழங்கப்பட்டது, நிறுவனத்தின் சொந்த நாட்டிலிருந்து அல்ல.</string>
+    <string name="map_see_all">அனைத்தையும் பார்</string>
+    <string name="map_countries">நாடுகள்</string>
+    <string name="map_back">உலக உருண்டைக்குத் திரும்பு</string>
+    <string name="map_apps">இங்கே சென்ற ஆப்ஸ்</string>
+    <plurals name="map_all_traffic">
+        <item quantity="one">முழு டிராஃபிக் · %d இணைப்பு</item>
+        <item quantity="other">முழு டிராஃபிக் · %d இணைப்புகள்</item>
+    </plurals>
+    <string name="map_sq_connections">இணைப்புகள்</string>
+    <string name="map_sq_apps">ஆப்ஸ்</string>
+    <string name="map_sq_domains">டொமைன்கள்</string>
+    <string name="map_sq_blocked">தடுப்பு</string>
+    <plurals name="map_connections">
+        <item quantity="one">%d இணைப்பு</item>
+        <item quantity="other">%d இணைப்புகள்</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="one">%d தடுக்கப்பட்டது</item>
+        <item quantity="other">%d தடுக்கப்பட்டன</item>
+    </plurals>
+    <string name="map_scope_session">இந்த அமர்வு</string>
+    <string name="map_scope_today">இன்று</string>
+    <string name="map_scope_week">7 நாட்கள்</string>
+    <string name="map_scope_month">30 நாட்கள்</string>
+    <string name="map_blocked_only">தடுக்கப்பட்டவை</string>
+    <string name="map_trackers_only">டிராக்கர்கள்</string>
+    <string name="map_block_country">%1$s ஐத் தடு</string>
+    <string name="map_block_country_body">இந்த நாட்டிலுள்ள சர்வர்களுடன் எந்த ஆப்பும் இணைய முடியாது. புதிய இணைப்புகளுக்கு மட்டும்.</string>
+</resources>

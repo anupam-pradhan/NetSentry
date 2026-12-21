@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">లైవ్ లాగ్</string>
+    <string name="log_live">లైవ్ · %1$d ఈవెంట్‌లు · %2$d బ్లాక్</string>
+    <string name="log_paused">పాజ్ · %1$d ఈవెంట్‌లు · %2$d బ్లాక్</string>
+    <string name="log_filter_all">అన్నీ</string>
+    <string name="log_filter_blocked">బ్లాక్ అయినవి</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">కనెక్షన్‌లు</string>
+    <string name="log_blocked">బ్లాక్ అయింది</string>
+    <string name="log_empty_title">ప్రస్తుతానికి నిశ్శబ్దం</string>
+    <string name="log_empty_body">NetSentry ను ఆన్ చేయండి, ప్రతి కనెక్షన్ జరిగిన వెంటనే ఇక్కడ కనిపిస్తుంది.</string>
+    <string name="log_filtered_title">ఇక్కడ ఇంకా ఏమీ లేదు</string>
+    <string name="log_filtered_body">ఈ ఫిల్టర్‌కు సరిపోయే ఇటీవలి ఈవెంట్‌లు లేవు.</string>
+    <string name="rule_default">డిఫాల్ట్</string>
+    <string name="rule_allow_here">ఈ యాప్‌కు అనుమతించండి</string>
+    <string name="rule_block_here">ఈ యాప్‌కు బ్లాక్ చేయండి</string>
+    <string name="rule_allow_everywhere">అంతటా అనుమతించండి</string>
+    <string name="rule_block_everywhere">అంతటా బ్లాక్ చేయండి</string>
+    <string name="log_export">హిస్టరీని CSV గా ఎక్స్‌పోర్ట్ చేయండి</string>
+    <string name="log_export_share">కాపీని షేర్ చేయండి</string>
+    <string name="log_export_save">పరికరంలో సేవ్ చేయండి</string>
+    <string name="log_export_busy">ఫైల్ సిద్ధమవుతోంది</string>
+    <string name="log_export_failed">ఫైల్‌ను సేవ్ చేయలేకపోయాం</string>
+    <plurals name="log_exported">
+        <item quantity="one">%1$d వరుస సేవ్ అయింది</item>
+        <item quantity="other">%1$d వరుసలు సేవ్ అయ్యాయి</item>
+    </plurals>
+</resources>

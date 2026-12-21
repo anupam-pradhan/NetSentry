@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">सुरक्षा की स्थिति</string>
+    <string name="engine_notif_title">NetSentry चालू है</string>
+    <string name="engine_notif_lockdown">लॉकडाउन चालू है</string>
+    <string name="engine_notif_text">आपके ऐप्स के कनेक्शन पर नज़र, सिर्फ़ इसी फ़ोन पर।</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="one">NetSentry शुरू होने के बाद से %d कनेक्शन ब्लॉक हुआ।</item>
+        <item quantity="other">NetSentry शुरू होने के बाद से %d कनेक्शन ब्लॉक हुए।</item>
+    </plurals>
+    <string name="engine_notif_stop">बंद करें</string>
+    <string name="engine_tile">सुरक्षा</string>
+    <string name="engine_tile_on">चालू</string>
+    <string name="engine_tile_off">बंद</string>
+    <string name="ch_new_apps">नए ऐप्स</string>
+    <string name="ch_alerts">सुरक्षा अलर्ट</string>
+    <string name="ch_digest">हफ़्ते की प्राइवेसी रिपोर्ट</string>
+    <string name="ch_caps">डेटा लिमिट</string>
+    <string name="ch_focus">फ़ोकस मोड</string>
+    <string name="n_new_app_title">%1$s इंस्टॉल हुआ</string>
+    <string name="n_new_app_text">यह इंटरनेट इस्तेमाल कर सकता है। चुनें कि यह क्या कर सकता है।</string>
+    <string name="n_new_app_blocked_text">नए ऐप्स के लिए आपकी डिफ़ॉल्ट सेटिंग से ब्लॉक।</string>
+    <string name="n_new_app_wifi_text">नए ऐप्स के लिए आपकी डिफ़ॉल्ट सेटिंग से सिर्फ़ Wi-Fi।</string>
+    <string name="n_update_internet_title">%1$s अब इंटरनेट इस्तेमाल कर सकता है</string>
+    <string name="n_update_internet_text">नए अपडेट ने इसमें इंटरनेट एक्सेस जोड़ा है।</string>
+    <string name="a_block">ब्लॉक करें</string>
+    <string name="a_allow">अनुमति दें</string>
+    <string name="a_wifi_only">सिर्फ़ Wi-Fi</string>
+    <string name="a_allow_30">30 मिनट दें</string>
+    <string name="a_end_early">अभी खत्म करें</string>
+    <string name="a_turn_on">चालू करें</string>
+    <string name="n_malware_title">खतरनाक साइट ब्लॉक की गई</string>
+    <string name="n_malware_text">%1$s ने %2$s तक पहुँचने की कोशिश की, जो एक जानी-मानी मैलवेयर या फ़िशिंग साइट है।</string>
+    <string name="n_stopped_title">सुरक्षा बंद है</string>
+    <string name="n_stopped_text">NetSentry बंद हो गया। फिर से चालू करने के लिए टैप करें।</string>
+    <string name="n_tamper_title">सुरक्षा बंद कर दी गई</string>
+    <string name="n_tamper_text">PIN लॉक चालू रहते हुए NetSentry को बंद किया गया।</string>
+    <string name="n_cap_warn_title">%1$s ने अपनी डेटा लिमिट का 80%% इस्तेमाल किया</string>
+    <string name="n_cap_full_title">%1$s अपनी डेटा लिमिट तक पहुँच गया</string>
+    <string name="n_cap_text">इस %3$s %2$s पर %1$s इस्तेमाल हुआ।</string>
+    <string name="n_cap_blocked">लिमिट रीसेट होने तक ब्लॉक।</string>
+    <string name="n_pack_warn_title">आपके मोबाइल पैक का 80%% इस्तेमाल हुआ</string>
+    <string name="n_pack_full_title">मोबाइल पैक खत्म</string>
+    <string name="n_pack_text">आज %1$s बाकी।</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">मोबाइल डेटा</string>
+    <string name="period_day">दिन</string>
+    <string name="period_month">महीने</string>
+    <string name="n_digest_title">आपका प्राइवेसी हफ़्ता</string>
+    <string name="n_digest_text">%1$d कनेक्शन ब्लॉक हुए। %3$d कंपनियों के %2$d ट्रैकर।</string>
+    <string name="n_focus_title">फ़ोकस मोड</string>
+    <plurals name="n_focus_text">
+        <item quantity="one">टाइमर खत्म होने तक %d ऐप ऑफ़लाइन है।</item>
+        <item quantity="other">टाइमर खत्म होने तक %d ऐप्स ऑफ़लाइन हैं।</item>
+    </plurals>
+    <string name="n_first_minute_title">%1$s का पहला मिनट</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="one">%d सर्वर से संपर्क किया।</item>
+        <item quantity="other">%d सर्वर से संपर्क किया।</item>
+    </plurals>
+    <string name="panic_tile">सब ब्लॉक करें</string>
+    <string name="ch_game">गेम मोड</string>
+    <string name="a_allow_hour">1 घंटा दें</string>
+    <string name="a_end">खत्म करें</string>
+    <string name="n_game_title">गेम मोड चालू है</string>
+    <plurals name="n_game_text">
+        <item quantity="one">सिर्फ़ आपका गेम और वॉइस चैट ऑनलाइन रह सकते हैं। डाउनलोड और अपडेट रुके रहेंगे।</item>
+        <item quantity="other">सिर्फ़ आपके %d गेम और वॉइस चैट ऑनलाइन रह सकते हैं। डाउनलोड और अपडेट रुके रहेंगे।</item>
+    </plurals>
+</resources>

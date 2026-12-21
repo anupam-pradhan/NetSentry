@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">লাইভ লগ</string>
+    <string name="log_live">লাইভ · %1$dটি ইভেন্ট · %2$dটি ব্লক</string>
+    <string name="log_paused">থেমে আছে · %1$dটি ইভেন্ট · %2$dটি ব্লক</string>
+    <string name="log_filter_all">সব</string>
+    <string name="log_filter_blocked">ব্লক</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">কানেকশন</string>
+    <string name="log_blocked">ব্লক</string>
+    <string name="log_empty_title">আপাতত সব চুপচাপ</string>
+    <string name="log_empty_body">NetSentry চালু করুন, প্রতিটি কানেকশন হওয়ার সাথে সাথে এখানে দেখাবে।</string>
+    <string name="log_filtered_title">এখনো কিছু নেই</string>
+    <string name="log_filtered_body">এই ফিল্টারের সাথে মেলে এমন সাম্প্রতিক ইভেন্ট নেই।</string>
+    <string name="rule_default">ডিফল্ট</string>
+    <string name="rule_allow_here">এই অ্যাপের জন্য অনুমতি দিন</string>
+    <string name="rule_block_here">এই অ্যাপের জন্য ব্লক করুন</string>
+    <string name="rule_allow_everywhere">সব জায়গায় অনুমতি দিন</string>
+    <string name="rule_block_everywhere">সব জায়গায় ব্লক করুন</string>
+    <string name="log_export">হিস্ট্রি CSV হিসেবে এক্সপোর্ট করুন</string>
+    <string name="log_export_share">একটি কপি শেয়ার করুন</string>
+    <string name="log_export_save">ডিভাইসে সেভ করুন</string>
+    <string name="log_export_busy">ফাইল তৈরি হচ্ছে</string>
+    <string name="log_export_failed">ফাইল সেভ করা যায়নি</string>
+    <plurals name="log_exported">
+        <item quantity="one">%1$dটি সারি সেভ হয়েছে</item>
+        <item quantity="other">%1$dটি সারি সেভ হয়েছে</item>
+    </plurals>
+</resources>

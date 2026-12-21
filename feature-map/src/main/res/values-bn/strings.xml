@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">কোথায় গেল</string>
+    <string name="map_empty">NetSentry চালু করুন, অ্যাপ কানেক্ট হলেই আর্ক দেখা যাবে।</string>
+    <string name="map_hint">ঘোরাতে টানুন। কোনো বিন্দু বা দেশে ট্যাপ করে তার সব ট্রাফিক দেখুন।</string>
+    <plurals name="map_globe_description">
+        <item quantity="one">%dটি দেশের সাথে কানেকশনসহ গ্লোব। নিচের তালিকায় একই তথ্য আছে।</item>
+        <item quantity="other">%dটি দেশের সাথে কানেকশনসহ গ্লোব। নিচের তালিকায় একই তথ্য আছে।</item>
+    </plurals>
+    <string name="map_all_apps">সব অ্যাপ</string>
+    <string name="map_search_apps">অ্যাপ খুঁজুন</string>
+    <string name="map_done">হয়ে গেছে</string>
+    <plurals name="map_n_apps">
+        <item quantity="one">%dটি অ্যাপ</item>
+        <item quantity="other">%dটি অ্যাপ</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="one">%dটি অ্যাপ দেখান</item>
+        <item quantity="other">%dটি অ্যাপ দেখান</item>
+    </plurals>
+    <string name="map_edge">%1$s এজ</string>
+    <string name="map_edge_explain">কাছের একটি সার্ভার থেকে এসেছে, কোম্পানির নিজের দেশ থেকে নয়।</string>
+    <string name="map_see_all">সব দেখুন</string>
+    <string name="map_countries">দেশ</string>
+    <string name="map_back">গ্লোবে ফিরুন</string>
+    <string name="map_apps">যেসব অ্যাপ এখানে গেছে</string>
+    <plurals name="map_all_traffic">
+        <item quantity="one">সব ট্রাফিক · %dটি কানেকশন</item>
+        <item quantity="other">সব ট্রাফিক · %dটি কানেকশন</item>
+    </plurals>
+    <string name="map_sq_connections">কানেকশন</string>
+    <string name="map_sq_apps">অ্যাপ</string>
+    <string name="map_sq_domains">ডোমেইন</string>
+    <string name="map_sq_blocked">ব্লক</string>
+    <plurals name="map_connections">
+        <item quantity="one">%dটি কানেকশন</item>
+        <item quantity="other">%dটি কানেকশন</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="one">%dটি ব্লক</item>
+        <item quantity="other">%dটি ব্লক</item>
+    </plurals>
+    <string name="map_scope_session">এই সেশন</string>
+    <string name="map_scope_today">আজ</string>
+    <string name="map_scope_week">7 দিন</string>
+    <string name="map_scope_month">30 দিন</string>
+    <string name="map_blocked_only">ব্লক</string>
+    <string name="map_trackers_only">ট্র্যাকার</string>
+    <string name="map_block_country">%1$s ব্লক করুন</string>
+    <string name="map_block_country_body">কোনো অ্যাপ এই দেশের সার্ভারে কানেক্ট করতে পারবে না। শুধু নতুন কানেকশনে প্রযোজ্য।</string>
+</resources>
