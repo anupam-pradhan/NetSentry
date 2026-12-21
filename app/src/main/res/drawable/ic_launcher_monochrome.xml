@@ -1,0 +1,20 @@
+<!-- Themed-icon layer (Android 13+): hexagon outline with the signal beacon, tinted by the system. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:pathData="M54,31 L73.9,42.5 L73.9,65.5 L54,77 L34.1,65.5 L34.1,42.5 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,57 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M46.2,49.2 A11,11 0 0,1 61.8,49.2 M41.2,44.2 A18,18 0 0,1 66.8,44.2" />
+</vector>

@@ -1,0 +1,17 @@
+NetSentry shows you which servers each app on your phone connects to, and lets you stop the ones you don't want. It works without root and without any account.
+
+It runs as a local VPN on your own phone. Your traffic is never sent to us, because we have no servers.
+
+What you can do:
+• Watch a live list of every lookup and connection, sorted by app
+• Open any app to see the domains it reached and when
+• Block or allow a domain for one app or for all apps
+• Cut an app off Wi-Fi, mobile data, or both
+• Turn on ready-made ad, tracker and malware blocklists, or add your own
+• See on a world map which countries your apps send data to
+• Get a warning when Private DNS would get around your rules
+• Light and dark mode
+
+NetSentry never opens encrypted traffic. It sees where an app connects, not what it sends.
+
+NetSentry is free and open-source software (GPL-3.0).
