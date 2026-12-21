@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 21 December 2026 · Applies to NetSentry 0.3.0 and later
+Last updated: 21 December 2026 · Web version: https://quickmediasolution.pages.dev/products/netsentry/privacy · Applies to NetSentry 0.3.0 and later
 
 NetSentry is a firewall that runs on your phone. It has no account, no analytics and no servers of its own.
 The developer never receives anything about you or your traffic. The firewall never sends your traffic
@@ -30,7 +30,6 @@ NetSentry's own traffic goes straight to these services, each with its own priva
 
 | What | When | Who sees it |
 |---|---|---|
-| Update check | Once a day. **On by default**; switch off in Settings → Update alerts | GitHub (api.github.com) sees your IP address and that you run NetSentry |
 | Blocklist downloads | Only for lists you switch on, about weekly | The list's host: jsDelivr (HaGeZi), GitHub (StevenBlack), oisd.nl (OISD), or the address of a list you added |
 | DNS lookups for your apps | While protection is on | The DNS service you pick: your network's, Cloudflare, Quad9, or your own |
 | Tor | Only while an app is set to Tor | The Tor network. Relays see encrypted traffic; exits see where it goes, not who you are |
@@ -61,7 +60,7 @@ Nothing else is sent anywhere. There is no telemetry and no automatic crash repo
 - **VPN:** Android's local VPN interface, so NetSentry can see and filter connections. Traffic isn't sent to
   the developer.
 - **See all installed apps:** to name the app behind each connection.
-- **Notifications:** the status notification and update alerts.
+- **Notifications:** the status notification and the alerts you turn on.
 - **Usage access** (optional, you grant it in system settings): per-app data use on the Data screen.
 - **Camera** (optional, asked only when you tap Scan): reads a WireGuard QR code. Frames are decoded on the
   phone and never saved or sent.
