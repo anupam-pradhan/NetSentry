@@ -1,0 +1,6 @@
+# The Play service account key is shared by all Quick Media Solution apps and lives outside the repo.
+json_key_file(
+  [ENV["PLAY_JSON_KEY"], File.expand_path("~/.config/quietly/play-service-account.json")]
+    .compact.find { |p| File.exist?(p) }
+)
+package_name("com.netsentryfirewall.app")
