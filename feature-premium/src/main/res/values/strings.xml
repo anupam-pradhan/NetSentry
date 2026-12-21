@@ -17,7 +17,7 @@
     <string name="pro_settings_entry_ads">Remove ads and open every extra</string>
     <string name="pro_settings_entry_other">Lockdown, Tor, your VPN, the map and more</string>
     <string name="pro_active">Pro is active on this Google account. Every feature is open and there are no ads.</string>
-    <string name="pro_ad_region">NetSentry is free here, with a small banner on the main tabs. Open any extra for 24 hours with one short ad, or pick a plan to remove ads and open everything.</string>
+    <string name="pro_ad_region">Every NetSentry feature is free here, with a small banner on the main tabs. Pick a plan to remove the ads, or watch 3 short ads for an ad-free day.</string>
     <string name="pro_other">NetSentry has no ads. Blocking, the live log, DNS and today\'s numbers are free. A plan opens the extras below and keeps the project going.</string>
     <string name="pro_plans">Plans</string>
     <string name="pro_features">What Pro opens</string>

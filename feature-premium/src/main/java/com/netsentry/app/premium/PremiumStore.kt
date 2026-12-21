@@ -24,7 +24,6 @@ class PremiumStore(context: Context) {
     private fun read() = PremiumState(
         pro = prefs.getBoolean("pro", false),
         adRegion = prefs.getBoolean("ad_region", false),
-        unlocks = PremiumState.parseUnlocks(prefs.getStringSet("unlocks", emptySet()).orEmpty()),
         adFreeUntil = prefs.getLong("ad_free_until", 0L),
         adPassCount = prefs.getInt("ad_pass_count", 0).coerceIn(0, PremiumState.AD_PASS_ADS),
         adPassDay = prefs.getLong("ad_pass_day", 0L),
@@ -34,7 +33,6 @@ class PremiumStore(context: Context) {
         prefs.edit()
             .putBoolean("pro", state.pro)
             .putBoolean("ad_region", state.adRegion)
-            .putStringSet("unlocks", PremiumState.formatUnlocks(state.unlocks))
             .putLong("ad_free_until", state.adFreeUntil)
             .putInt("ad_pass_count", state.adPassCount)
             .putLong("ad_pass_day", state.adPassDay)
