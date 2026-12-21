@@ -1,0 +1,1 @@
+First release: per-app firewall, live log, tracker blocklists, world map, speed limit, schedules and 20 languages.
