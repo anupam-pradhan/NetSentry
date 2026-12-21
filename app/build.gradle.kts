@@ -19,6 +19,8 @@ val admobRewardedId = envOr("ADMOB_REWARDED_ID", sampleRewardedId)
 val forcedCountry = envOr("FORCE_COUNTRY", "").trim()
 
 android {
+    // Per-app language picker in Android settings (13+), built from the values-* folders.
+    androidResources { generateLocaleConfig = true }
     namespace = "com.netsentry.app"
     compileSdk {
         version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = libs.versions.compileSdkMinor.get().toInt() }
