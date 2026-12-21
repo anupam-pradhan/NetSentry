@@ -1,0 +1,44 @@
+NetSentry, Android için root gerektirmeyen bir güvenlik duvarıdır (firewall). Hangi uygulamaların internete çıktığını ve hangi sunucularla konuştuğunu görün, istemediklerinizi uygulama bazında Wi-Fi veya mobil veride engelleyin. Hesap yok, root yok, bulut yok.
+
+Kendi telefonunuzda yerel VPN olarak çalışır. Trafiğiniz asla bize gitmez: sunucumuz yok. NetSentry şifreli trafiği asla açmaz. Uygulamanın nereye bağlandığını görür, ne gönderdiğini görmez.
+
+<b>Uygulama bazında interneti engelle</b>
+• Tek dokunuşla herhangi bir uygulamanın Wi-Fi, mobil veri veya ikisiyle bağlantısını kesin
+• Ekran kapalıyken, dolaşımdayken veya uygulama açık değilken engelleyin
+• Zamanlama: uygulamayı uyku saatinde veya mesai saatlerinde çevrimdışı yapın
+• Kilitleme modu: yalnızca izin verdiğiniz uygulamalar internete çıkabilir
+• Geçici izin: uygulamaya 5, 30 veya 60 dakika izin verin
+
+<b>İzleyicileri durdur, mobil veri tasarrufu yap</b>
+• Hazır izleyici, zararlı yazılım, kimlik avı ve dolandırıcılık engel listelerini açın (indirilir, Wi-Fi'da haftalık yenilenir)
+• Kendi listelerinizi ekleyin veya tek bir alan adını bir uygulama ya da tüm uygulamalar için engelleyin
+• Uygulama başına veri sınırı, %80'de uyarı ve isteğe bağlı %100'de engel
+• Hız sınırı (beta): veri canavarı uygulamaları yavaşlatın, bağlantınızı kapmasınlar
+
+<b>Uygulamalarınızın gerçekte ne yaptığını görün</b>
+• Her sorgunun ve bağlantının uygulamaya göre sıralanmış canlı kaydı
+• Bir uygulamayı açıp eriştiği alan adlarını, ne zaman eriştiğini ve ne kadar veri kullandığını görün
+• Her uygulama için gizlilik karnesi notu
+• Uygulamalarınızın veri gönderdiği ülkelerin dünya haritası
+• Haftalık gizlilik özeti ve ana ekran widget'ı
+
+<b>Özel DNS ve VPN araçları</b>
+• Şifreli DNS (DNS over HTTPS) dahili
+• Özel DNS kurallarınızı atlatacaksa uyarı
+• Seçili uygulamaları Tor (Orbot ile) veya kendi WireGuard VPN'inizden geçirin
+• Farklı Wi-Fi ağları için profiller, oyun modu ve PIN kilidi
+
+<b>Kolay kullanım için tasarlandı</b>
+• Temel işler için Basit mod, tüm kontroller için Uzman mod
+• "Uygulama çalışmıyor mu?" neyin engellendiğini gösterir ve tek dokunuşla düzeltir
+• Açık ve koyu tema, 20 dil, telefon ve tablet
+• Açılışta başlar ve Android'in Her zaman açık VPN özelliğiyle çalışır
+
+<b>Ücretsiz ve Pro</b>
+Temel koruma ücretsizdir: uygulama bazında Wi-Fi ve mobil veri engelleme, canlı kayıt, alan adı kuralları, dahili engel listeleri, şifreli DNS ve bugünün rakamları.
+NetSentry Pro (Google Play üzerinden aylık, yıllık veya ömür boyu) şunları ekler: kilitleme modu, kendi engel listeleriniz, seçili uygulamalar için Tor ve WireGuard, dünya haritası, geçmiş günler, zamanlamalar, veri sınırları, profiller ve kayıt dışa aktarma. Bazı ülkelerde Pro dahil her özellik küçük bir banner reklamla ücretsizdir; orada plan yalnızca reklamları kaldırır.
+
+<b>Gizlilik</b>
+Hesap yok, güvenlik duvarında analiz yok, bağlantı verileriniz telefonunuzdan çıkmaz ve reklamlar için kullanılmaz. NetSentry açık kaynaklı bir yazılımdır (GPL-3.0); kaynak kodu bağlantısı uygulamadadır.
+
+Not: Android aynı anda yalnızca bir VPN uygulamasına izin verir, bu yüzden NetSentry başka bir VPN uygulamasıyla birlikte çalışamaz. Bunun yerine dahili WireGuard seçeneğini kullanın.

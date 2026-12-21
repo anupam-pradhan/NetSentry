@@ -1,0 +1,1 @@
+Primera versión: firewall por app, registro en vivo, listas contra rastreadores, mapa mundial, límite de velocidad, horarios y 20 idiomas.

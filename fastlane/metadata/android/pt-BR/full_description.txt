@@ -1,0 +1,44 @@
+NetSentry é um firewall para Android sem root. Veja quais apps acessam a internet, com quais servidores conversam e bloqueie os que você não quer, app por app, no Wi-Fi ou nos dados móveis. Sem conta, sem root, sem nuvem.
+
+Ele roda como uma VPN local no seu próprio celular. Seu tráfego nunca chega até nós: não temos servidores. O NetSentry nunca abre o tráfego criptografado. Ele vê onde o app se conecta, não o que ele envia.
+
+<b>Bloqueie a internet por app</b>
+• Corte qualquer app do Wi-Fi, dos dados móveis ou dos dois com um toque
+• Bloqueie apps com a tela apagada, em roaming ou se o app não estiver aberto
+• Agendamentos: deixe um app offline na hora de dormir ou no horário de trabalho
+• Modo lockdown: só os apps que você permitir ficam online
+• Liberar por um tempo: deixe um app passar por 5, 30 ou 60 minutos
+
+<b>Barre rastreadores e economize dados móveis</b>
+• Ative listas de bloqueio prontas contra rastreadores, malware, phishing e golpes (baixadas e atualizadas toda semana no Wi-Fi)
+• Adicione suas próprias listas ou bloqueie um único domínio para um app ou para todos
+• Limites de dados por app, com aviso aos 80% e bloqueio opcional aos 100%
+• Limite de velocidade (beta): desacelere apps que devoram dados para não monopolizarem sua conexão
+
+<b>Veja o que seus apps realmente fazem</b>
+• Registro ao vivo de cada consulta e conexão, organizado por app
+• Abra qualquer app para ver os domínios acessados, quando e quantos dados usou
+• Uma nota de privacidade para cada app
+• Um mapa-múndi dos países para onde seus apps enviam dados
+• Resumo semanal de privacidade e widget para a tela inicial
+
+<b>DNS privado e ferramentas de VPN</b>
+• DNS criptografado (DNS sobre HTTPS) integrado
+• Aviso quando o DNS privado contornar suas regras
+• Envie apps escolhidos pelo Tor (com Orbot) ou pela sua própria VPN WireGuard
+• Perfis para diferentes redes Wi-Fi, modo jogo e bloqueio por PIN
+
+<b>Feito para ser fácil</b>
+• Modo simples para o essencial e modo avançado para todos os controles
+• "O app não funciona?" mostra o que foi bloqueado e resolve com um toque
+• Tema claro e escuro, 20 idiomas, celulares e tablets
+• Inicia com o sistema e funciona com a VPN sempre ativa do Android
+
+<b>Grátis e Pro</b>
+A proteção principal é grátis: bloqueio de Wi-Fi e dados móveis por app, registro ao vivo, regras de domínio, listas de bloqueio integradas, DNS criptografado e os números de hoje.
+O NetSentry Pro (mensal, anual ou vitalício pelo Google Play) adiciona lockdown, suas próprias listas de bloqueio, Tor e WireGuard para apps escolhidos, o mapa-múndi, dias anteriores, agendamentos, limites de dados, perfis e exportação do registro. Em alguns países todos os recursos, Pro incluído, são grátis com um pequeno banner; lá o plano apenas remove os anúncios.
+
+<b>Privacidade</b>
+Sem conta, sem análise de uso no firewall, e seus dados de conexão não saem do celular nem são usados para anúncios. O NetSentry é software de código aberto (GPL-3.0); o link do código-fonte está no app.
+
+Observação: o Android permite só um app de VPN por vez, então o NetSentry não funciona junto com outro app de VPN. Use a opção WireGuard integrada.

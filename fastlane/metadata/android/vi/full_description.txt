@@ -1,0 +1,44 @@
+NetSentry là tường lửa cho Android, không cần root. Xem ứng dụng nào đang vào mạng, kết nối tới máy chủ nào, và chặn những ứng dụng bạn không muốn theo từng ứng dụng, trên Wi-Fi hoặc dữ liệu di động. Không tài khoản, không root, không đám mây.
+
+NetSentry chạy như một VPN cục bộ ngay trên điện thoại của bạn. Lưu lượng của bạn không bao giờ đến chỗ chúng tôi: chúng tôi không có máy chủ. NetSentry không bao giờ mở lưu lượng đã mã hóa. Nó thấy ứng dụng kết nối tới đâu, không thấy ứng dụng gửi gì.
+
+<b>Chặn internet từng ứng dụng</b>
+• Ngắt bất kỳ ứng dụng nào khỏi Wi-Fi, dữ liệu di động hoặc cả hai chỉ với một chạm
+• Chặn khi tắt màn hình, khi chuyển vùng, hoặc khi ứng dụng không được mở
+• Lịch: cho ứng dụng ngoại tuyến vào giờ ngủ hoặc giờ làm việc
+• Chế độ khóa chặt: chỉ ứng dụng bạn cho phép mới được vào mạng
+• Cho phép tạm thời: cho ứng dụng dùng mạng trong 5, 30 hoặc 60 phút
+
+<b>Ngăn trình theo dõi, tiết kiệm dữ liệu di động</b>
+• Bật sẵn danh sách chặn trình theo dõi, mã độc, lừa đảo và gian lận (tải về, cập nhật hằng tuần khi có Wi-Fi)
+• Thêm danh sách riêng, hoặc chặn một tên miền cho một ứng dụng hay tất cả ứng dụng
+• Giới hạn dữ liệu cho từng ứng dụng, cảnh báo ở mức 80% và có thể chặn ở mức 100%
+• Giới hạn tốc độ (beta): làm chậm ứng dụng ngốn data để chúng không chiếm hết kết nối của bạn
+
+<b>Xem ứng dụng thực sự làm gì</b>
+• Nhật ký trực tiếp mọi truy vấn và kết nối, sắp xếp theo ứng dụng
+• Mở một ứng dụng để xem tên miền đã truy cập, thời điểm và lượng dữ liệu đã dùng
+• Điểm báo cáo quyền riêng tư cho từng ứng dụng
+• Bản đồ thế giới các quốc gia mà ứng dụng của bạn gửi dữ liệu tới
+• Tóm tắt quyền riêng tư hằng tuần và tiện ích màn hình chính
+
+<b>DNS riêng tư và công cụ VPN</b>
+• DNS mã hóa (DNS over HTTPS) tích hợp sẵn
+• Cảnh báo khi DNS riêng tư vượt qua quy tắc của bạn
+• Cho ứng dụng đã chọn đi qua Tor (với Orbot) hoặc VPN WireGuard của riêng bạn
+• Hồ sơ cho từng mạng Wi-Fi, chế độ chơi game và khóa PIN
+
+<b>Dễ dùng</b>
+• Chế độ đơn giản cho nhu cầu cơ bản, chế độ chuyên gia cho mọi tùy chỉnh
+• "Ứng dụng không chạy?" cho biết điều gì bị chặn và sửa chỉ với một chạm
+• Giao diện sáng và tối, 20 ngôn ngữ, điện thoại và máy tính bảng
+• Tự chạy khi khởi động và hoạt động với VPN luôn bật của Android
+
+<b>Miễn phí và Pro</b>
+Bảo vệ cơ bản miễn phí: chặn Wi-Fi và dữ liệu di động theo ứng dụng, nhật ký trực tiếp, quy tắc tên miền, danh sách chặn tích hợp, DNS mã hóa và số liệu hôm nay.
+NetSentry Pro (theo tháng, năm hoặc trọn đời qua Google Play) bổ sung chế độ khóa chặt, danh sách chặn riêng, Tor và WireGuard cho ứng dụng đã chọn, bản đồ thế giới, các ngày trước, lịch, giới hạn dữ liệu, hồ sơ và xuất nhật ký. Ở một số quốc gia, mọi tính năng, kể cả Pro, đều miễn phí kèm một biểu ngữ quảng cáo nhỏ; ở đó gói chỉ để bỏ quảng cáo.
+
+<b>Quyền riêng tư</b>
+Không tài khoản, không phân tích trong tường lửa, dữ liệu kết nối của bạn không rời điện thoại và không dùng cho quảng cáo. NetSentry là phần mềm mã nguồn mở (GPL-3.0); liên kết tới mã nguồn có trong ứng dụng.
+
+Lưu ý: Android chỉ cho phép một ứng dụng VPN tại một thời điểm, nên NetSentry không chạy cùng ứng dụng VPN khác. Hãy dùng tùy chọn WireGuard tích hợp.

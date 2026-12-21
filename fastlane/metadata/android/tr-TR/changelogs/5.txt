@@ -1,0 +1,1 @@
+İlk sürüm: uygulama bazında güvenlik duvarı, canlı kayıt, izleyici engel listeleri, dünya haritası, hız sınırı, zamanlamalar ve 20 dil.

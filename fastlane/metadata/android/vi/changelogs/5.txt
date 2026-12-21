@@ -1,0 +1,1 @@
+Bản đầu tiên: tường lửa theo ứng dụng, nhật ký trực tiếp, danh sách chặn trình theo dõi, bản đồ thế giới, giới hạn tốc độ, lịch và 20 ngôn ngữ.

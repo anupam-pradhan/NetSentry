@@ -1,0 +1,1 @@
+Chặn mạng từng ứng dụng, ngăn trình theo dõi, tiết kiệm data. Không cần root.

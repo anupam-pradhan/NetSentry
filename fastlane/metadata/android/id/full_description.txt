@@ -1,0 +1,44 @@
+NetSentry adalah firewall Android tanpa root. Lihat aplikasi mana yang online dan server mana yang dihubungi, lalu blokir yang tidak Anda inginkan per aplikasi, di Wi-Fi maupun data seluler. Tanpa akun, tanpa root, tanpa cloud.
+
+Berjalan sebagai VPN lokal di ponsel Anda sendiri. Lalu lintas Anda tidak pernah sampai ke kami: kami tidak punya server. NetSentry tidak pernah membuka lalu lintas terenkripsi. Ia melihat ke mana aplikasi terhubung, bukan apa yang dikirim.
+
+<b>Blokir internet per aplikasi</b>
+• Putuskan aplikasi apa pun dari Wi-Fi, data seluler, atau keduanya dengan satu ketukan
+• Blokir saat layar mati, saat roaming, atau kecuali aplikasi sedang dibuka
+• Jadwal: matikan akses aplikasi saat tidur atau jam kerja
+• Mode lockdown: hanya aplikasi yang Anda izinkan yang bisa online
+• Izinkan sementara: loloskan aplikasi selama 5, 30, atau 60 menit
+
+<b>Hentikan pelacak dan hemat kuota</b>
+• Aktifkan daftar blokir siap pakai untuk pelacak, malware, phishing, dan penipuan (diunduh, diperbarui tiap minggu lewat Wi-Fi)
+• Tambahkan daftar sendiri, atau blokir satu domain untuk satu aplikasi atau semua aplikasi
+• Batas data per aplikasi, dengan peringatan di 80% dan blokir opsional di 100%
+• Batas kecepatan (beta): perlambat aplikasi boros data agar tidak menghabiskan koneksi Anda
+
+<b>Lihat apa yang sebenarnya dilakukan aplikasi Anda</b>
+• Log langsung setiap pencarian dan koneksi, diurutkan per aplikasi
+• Buka aplikasi mana pun untuk melihat domain yang dijangkau, kapan, dan berapa data yang dipakai
+• Nilai rapor privasi untuk setiap aplikasi
+• Peta dunia negara tujuan data dari aplikasi Anda
+• Ringkasan privasi mingguan dan widget layar utama
+
+<b>DNS pribadi dan alat VPN</b>
+• DNS terenkripsi (DNS over HTTPS) bawaan
+• Peringatan saat DNS Pribadi melewati aturan Anda
+• Arahkan aplikasi pilihan lewat Tor (dengan Orbot) atau VPN WireGuard Anda sendiri
+• Profil untuk jaringan Wi-Fi berbeda, mode game, dan kunci PIN
+
+<b>Dibuat agar mudah</b>
+• Mode sederhana untuk yang penting, mode pakar untuk semua kontrol
+• "Aplikasi bermasalah?" menunjukkan apa yang diblokir dan memperbaikinya dengan satu ketukan
+• Tema terang dan gelap, 20 bahasa, ponsel dan tablet
+• Aktif saat perangkat menyala dan bekerja dengan VPN Selalu aktif milik Android
+
+<b>Gratis dan Pro</b>
+Perlindungan inti gratis: blokir Wi-Fi dan data seluler per aplikasi, log langsung, aturan domain, daftar blokir bawaan, DNS terenkripsi, dan angka hari ini.
+NetSentry Pro (bulanan, tahunan, atau seumur hidup lewat Google Play) menambahkan lockdown, daftar blokir sendiri, Tor dan WireGuard untuk aplikasi pilihan, peta dunia, hari-hari sebelumnya, jadwal, batas data, profil, dan ekspor log. Di beberapa negara semua fitur, termasuk Pro, gratis dengan spanduk iklan kecil; di sana paket hanya menghapus iklan.
+
+<b>Privasi</b>
+Tanpa akun, tanpa analitik di firewall, dan data koneksi Anda tidak pernah meninggalkan ponsel atau dipakai untuk iklan. NetSentry adalah perangkat lunak sumber terbuka (GPL-3.0); tautan kode sumber ada di aplikasi.
+
+Catatan: Android hanya mengizinkan satu aplikasi VPN dalam satu waktu, jadi NetSentry tidak bisa berjalan bersama aplikasi VPN lain. Gunakan opsi WireGuard bawaan.

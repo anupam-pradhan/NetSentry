@@ -1,0 +1,1 @@
+Prima versione: firewall per app, registro in tempo reale, liste anti-tracker, mappa del mondo, limite di velocità, programmi e 20 lingue.

@@ -1,0 +1,1 @@
+Erste Version: Firewall pro App, Live-Protokoll, Tracker-Sperrlisten, Weltkarte, Geschwindigkeitslimit, Zeitpläne und 20 Sprachen.

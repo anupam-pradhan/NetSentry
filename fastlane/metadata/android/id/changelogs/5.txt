@@ -1,0 +1,1 @@
+Rilis pertama: firewall per aplikasi, log langsung, daftar blokir pelacak, peta dunia, batas kecepatan, jadwal, dan 20 bahasa.

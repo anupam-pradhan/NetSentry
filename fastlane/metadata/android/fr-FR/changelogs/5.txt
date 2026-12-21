@@ -1,0 +1,1 @@
+Première version : pare-feu par appli, journal en direct, listes anti-traqueurs, carte du monde, limite de débit, programmes et 20 langues.
