@@ -154,7 +154,11 @@ class Ads(private val app: Application, private val store: PremiumStore, private
 
     private companion object {
         /** Hashed AdMob device ids (from logcat) of the owner's test phones. */
-        val OWNER_TEST_DEVICES = listOf("319141DCA4494FE90984B0A763D182FF")
+        val OWNER_TEST_DEVICES = listOf(
+            "319141DCA4494FE90984B0A763D182FF", // owner phone, debug key
+            "163802218049064A600F50056BA6DEB6", // owner phone, upload key
+            "8D922F343F363B56C15DAB445CDE3C20", // owner phone, upload key (second id seen)
+        )
         const val TAG = "NetSentryAds"
 
         /** How long to wait for an ad before giving the reward anyway. */
