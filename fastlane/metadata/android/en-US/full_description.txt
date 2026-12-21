@@ -1,20 +1,44 @@
-NetSentry shows you which servers each app on your phone connects to, and lets you stop the ones you don't want. It works without root and without any account.
+NetSentry is a no-root firewall for Android. See which apps go online, which servers they talk to, and block the ones you don't want, per app, on Wi-Fi or mobile data. No account, no root, no cloud.
 
-It runs as a local VPN on your own phone. Your traffic is never sent to us, because we have no servers.
+It runs as a local VPN on your own phone. Your traffic never goes to us: we have no servers. NetSentry never opens encrypted traffic. It sees where an app connects, not what it sends.
 
-What you can do:
-• Watch a live list of every lookup and connection, sorted by app
-• Open any app to see the domains it reached and when
-• Block or allow a domain for one app or for all apps
-• Cut an app off Wi-Fi, mobile data, or both
-• Turn on ready-made ad, tracker and malware blocklists, or add your own
-• See on a world map which countries your apps send data to
-• Get a warning when Private DNS would get around your rules
-• Light and dark mode
+<b>Block internet per app</b>
+• Cut any app off Wi-Fi, mobile data, or both, with one tap
+• Block apps while the screen is off, while roaming, or unless the app is open
+• Schedules: put an app offline at bedtime or during work hours
+• Lockdown: only the apps you allow can go online
+• Allow for a while: let an app through for 5, 30 or 60 minutes
 
-Free: per-app Wi-Fi and mobile data blocking, the live log, domain rules, built-in blocklists, encrypted DNS and today's numbers.
-NetSentry Pro (lifetime, yearly or monthly plan through Google Play) adds lockdown mode, your own blocklists, Tor and your own WireGuard VPN for chosen apps, the world map, past days and log export. In some countries every feature, Pro included, is free with a small banner ad; there a plan simply removes the ads.
+<b>Stop trackers and save mobile data</b>
+• Turn on ready-made tracker, malware, phishing and scam blocklists (downloaded, refreshed weekly on Wi-Fi)
+• Add your own lists, or block a single domain for one app or for all apps
+• Data limits per app, with a warning at 80% and an optional block at 100%
+• Speed limit (beta): slow down data-hungry apps so they don't hog your connection
 
-NetSentry never opens encrypted traffic. It sees where an app connects, not what it sends.
+<b>See what your apps really do</b>
+• A live log of every lookup and connection, sorted by app
+• Open any app to see the domains it reached, when, and how much data it used
+• A privacy report card grade for each app
+• A world map of the countries your apps send data to
+• Weekly privacy summary and a home screen widget
 
-NetSentry is open-source software (GPL-3.0). The firewall never sends your traffic anywhere, and your connection data is never used for ads.
+<b>Private DNS and VPN tools</b>
+• Encrypted DNS (DNS over HTTPS) built in
+• A warning when Private DNS would get around your rules
+• Send chosen apps through Tor (with Orbot) or your own WireGuard VPN
+• Profiles for different Wi-Fi networks, game mode and a PIN lock
+
+<b>Made to be easy</b>
+• Simple mode for the essentials, Expert mode for every control
+• "App not working?" shows what was blocked and fixes it in one tap
+• Light and dark theme, 20 languages, phones and tablets
+• Starts at boot and works with Android's Always-on VPN
+
+<b>Free and Pro</b>
+Core protection is free: per-app Wi-Fi and mobile data blocking, the live log, domain rules, built-in blocklists, encrypted DNS and today's numbers.
+NetSentry Pro (monthly, yearly or lifetime through Google Play) adds lockdown, your own blocklists, Tor and WireGuard for chosen apps, the world map, past days, schedules, data limits, profiles and log export. In some countries every feature, Pro included, is free with a small banner ad; there a plan simply removes the ads.
+
+<b>Privacy</b>
+No account, no analytics in the firewall, and your connection data never leaves your phone or gets used for ads. NetSentry is open-source software (GPL-3.0); the source code is linked in the app.
+
+Note: Android allows only one VPN app at a time, so NetSentry can't run alongside another VPN app. Use the built-in WireGuard option instead.
