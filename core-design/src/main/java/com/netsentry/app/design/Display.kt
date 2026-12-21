@@ -4,69 +4,42 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.sp
 
 /**
- * The display face for screen titles and a few key words: Space Grotesk SemiBold (SIL OFL 1.1, bundled).
- * Kept under the name `Pixel` so existing call sites compile unchanged.
- */
-val Pixel = FontFamily(
-    Font(R.font.space_grotesk, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
-)
-
-/**
- * "Signal" gradient for display text: teal into cyan into a cool indigo, the NetSentry spectrum.
- * Deeper tones on the light theme so every stop keeps 4.5:1 on the light surfaces.
+ * The brand's sunset, orange into rose, top-start to bottom-end as on the launcher icon. For the eye and
+ * the launch intro only: everything else is flat colour.
  */
 @Composable
-fun displayGradient(): Brush {
-    val colors = if (NetSentry.colors.isDark) {
-        listOf(Color(0xFF3FE0C5), Color(0xFF7FEBD8))
-    } else {
-        listOf(Color(0xFF00695A), Color(0xFF00574B))
-    }
-    return remember(colors) { Brush.linearGradient(colors) }
-}
+fun displayGradient(): Brush = remember { Brush.linearGradient(listOf(SunsetOrange, SunsetRose)) }
 
-/** A screen's title in the display face with the signal gradient. */
+/** The sunset across a box of [width] x [height] px, for drawing code. */
+fun sunsetBrush(width: Float, height: Float): Brush =
+    Brush.linearGradient(listOf(SunsetOrange, SunsetRose), Offset(0f, 0f), Offset(width, height))
+
+/** A screen's title: large, heavy, plain ink. The page's one big line of words. */
 @Composable
 fun ScreenTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
         modifier,
         style = NetSentry.type.headline.copy(
-            fontFamily = Pixel,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 30.sp,
-            lineHeight = 36.sp,
-            letterSpacing = (-0.6).sp,
-            brush = displayGradient(),
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 32.sp,
+            lineHeight = 38.sp,
+            letterSpacing = (-0.8).sp,
         ),
+        color = NetSentry.colors.text,
     )
 }
 
 /**
- * Text where words wrapped in asterisks (*like this*) are set in the display face with the gradient, for
- * the one or two words in a sentence that carry it. The asterisks are removed.
+ * Strings may still mark a word with asterisks (*like this*) from the earlier design; the marks are
+ * dropped and the sentence is set plain, so a headline reads as one line of thought.
  */
 @Composable
-fun highlighted(text: String): AnnotatedString {
-    val brush = displayGradient()
-    return remember(text, brush) {
-        buildAnnotatedString {
-            text.split('*').forEachIndexed { i, part ->
-                if (i % 2 == 1) withStyle(SpanStyle(fontFamily = Pixel, brush = brush)) { append(part) } else append(part)
-            }
-        }
-    }
-}
+fun highlighted(text: String): AnnotatedString = remember(text) { AnnotatedString(text.replace("*", "")) }

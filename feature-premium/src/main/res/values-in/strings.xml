@@ -59,6 +59,7 @@
     <string name="unlock_plans">Lihat paket</string>
     <string name="unlock_not_now">Nanti saja</string>
     <string name="adfree_title">Hari bebas iklan</string>
+    <string name="adfree_remove">Hapus iklan hari ini</string>
     <string name="adfree_body">Tonton %1$d iklan singkat hari ini dan banner hilang sampai besok.</string>
     <string name="adfree_progress">%1$d dari %2$d ditonton</string>
     <string name="adfree_watch">Tonton iklan</string>

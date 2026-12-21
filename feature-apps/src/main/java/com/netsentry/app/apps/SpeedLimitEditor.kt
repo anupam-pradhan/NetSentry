@@ -164,7 +164,7 @@ private fun DirectionPicker(title: String, kbps: Int, onChange: (Int) -> Unit) {
 private fun BetaBadge() {
     val c = NetSentry.colors
     Text(
-        stringResource(R.string.speed_beta).uppercase(),
+        stringResource(R.string.speed_beta),
         Modifier.background(c.surfaceVariant, RoundedCornerShape(Radii.small)).padding(horizontal = Spacing.s, vertical = 2.dp),
         style = NetSentry.type.caption,
         color = c.accentInk,

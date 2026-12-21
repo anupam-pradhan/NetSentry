@@ -4,7 +4,7 @@ import com.netsentry.app.premium.AppNav
 import androidx.compose.runtime.LaunchedEffect
 import com.netsentry.app.rules.Features
 import com.netsentry.app.design.NavRow
-import com.netsentry.app.design.Grotesk
+import com.netsentry.app.design.figure
 import com.netsentry.app.design.RollingCounter
 import com.netsentry.app.design.ScreenHeader
 import com.netsentry.app.design.backPreview
@@ -276,11 +276,8 @@ private fun SettingsHome(
             LinkRow(DesignR.drawable.ph_eye_slash_light, stringResource(R.string.settings_privacy)) { openPage(context, PRIVACY_URL) }
             HorizontalDivider(color = c.outline)
             LinkRow(DesignR.drawable.ph_shield_check_light, stringResource(R.string.settings_terms)) { openPage(context, TERMS_URL) }
-            HorizontalDivider(color = c.outline)
-            LinkRow(DesignR.drawable.ph_export, stringResource(R.string.settings_source)) { openPage(context, SOURCE_URL) }
-            HorizontalDivider(color = c.outline)
-            Credits()
-            Text(stringResource(R.string.settings_version, version).uppercase(), style = NetSentry.type.caption, color = c.muted)
+            // Source code and open-source credits live under Help and support.
+            Text(stringResource(R.string.settings_version, version), style = NetSentry.type.caption, color = c.muted)
         }
         BarSpacer()
     }
@@ -289,9 +286,9 @@ private fun SettingsHome(
 @Composable
 private fun RuleCount(value: Int, label: String, hue: androidx.compose.ui.graphics.Color, modifier: Modifier) {
     Column(modifier.padding(vertical = Spacing.xs), horizontalAlignment = Alignment.CenterHorizontally) {
-        RollingCounter(value.toLong(), NetSentry.type.title.copy(fontFamily = Grotesk), color = hue, compact = true)
+        RollingCounter(value.toLong(), figure(28), color = hue, compact = true)
         Text(
-            label.uppercase(),
+            label,
             style = NetSentry.type.caption.copy(letterSpacing = 0.4.sp),
             color = NetSentry.colors.muted,
             maxLines = 2,
@@ -324,7 +321,7 @@ internal fun LinkRow(icon: Int, label: String, onClick: () -> Unit) {
 
 /** Open-source credits, folded away until asked for. */
 @Composable
-private fun Credits() {
+internal fun Credits() {
     val c = NetSentry.colors
     var open by rememberSaveable { mutableStateOf(false) }
     val turn by animateFloatAsState(if (open) 90f else 0f, Motion.emphasized(Motion.MEDIUM), label = "credits")

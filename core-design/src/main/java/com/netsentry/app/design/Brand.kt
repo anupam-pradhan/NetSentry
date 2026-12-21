@@ -70,8 +70,11 @@ fun HexMark(
 }
 
 /** Brand colours of the mark itself: fixed, independent of the app theme (the splash is always dark). */
-val BrandTeal = Color(0xFF3FE0C5)
-val BrandInk = Color(0xFF0B0F14)
+/** The plum of the eye's iris and of the launch screen. */
+val BrandInk = Color(0xFF2A0F2E)
+
+/** The launch screen's night sky: the same colour as the system splash, so the hand-over shows no seam. */
+val BrandNight = Color(0xFF1A0B1E)
 
 // Geometry from res/drawable/ic_launcher_foreground.xml (108-unit canvas):
 // eye M30,54 C40,37 68,37 78,54 C68,71 40,71 30,54 Z, iris r10.5, pupil r4.5, highlight r1.9 at (57.5,50.5).

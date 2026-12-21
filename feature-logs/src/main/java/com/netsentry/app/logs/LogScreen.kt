@@ -210,7 +210,7 @@ private fun ColumnScope.LogList(
                         color = if (e.blocked) c.blocked else c.text,
                     )
                     Text(
-                        listOf(appLabel(e.uid), e.kind).joinToString(" · ").uppercase(),
+                        listOf(appLabel(e.uid), e.kind.uppercase()).joinToString(" · "),
                         style = NetSentry.type.caption.tabular(),
                         color = c.muted,
                         maxLines = 1,
@@ -220,7 +220,7 @@ private fun ColumnScope.LogList(
                 when {
                     // Icon-free but never colour alone: the word is the signal.
                     e.blocked -> Text(
-                        stringResource(R.string.log_blocked).uppercase(),
+                        stringResource(R.string.log_blocked),
                         Modifier
                             .border(1.dp, c.blocked.copy(alpha = 0.6f), RoundedCornerShape(Radii.small))
                             .padding(horizontal = Spacing.s, vertical = 3.dp),

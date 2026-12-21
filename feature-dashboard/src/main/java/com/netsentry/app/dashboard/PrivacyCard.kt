@@ -60,7 +60,7 @@ import com.netsentry.app.data.BlockedDomain
 import com.netsentry.app.data.History
 import com.netsentry.app.data.Range
 import com.netsentry.app.data.RangeStats
-import com.netsentry.app.design.Grotesk
+import com.netsentry.app.design.figure
 import com.netsentry.app.design.NetSentry
 import com.netsentry.app.design.NetSentryButton
 import com.netsentry.app.design.Spacing
@@ -226,19 +226,19 @@ private fun WeekCard(d: CardData, apps: List<Pair<String, Int>>) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             HexMark(Modifier.size(32.dp))
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.card_brand), style = NetSentry.type.title.copy(fontFamily = Grotesk), color = PAPER)
-                Text(stringResource(R.string.card_kicker).uppercase(), style = NetSentry.type.caption, color = MUTED)
+                Text(stringResource(R.string.card_brand), style = NetSentry.type.title, color = PAPER)
+                Text(stringResource(R.string.card_kicker), style = NetSentry.type.caption, color = MUTED)
             }
             GradeDisc(d.grade, d.points)
         }
         Column {
             Text(
                 nf.format(d.blocked),
-                style = NetSentry.type.display.copy(fontFamily = Grotesk, fontSize = 50.sp).tabular(),
+                style = figure(64),
                 color = TEAL,
                 maxLines = 1,
             )
-            Text(pluralStringResource(R.plurals.card_blocked, d.blocked).uppercase(), style = NetSentry.type.caption, color = MUTED)
+            Text(pluralStringResource(R.plurals.card_blocked, d.blocked), style = NetSentry.type.caption, color = MUTED)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             CardStat(nf.format(d.trackersStopped), stringResource(R.string.card_trackers), Modifier.weight(1f))
@@ -257,8 +257,8 @@ private fun WeekCard(d: CardData, apps: List<Pair<String, Int>>) {
 @Composable
 private fun CardStat(value: String, label: String, modifier: Modifier) {
     Column(modifier) {
-        Text(value, style = NetSentry.type.headline.copy(fontFamily = Grotesk).tabular(), color = PAPER, maxLines = 1)
-        Text(label.uppercase(), style = NetSentry.type.caption, color = MUTED, maxLines = 2)
+        Text(value, style = figure(34), color = PAPER, maxLines = 1)
+        Text(label, style = NetSentry.type.caption, color = MUTED, maxLines = 2)
     }
 }
 
@@ -268,7 +268,7 @@ private fun RankList(title: String, rows: List<Pair<String, Int>>, hue: Color) {
     val most = rows.maxOf { it.second }.coerceAtLeast(1)
     val nf = remember { NumberFormat.getIntegerInstance() }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        Text(title.uppercase(), style = NetSentry.type.caption, color = MUTED)
+        Text(title, style = NetSentry.type.caption, color = MUTED)
         rows.forEach { (name, count) ->
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -292,7 +292,7 @@ private fun GradeDisc(grade: Grade, points: Int) {
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(56.dp).background(fill, CircleShape), contentAlignment = Alignment.Center) {
-            Text(grade.name, style = NetSentry.type.headline.copy(fontFamily = Grotesk, fontWeight = FontWeight.SemiBold), color = NAVY)
+            Text(grade.name, style = figure(34), color = NAVY)
         }
         Text(stringResource(R.string.card_points, points), style = NetSentry.type.caption.tabular(), color = MUTED)
     }
@@ -337,13 +337,13 @@ private suspend fun shareCard(context: Context, bitmap: Bitmap) {
     context.startActivity(Intent.createChooser(send, null))
 }
 
-private val NAVY = Color(0xFF0B0F14)
-private val PAPER = Color(0xFFEEF2F5)
-private val MUTED = Color(0xFF95A0AA)
-private val HAIRLINE = Color(0xFF2A323B)
-private val TEAL = Color(0xFF3FE0C5)
-private val AMBER = Color(0xFFF2BC45)
-private val CORAL = Color(0xFFFF6B4A)
+private val NAVY = Color(0xFF170D1C)
+private val PAPER = Color(0xFFF8EFF3)
+private val MUTED = Color(0xFFBBAABF)
+private val HAIRLINE = Color(0xFF45324E)
+private val TEAL = Color(0xFFFF8A3D)
+private val AMBER = Color(0xFFF2C14E)
+private val CORAL = Color(0xFFFF6384)
 private const val TOP_COMPANIES = 3
 private const val TOP_APPS = 3
 private const val WEEK_ROWS = 500

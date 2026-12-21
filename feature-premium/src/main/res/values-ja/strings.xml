@@ -59,6 +59,7 @@
     <string name="unlock_plans">プランを見る</string>
     <string name="unlock_not_now">後で</string>
     <string name="adfree_title">広告なしの日</string>
+    <string name="adfree_remove">今日の広告を消す</string>
     <string name="adfree_body">今日短い広告を %1$d 本見ると、明日までバナーが消えます。</string>
     <string name="adfree_progress">%2$d 本中 %1$d 本視聴済み</string>
     <string name="adfree_watch">広告を見る</string>

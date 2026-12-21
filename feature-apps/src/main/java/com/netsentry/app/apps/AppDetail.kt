@@ -5,7 +5,7 @@ import com.netsentry.app.rules.FirstMinute
 import com.netsentry.app.rules.Purpose
 import com.netsentry.app.rules.Purposes
 import com.netsentry.app.design.RollingCounter
-import com.netsentry.app.design.Grotesk
+import com.netsentry.app.design.figure
 import com.netsentry.app.design.BackBar
 import com.netsentry.app.design.contentWidth
 import com.netsentry.app.design.pressClick
@@ -194,7 +194,7 @@ internal fun AppDetail(
                     }
                     LiveRateLine(uid)
                     HorizontalDivider(color = c.outline)
-                    Text(stringResource(R.string.apps_activity).uppercase(), style = NetSentry.type.caption, color = c.muted)
+                    Text(stringResource(R.string.apps_activity), style = NetSentry.type.caption, color = c.muted)
                     val activity = remember(mine) { mine.activity() }
                     if (activity.any { it > 0 }) {
                         Sparkline(activity, c.accentInk, Modifier.fillMaxWidth().height(56.dp))
@@ -308,7 +308,7 @@ private fun DomainRow(uid: Int, d: DomainGroup, most: Int, time: DateFormat, fir
                         e.target,
                         time.format(Date(e.time)),
                         if (e.bytesUp + e.bytesDown > 0) "↑${formatBytes(e.bytesUp)} ↓${formatBytes(e.bytesDown)}" else null,
-                        if (e.blocked) stringResource(R.string.apps_blocked_word).uppercase() else null,
+                        if (e.blocked) stringResource(R.string.apps_blocked_word) else null,
                     ).joinToString("  ·  "),
                     Modifier
                         .fillMaxWidth()
@@ -377,7 +377,7 @@ private fun AccessCard(uid: Int, name: String) {
             Column(Modifier.weight(1f).padding(start = Spacing.m)) {
                 Text(stringResource(R.string.apps_skip), style = NetSentry.type.body)
                 Text(
-                    stringResource(if (skipped) R.string.apps_skip_on else R.string.apps_skip_off).uppercase(),
+                    stringResource(if (skipped) R.string.apps_skip_on else R.string.apps_skip_off),
                     style = NetSentry.type.caption,
                     color = if (skipped) c.warning else c.muted,
                 )
@@ -407,7 +407,7 @@ private fun AccessRow(icon: Int, label: String, allowed: Boolean, description: S
         Column(Modifier.weight(1f).padding(start = Spacing.m)) {
             Text(label, style = NetSentry.type.body)
             Text(
-                stringResource(if (allowed) R.string.apps_allowed else R.string.apps_blocked_word).uppercase(),
+                stringResource(if (allowed) R.string.apps_allowed else R.string.apps_blocked_word),
                 style = NetSentry.type.caption,
                 color = if (allowed) c.muted else c.blocked,
             )
@@ -506,8 +506,8 @@ private fun ActionTile(title: String, body: String, modifier: Modifier, lead: @C
 @Composable
 private fun Number(value: Int, label: String, color: androidx.compose.ui.graphics.Color, modifier: Modifier) {
     Column(modifier) {
-        RollingCounter(value.toLong(), NetSentry.type.headline.copy(fontFamily = Grotesk), color = color)
-        Text(label.uppercase(), style = NetSentry.type.caption, color = NetSentry.colors.muted)
+        RollingCounter(value.toLong(), figure(34), color = color)
+        Text(label, style = NetSentry.type.caption, color = NetSentry.colors.muted)
     }
 }
 

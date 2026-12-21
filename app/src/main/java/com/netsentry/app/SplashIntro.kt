@@ -14,7 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
-import com.netsentry.app.design.BrandInk
+import com.netsentry.app.design.BrandNight
 import com.netsentry.app.design.HexMark
 import com.netsentry.app.design.Motion
 import kotlinx.coroutines.launch
@@ -45,7 +45,7 @@ internal fun SplashIntro(startFilled: Boolean, onDone: () -> Unit) {
         Modifier
             .fillMaxSize()
             .graphicsLayer { alpha = 1f - exit.value }
-            .background(BrandInk),
+            .background(BrandNight),
         contentAlignment = Alignment.Center,
     ) {
         HexMark(

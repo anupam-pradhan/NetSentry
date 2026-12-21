@@ -11,7 +11,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import com.netsentry.app.design.BrandTeal
+import com.netsentry.app.design.SunsetOrange
 import com.netsentry.app.design.Motion
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
@@ -137,7 +137,7 @@ private fun ScanFrame(modifier: Modifier) {
     Canvas(modifier) {
         val arm = size.minDimension * 0.18f
         val stroke = Stroke(3.dp.toPx(), cap = StrokeCap.Round)
-        val teal = BrandTeal
+        val teal = SunsetOrange
         listOf(
             Offset(0f, 0f) to Offset(1f, 1f),
             Offset(size.width, 0f) to Offset(-1f, 1f),

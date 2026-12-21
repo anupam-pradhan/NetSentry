@@ -246,7 +246,7 @@ private fun NetworkCard(@DrawableRes icon: Int, hue: Color, label: String, bytes
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             Icon(painterResource(icon), null, Modifier.size(18.dp), tint = hue)
-            Text(label.uppercase(), style = NetSentry.type.caption, color = c.muted, maxLines = 1)
+            Text(label, style = NetSentry.type.caption, color = c.muted, maxLines = 1)
         }
         Text(formatBytes(bytes), style = NetSentry.type.headline.tabular(), maxLines = 1)
         val share = if (total > 0) bytes.toFloat() / total else 0f

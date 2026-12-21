@@ -3,5 +3,5 @@
     <style name="Theme.NetSentry" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/netsentry_background</item>
     </style>
-    <color name="netsentry_background">#F1F4F6</color>
+    <color name="netsentry_background">#F8F2F5</color>
 </resources>

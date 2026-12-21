@@ -35,6 +35,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.border
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -66,16 +68,11 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun Tile(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     val c = NetSentry.colors
-    val shape = RoundedCornerShape(Radii.medium)
-    val sheen = remember(c) {
-        Brush.verticalGradient(listOf(c.primary.copy(alpha = if (c.isDark) 0.05f else 0.06f), Color.Transparent))
-    }
+    val shape = RoundedCornerShape(Radii.large)
     Column(
         modifier
             .clip(shape)
             .background(c.surface)
-            .background(sheen)
-            .border(1.dp, c.outline, shape)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = Spacing.l, vertical = Spacing.l - Spacing.xs / 2),
         verticalArrangement = Arrangement.spacedBy(Spacing.s + Spacing.xs / 2),
@@ -86,15 +83,11 @@ fun Tile(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: 
 /** Small icon in a squared, outlined chip of its own hue: where the palette shows up in the chrome. */
 @Composable
 fun IconBadge(@DrawableRes icon: Int, color: Color, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(Radii.small + 2.dp)
-    Box(
-        modifier
-            .size(36.dp)
-            .background(color.copy(alpha = 0.12f), shape)
-            .border(1.dp, color.copy(alpha = 0.32f), shape),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(painterResource(icon), null, Modifier.size(18.dp), tint = color)
+    val c = NetSentry.colors
+    // Only a status colour (accent, blocked, warning) tints the icon; an identity hue would just be decoration.
+    val tint = if (color == c.blocked || color == c.warning || color == c.accentInk || color == c.primary) color else c.text
+    Box(modifier.size(28.dp), contentAlignment = Alignment.Center) {
+        Icon(painterResource(icon), null, Modifier.size(22.dp), tint = if (tint == c.primary) c.accentInk else tint)
     }
 }
 
@@ -110,8 +103,7 @@ fun StatusChip(on: Boolean, label: String, modifier: Modifier = Modifier) {
     val ink = if (on) c.onPrimary else c.muted
     Row(
         modifier
-            .background(if (on) c.primary else c.surfaceVariant, RoundedCornerShape(Radii.small))
-            .border(1.dp, if (on) c.primary else c.outline, RoundedCornerShape(Radii.small))
+            .background(if (on) c.primary else c.surfaceVariant, RoundedCornerShape(percent = 50))
             .padding(horizontal = Spacing.m - 2.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         verticalAlignment = Alignment.CenterVertically,
@@ -123,7 +115,7 @@ fun StatusChip(on: Boolean, label: String, modifier: Modifier = Modifier) {
                 .padding(2.5.dp)
                 .background(ink, CircleShape),
         )
-        Text(label.uppercase(), style = NetSentry.type.caption, color = if (on) c.onPrimary else c.text)
+        Text(label, style = NetSentry.type.label, color = if (on) c.onPrimary else c.text)
     }
 }
 
@@ -131,10 +123,12 @@ fun StatusChip(on: Boolean, label: String, modifier: Modifier = Modifier) {
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     val c = NetSentry.colors
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(width = 10.dp, height = 2.dp).background(c.accentInk, RoundedCornerShape(1.dp)))
-        Text(text.uppercase(), style = NetSentry.type.caption, color = c.muted)
-    }
+    Text(
+        text,
+        modifier.padding(start = Spacing.xs, bottom = Spacing.xs).semantics { heading() },
+        style = NetSentry.type.title.copy(fontSize = 17.sp, lineHeight = 22.sp),
+        color = c.text,
+    )
 }
 
 /** Filter chip: squared tag, teal fill with ink when selected, hairline outline otherwise. 36dp tall in a 48dp target. */
@@ -145,13 +139,13 @@ fun FilterChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: 
         Text(
             label,
             Modifier
-                .clip(RoundedCornerShape(Radii.small))
-                .background(if (selected) c.primary else c.surface)
-                .border(1.dp, if (selected) c.primary else c.outline, RoundedCornerShape(Radii.small))
+                .clip(RoundedCornerShape(percent = 50))
+                .background(if (selected) c.text else Color.Transparent)
+                .border(1.dp, if (selected) c.text else c.outline, RoundedCornerShape(percent = 50))
                 .selectable(selected, role = Role.RadioButton, onClick = onClick)
                 .padding(horizontal = Spacing.l, vertical = Spacing.s),
             style = NetSentry.type.label,
-            color = if (selected) c.onPrimary else c.text,
+            color = if (selected) c.background else c.text,
         )
     }
 }
@@ -164,8 +158,7 @@ fun StatSquare(@DrawableRes icon: Int, hue: Color, value: Int, label: String, mo
         modifier
             .aspectRatio(0.82f)
             .clip(RoundedCornerShape(Radii.medium))
-            .background(hue.copy(alpha = if (c.isDark) 0.10f else 0.06f))
-            .border(1.dp, hue.copy(alpha = if (c.isDark) 0.40f else 0.30f), RoundedCornerShape(Radii.medium))
+            .background(c.surface)
             .padding(Spacing.m),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -174,20 +167,19 @@ fun StatSquare(@DrawableRes icon: Int, hue: Color, value: Int, label: String, mo
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         ) {
-            Icon(painterResource(icon), null, Modifier.size(18.dp), tint = hue)
-            Box(Modifier.weight(1f).height(2.dp).background(hue.copy(alpha = 0.35f), RoundedCornerShape(1.dp)))
+            Icon(painterResource(icon), null, Modifier.size(20.dp), tint = if (hue == c.blocked) hue else c.muted)
         }
         Column {
             // Shrinks to fit the square rather than clipping ("1.1K" at large font scales).
             CountUpText(
                 value,
-                NetSentry.type.headline,
+                figure(34),
                 compact = true,
-                autoSize = TextAutoSize.StepBased(12.sp, NetSentry.type.headline.fontSize),
+                autoSize = TextAutoSize.StepBased(14.sp, 34.sp),
             )
             Text(
-                label.uppercase(),
-                style = NetSentry.type.caption.copy(fontSize = 9.sp, letterSpacing = 0.3.sp),
+                label,
+                style = NetSentry.type.caption,
                 color = c.muted,
                 maxLines = 1,
             )
@@ -222,11 +214,8 @@ fun Sparkline(
             val bottom = size.height - 2.dp.toPx()
             fun y(v: Int) = top + (bottom - top) * (1f - v / max)
 
-            // Instrument grid: dotted guides at 0, 50% and 100% of the peak.
-            val dots = PathEffect.dashPathEffect(floatArrayOf(1.dp.toPx(), 4.dp.toPx()))
-            listOf(top, (top + bottom) / 2, bottom).forEach {
-                drawLine(c.outline, Offset(0f, it), Offset(size.width, it), 1.dp.toPx(), StrokeCap.Round, dots)
-            }
+            // One baseline, so the line has ground to stand on.
+            drawLine(c.outline, Offset(0f, bottom), Offset(size.width, bottom), 1.dp.toPx())
 
             // Smooth curve: cubic segments with control points at the horizontal midpoints.
             line.reset()
@@ -245,15 +234,13 @@ fun Sparkline(
 
             clipRect(right = size.width * reveal.value) {
                 drawPath(fill, Brush.verticalGradient(listOf(color.copy(alpha = 0.20f), color.copy(alpha = 0f)), top, bottom))
-                drawPath(line, color, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+                drawPath(line, color, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
             }
             if (reveal.value == 1f) {
                 val last = Offset((values.size - 1) * step, y(values.last()))
-                // Latest value: a vertical marker plus a ringed node.
-                drawLine(color.copy(alpha = 0.35f), Offset(last.x, top), Offset(last.x, bottom), 1.dp.toPx())
-                drawCircle(c.background, 5.dp.toPx(), last)
-                drawCircle(color, 5.dp.toPx(), last, style = Stroke(2.dp.toPx()))
-                drawCircle(color, 2.dp.toPx(), last)
+                // Latest value: one solid dot.
+                drawCircle(c.surface, 6.dp.toPx(), last)
+                drawCircle(color, 4.dp.toPx(), last)
             }
         }
         if (startLabel != null || endLabel != null) {

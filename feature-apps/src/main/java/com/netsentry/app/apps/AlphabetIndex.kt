@@ -41,7 +41,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.netsentry.app.design.Pixel
+import com.netsentry.app.design.figure
 import com.netsentry.app.design.Spacing
 import com.netsentry.app.design.NetSentry
 import com.netsentry.app.design.displayGradient
@@ -95,7 +95,7 @@ internal fun AlphabetIndex(names: List<String>, listState: LazyListState, firstR
             ) {
                 Text(
                     (touched ?: ' ').toString(),
-                    style = NetSentry.type.display.copy(fontFamily = Pixel, fontSize = 36.sp, brush = displayGradient()),
+                    style = figure(40),
                 )
             }
         }

@@ -346,7 +346,6 @@ private fun BottomBar(current: Tab, haze: HazeState, modifier: Modifier, onSelec
                 .heightIn(min = 64.dp)
                 .clip(shape)
                 .hazeBlur(HazeInput.Sources(haze), style, HazePerformanceMode.Balanced)
-                .border(1.dp, c.outline.copy(alpha = 0.7f), shape)
                 .padding(horizontal = Spacing.xs, vertical = Spacing.s)
                 .drawBehind {
                     val slot = size.width / count
@@ -356,7 +355,7 @@ private fun BottomBar(current: Tab, haze: HazeState, modifier: Modifier, onSelec
                     val r = end.value * slot + slot - inset
                     val left = if (layoutDirection == LayoutDirection.Rtl) size.width - r else l
                     drawRoundRect(
-                        c.primary,
+                        c.text,
                         Offset(left, 0f),
                         Size(r - l, CAPSULE_HEIGHT.toPx()),
                         CornerRadius(CAPSULE_HEIGHT.toPx() / 2),
@@ -376,7 +375,7 @@ private fun TabItem(tab: Tab, selected: Boolean, modifier: Modifier, onClick: ()
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val press by animateFloatAsState(if (pressed && !NetSentry.reduceMotion) 0.9f else 1f, Motion.press(), label = "press")
-    val tint by animateColorAsState(if (selected) c.onPrimary else c.muted, Motion.emphasized(Motion.MEDIUM), label = "tint")
+    val tint by animateColorAsState(if (selected) c.background else c.muted, Motion.emphasized(Motion.MEDIUM), label = "tint")
     val label by animateColorAsState(if (selected) c.text else c.muted, Motion.emphasized(Motion.MEDIUM), label = "label")
     Column(
         modifier

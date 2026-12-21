@@ -175,7 +175,7 @@ fun DashboardScreen(
                 live = state == PowerState.On,
             )
             HeroPanel(state, onPowerClick, stats, range, Modifier.staggerIn(section++, entering))
-            Spacer(Modifier.height(Spacing.s))
+            Spacer(Modifier.height(Spacing.l))
             // DNS and lockdown share a row, 3:1, the same height.
             Row(
                 Modifier.fillMaxWidth().height(IntrinsicSize.Min).staggerIn(section++, entering),
@@ -252,37 +252,41 @@ private fun drillDown(forward: Boolean): ContentTransform {
 }
 
 /**
- * The hero: the shield control centred in a panel that warms with a teal glow while protecting,
- * the state in words under it, and two rolling counters for the chosen period.
+ * The hero: the eye, with no panel around it. While protecting, the sunset behind it spills straight
+ * onto the page. Under it the state in words, then the period's two big figures.
  */
 @Composable
 private fun HeroPanel(state: PowerState, onPowerClick: () -> Unit, stats: RangeStats?, range: Range, modifier: Modifier) {
     val c = NetSentry.colors
-    val on = state == PowerState.On
-    val glow by animateFloatAsState(if (on) 1f else 0f, Motion.emphasized(Motion.LONG * 2), label = "glow")
-    val shape = RoundedCornerShape(Radii.large)
+    val glow by animateFloatAsState(if (state == PowerState.Off) 0f else 1f, Motion.emphasized(Motion.LONG * 2), label = "glow")
+    val strength = if (c.isDark) HERO_GLOW else HERO_GLOW * 0.7f
     Column(
         modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(c.surface)
             .drawBehind {
                 if (glow > 0f) {
-                    drawRect(
+                    val eye = androidx.compose.ui.geometry.Offset(center.x, (HERO_EYE * 0.65f).toPx())
+                    val reach = size.width * 0.78f
+                    drawCircle(
                         Brush.radialGradient(
-                            listOf(c.primary.copy(alpha = HERO_GLOW * glow), c.primary.copy(alpha = 0f)),
-                            center = center.copy(y = size.height * 0.36f),
-                            radius = size.maxDimension * 0.62f,
+                            listOf(
+                                com.netsentry.app.design.SunsetRose.copy(alpha = strength * glow),
+                                com.netsentry.app.design.SunsetOrange.copy(alpha = strength * 0.35f * glow),
+                                androidx.compose.ui.graphics.Color.Transparent,
+                            ),
+                            center = eye,
+                            radius = reach,
                         ),
+                        radius = reach,
+                        center = eye,
                     )
                 }
             }
-            .border(1.dp, if (on) c.accentInk.copy(alpha = 0.45f) else c.outline, shape)
-            .padding(top = Spacing.l, bottom = Spacing.l),
+            .padding(bottom = Spacing.l),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val reduceMotion = NetSentry.reduceMotion
-        PowerButton(state, onPowerClick, size = 136.dp)
+        PowerButton(state, onPowerClick, size = HERO_EYE)
         AnimatedContent(
             state,
             transitionSpec = {
@@ -308,21 +312,18 @@ private fun HeroPanel(state: PowerState, onPowerClick: () -> Unit, stats: RangeS
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 )
                 Text(
-                    stringResource(if (s == PowerState.On) R.string.dashboard_pill_on else R.string.dashboard_pill_off).uppercase(),
-                    style = NetSentry.type.caption,
+                    stringResource(if (s == PowerState.On) R.string.dashboard_pill_on else R.string.dashboard_pill_off),
+                    style = NetSentry.type.body,
                     color = c.muted,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 )
             }
         }
-        Spacer(Modifier.height(Spacing.l))
-        Box(Modifier.fillMaxWidth().padding(horizontal = Spacing.l).height(1.dp).background(c.outline))
-        Row(
-            Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(horizontal = Spacing.l).padding(top = Spacing.m),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        Spacer(Modifier.height(Spacing.xxl))
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
             HeroCounter(stats?.blocked, stringResource(R.string.dashboard_sq_blocked), c.blocked, range, Modifier.weight(1f))
-            Box(Modifier.width(1.dp).fillMaxHeight().background(c.outline))
-            HeroCounter(stats?.connections, stringResource(R.string.dashboard_sq_connections), c.accentInk, range, Modifier.weight(1f))
+            Box(Modifier.width(1.dp).fillMaxHeight().padding(vertical = Spacing.s).background(c.outline))
+            HeroCounter(stats?.connections, stringResource(R.string.dashboard_sq_connections), c.text, range, Modifier.weight(1f))
         }
     }
 }
@@ -332,13 +333,13 @@ private fun HeroCounter(value: Int?, label: String, hue: androidx.compose.ui.gra
     val c = NetSentry.colors
     Column(modifier.padding(horizontal = Spacing.m), horizontalAlignment = Alignment.CenterHorizontally) {
         if (value == null) {
-            SkeletonBlock(Modifier.size(width = 64.dp, height = 30.dp))
+            SkeletonBlock(Modifier.size(width = 72.dp, height = 56.dp))
         } else {
-            RollingCounter(value.toLong(), NetSentry.type.headline.copy(fontFamily = com.netsentry.app.design.Grotesk), color = hue)
+            RollingCounter(value.toLong(), com.netsentry.app.design.figure(60), color = hue)
         }
         Text(
-            (label + " · " + stringResource(rangeLabel(range))).uppercase(),
-            style = NetSentry.type.caption,
+            label + " · " + stringResource(rangeLabel(range)),
+            style = NetSentry.type.label,
             color = c.muted,
             maxLines = 2,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -352,10 +353,10 @@ private fun ActivityPanel(activity: List<Int>?, stats: RangeStats?, range: Range
     val c = NetSentry.colors
     Tile(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-            Metric(stats?.apps, stringResource(R.string.dashboard_sq_apps), c.palette[3])
-            Metric(stats?.domains, stringResource(R.string.dashboard_sq_domains), c.palette[4])
+            Metric(stats?.apps, stringResource(R.string.dashboard_sq_apps), c.text)
+            Metric(stats?.domains, stringResource(R.string.dashboard_sq_domains), c.text)
             Spacer(Modifier.weight(1f))
-            SectionLabel(stringResource(R.string.dashboard_activity))
+            Text(stringResource(R.string.dashboard_activity), style = NetSentry.type.label, color = c.muted)
         }
         when {
             activity == null -> SkeletonBlock(Modifier.fillMaxWidth().height(120.dp))
@@ -384,9 +385,9 @@ private fun Metric(value: Int?, label: String, hue: androidx.compose.ui.graphics
         if (value == null) {
             SkeletonBlock(Modifier.size(width = 44.dp, height = 26.dp))
         } else {
-            RollingCounter(value.toLong(), NetSentry.type.title.copy(fontFamily = com.netsentry.app.design.Grotesk), color = hue, compact = true)
+            RollingCounter(value.toLong(), com.netsentry.app.design.figure(28), color = hue, compact = true)
         }
-        Text(label.uppercase(), style = NetSentry.type.caption, color = NetSentry.colors.muted, maxLines = 1)
+        Text(label, style = NetSentry.type.label, color = NetSentry.colors.muted, maxLines = 1)
     }
 }
 
@@ -412,11 +413,11 @@ private fun ChattyApps(top: List<AppTotals>?, appLabel: (Int) -> String, appIcon
 @Composable
 private fun ChattyRow(app: AppTotals, index: Int, most: Int, appLabel: (Int) -> String, appIcon: (Int) -> ImageBitmap?, onClick: () -> Unit) {
     val c = NetSentry.colors
-    val hue = c.palette[index % c.palette.size]
+    val hue = c.accentInk
     Row(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
+            .heightIn(min = 60.dp)
             .clip(RoundedCornerShape(Radii.small))
             .pressClick(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
@@ -424,13 +425,12 @@ private fun ChattyRow(app: AppTotals, index: Int, most: Int, appLabel: (Int) -> 
     ) {
         Text((index + 1).toString(), style = NetSentry.type.caption.tabular(), color = c.muted)
         val icon = appIcon(app.uid)
-        if (icon != null) Image(icon, null, Modifier.size(32.dp)) else IconBadge(DesignR.drawable.ph_squares_four, hue)
+        if (icon != null) Image(icon, null, Modifier.size(36.dp)) else IconBadge(DesignR.drawable.ph_squares_four, c.text)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(appLabel(app.uid), style = NetSentry.type.body, maxLines = 1, overflow = TextOverflow.Ellipsis)
             ShareBar(app.connections / most.toFloat(), hue)
         }
-        Text(com.netsentry.app.design.formatCount(app.connections), style = NetSentry.type.label.tabular(), color = c.muted)
-        Icon(painterResource(DesignR.drawable.ph_caret_right), null, Modifier.size(16.dp), tint = c.muted)
+        Text(com.netsentry.app.design.formatCount(app.connections), style = com.netsentry.app.design.figure(24), color = c.text)
     }
 }
 
@@ -470,21 +470,20 @@ private fun MapTeaser(domains: Int, onOpenMap: () -> Unit) {
 @Composable
 private fun Callout(icon: Int, hue: androidx.compose.ui.graphics.Color, title: String, body: String, onClick: () -> Unit) {
     val c = NetSentry.colors
-    val shape = RoundedCornerShape(Radii.medium)
+    val shape = RoundedCornerShape(Radii.large)
     Row(
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(hue.copy(alpha = if (c.isDark) 0.08f else 0.05f))
-            .border(1.dp, hue.copy(alpha = 0.35f), shape)
+            .background(c.surface)
             .pressClick(onClick = onClick)
-            .padding(Spacing.m),
+            .padding(horizontal = Spacing.l, vertical = Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         IconBadge(icon, hue)
         Column(Modifier.weight(1f)) {
-            Text(title, style = NetSentry.type.body.copy(fontWeight = FontWeight.SemiBold))
+            Text(title, style = NetSentry.type.body.copy(fontWeight = FontWeight.Bold))
             Text(body, style = NetSentry.type.label, color = c.muted)
         }
         Icon(painterResource(DesignR.drawable.ph_caret_right), null, Modifier.size(18.dp), tint = c.muted)
@@ -493,7 +492,8 @@ private fun Callout(icon: Int, hue: androidx.compose.ui.graphics.Color, title: S
 
 private const val TOP_APPS = 4
 private const val ENTRANCE_MS = 900L
-private const val HERO_GLOW = 0.22f
+private const val HERO_GLOW = 0.34f
+private val HERO_EYE = 176.dp
 
 /**
  * Strict Private DNS (a hostname like dns.google in system settings) sends DNS over TLS straight past
@@ -525,15 +525,14 @@ private fun LockdownButton(modifier: Modifier = Modifier) {
     val on by AppRules.lockdown.collectAsState()
     val running by Engine.running.collectAsState()
     val context = LocalContext.current
-    val shape = RoundedCornerShape(Radii.medium)
+    val shape = RoundedCornerShape(Radii.large)
     val haptics = com.netsentry.app.design.rememberHaptics()
     // Turning lockdown off is always allowed; turning it on needs Pro (free in ad countries).
     val allowed = rememberProOpen(Feature.Lockdown)
     Box(
         modifier
             .clip(shape)
-            .background(if (on) c.blocked.copy(alpha = 0.16f) else c.surface)
-            .border(1.dp, if (on) c.blocked.copy(alpha = 0.5f) else c.outline, shape)
+            .background(if (on) c.blocked.copy(alpha = 0.18f) else c.surface)
             .pressClick(role = Role.Switch, haptic = null) {
                 if (!on && !allowed) {
                     Pro.ask(Feature.Lockdown)

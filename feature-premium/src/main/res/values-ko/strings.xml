@@ -59,6 +59,7 @@
     <string name="unlock_plans">플랜 보기</string>
     <string name="unlock_not_now">나중에</string>
     <string name="adfree_title">광고 없는 하루</string>
+    <string name="adfree_remove">오늘 광고 제거</string>
     <string name="adfree_body">오늘 짧은 광고 %1$d개를 보면 내일까지 배너가 사라져요.</string>
     <string name="adfree_progress">%2$d개 중 %1$d개 시청</string>
     <string name="adfree_watch">광고 보기</string>

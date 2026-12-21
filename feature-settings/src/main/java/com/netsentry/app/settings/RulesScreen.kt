@@ -170,7 +170,7 @@ private fun RuleRow(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    tag.uppercase(),
+                    tag,
                     Modifier
                         .background(tagColor.copy(alpha = 0.16f), RoundedCornerShape(50))
                         .padding(horizontal = Spacing.s, vertical = 2.dp),

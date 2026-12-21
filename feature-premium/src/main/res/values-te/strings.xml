@@ -59,6 +59,7 @@
     <string name="unlock_plans">ప్లాన్‌లు చూడండి</string>
     <string name="unlock_not_now">ఇప్పుడు కాదు</string>
     <string name="adfree_title">ప్రకటనలు లేని రోజు</string>
+    <string name="adfree_remove">ఈ రోజు ప్రకటనలు తీసివేయండి</string>
     <string name="adfree_body">ఈరోజు %1$d చిన్న ప్రకటనలు చూడండి, రేపటి వరకు బ్యానర్‌లు కనిపించవు.</string>
     <string name="adfree_progress">%2$d లో %1$d చూశారు</string>
     <string name="adfree_watch">ప్రకటన చూడండి</string>

@@ -169,7 +169,7 @@ private fun GlobalRuleChips(domain: String, rule: Verdict?, modifier: Modifier =
 private fun AllowedTag() {
     val c = NetSentry.colors
     Text(
-        stringResource(R.string.settings_tag_allowed).uppercase(),
+        stringResource(R.string.settings_tag_allowed),
         Modifier.clip(RoundedCornerShape(Radii.small)).background(c.accentInk.copy(alpha = 0.14f))
             .padding(horizontal = Spacing.s, vertical = 2.dp),
         style = NetSentry.type.caption,

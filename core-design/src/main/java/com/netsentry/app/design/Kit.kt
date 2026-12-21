@@ -322,7 +322,7 @@ fun WindowDialog(
 fun ValueLine(label: String, value: String, modifier: Modifier = Modifier, valueColor: Color = NetSentry.colors.text) {
     Row(modifier.fillMaxWidth().heightIn(min = 32.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f), style = NetSentry.type.body, color = NetSentry.colors.muted)
-        Text(value, style = NetSentry.type.body.copy(fontFamily = Grotesk, fontWeight = FontWeight.SemiBold).tabular(), color = valueColor)
+        Text(value, style = NetSentry.type.body.copy(fontWeight = FontWeight.Bold).tabular(), color = valueColor)
     }
 }
 

@@ -69,9 +69,8 @@ internal fun DnsCard(active: Boolean, onOpenSettings: () -> Unit, modifier: Modi
         modifier
             .clip(shape)
             .background(c.surface)
-            .border(1.dp, c.outline, shape)
             .pressClick { picking = true }
-            .padding(Spacing.m),
+            .padding(horizontal = Spacing.l, vertical = Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
@@ -83,17 +82,18 @@ internal fun DnsCard(active: Boolean, onOpenSettings: () -> Unit, modifier: Modi
             else -> stringResource(R.string.dns_tag_plain) to c.warning
         }
         Column(Modifier.weight(1f)) {
+            Text(upstreamName(config.upstream), style = NetSentry.type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            // The status sits under the name: "DNS, not encrypted".
             Text(
                 buildAnnotatedString {
-                    append(stringResource(R.string.dns_card_overline).uppercase())
+                    append(stringResource(R.string.dns_card_overline))
                     append(" · ")
-                    withStyle(SpanStyle(color = statusColor)) { append(status.uppercase()) }
+                    withStyle(SpanStyle(color = statusColor)) { append(status) }
                 },
-                style = NetSentry.type.caption,
+                style = NetSentry.type.label,
                 color = c.muted,
                 maxLines = 1,
             )
-            Text(upstreamName(config.upstream), style = NetSentry.type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 

@@ -59,6 +59,7 @@
     <string name="unlock_plans">عرض الخطط</string>
     <string name="unlock_not_now">ليس الآن</string>
     <string name="adfree_title">يوم بلا إعلانات</string>
+    <string name="adfree_remove">إزالة الإعلانات اليوم</string>
     <string name="adfree_body">شاهد %1$d إعلانات قصيرة اليوم وستختفي الأشرطة حتى الغد.</string>
     <string name="adfree_progress">تمت مشاهدة %1$d من %2$d</string>
     <string name="adfree_watch">شاهد إعلانًا</string>

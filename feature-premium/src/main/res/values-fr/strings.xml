@@ -59,6 +59,7 @@
     <string name="unlock_plans">Voir les formules</string>
     <string name="unlock_not_now">Pas maintenant</string>
     <string name="adfree_title">Journée sans pub</string>
+    <string name="adfree_remove">Retirer les pubs aujourd\'hui</string>
     <string name="adfree_body">Regardez %1$d pubs courtes aujourd\'hui et les bannières disparaissent jusqu\'à demain.</string>
     <string name="adfree_progress">%1$d sur %2$d vues</string>
     <string name="adfree_watch">Regarder une pub</string>

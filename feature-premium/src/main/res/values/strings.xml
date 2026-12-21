@@ -65,6 +65,7 @@
     <string name="unlock_not_now">Not now</string>
 
     <string name="adfree_title">Ad-free day</string>
+    <string name="adfree_remove">Remove ads today</string>
     <string name="adfree_body">Watch %1$d short ads today and the banners go away until tomorrow.</string>
     <string name="adfree_progress">%1$d of %2$d watched</string>
     <string name="adfree_watch">Watch an ad</string>

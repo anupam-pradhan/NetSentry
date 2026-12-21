@@ -59,6 +59,7 @@
     <string name="unlock_plans">پلانز دیکھیں</string>
     <string name="unlock_not_now">ابھی نہیں</string>
     <string name="adfree_title">اشتہار سے پاک دن</string>
+    <string name="adfree_remove">آج اشتہارات ہٹائیں</string>
     <string name="adfree_body">آج %1$d مختصر اشتہارات دیکھیں اور کل تک بینرز غائب۔</string>
     <string name="adfree_progress">%2$d میں سے %1$d دیکھے</string>
     <string name="adfree_watch">اشتہار دیکھیں</string>

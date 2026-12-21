@@ -59,6 +59,7 @@
     <string name="unlock_plans">প্ল্যান দেখুন</string>
     <string name="unlock_not_now">এখন না</string>
     <string name="adfree_title">বিজ্ঞাপনহীন দিন</string>
+    <string name="adfree_remove">আজ বিজ্ঞাপন সরান</string>
     <string name="adfree_body">আজ %1$dটি ছোট বিজ্ঞাপন দেখুন, কাল পর্যন্ত ব্যানার থাকবে না।</string>
     <string name="adfree_progress">%2$dটির মধ্যে %1$dটি দেখা হয়েছে</string>
     <string name="adfree_watch">বিজ্ঞাপন দেখুন</string>

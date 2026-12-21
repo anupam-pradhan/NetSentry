@@ -93,11 +93,11 @@ private fun PeriodBox(value: String, label: String, hue: Color, modifier: Modifi
     Column(
         modifier
             .clip(RoundedCornerShape(Radii.medium))
-            .background(hue.copy(alpha = if (c.isDark) 0.22f else 0.13f))
+            .background(c.surfaceVariant)
             .padding(Spacing.m),
     ) {
         Text(value, style = NetSentry.type.title.tabular(), maxLines = 1)
-        Text(label.uppercase(), style = NetSentry.type.caption, color = c.muted, maxLines = 1)
+        Text(label, style = NetSentry.type.caption, color = c.muted, maxLines = 1)
     }
 }
 
@@ -107,7 +107,7 @@ private fun Legend(hue: Color, label: String, value: String, modifier: Modifier)
         Box(Modifier.size(10.dp).background(hue, CircleShape))
         Column {
             Text(value, style = NetSentry.type.body.tabular())
-            Text(label.uppercase(), style = NetSentry.type.caption, color = NetSentry.colors.muted)
+            Text(label, style = NetSentry.type.caption, color = NetSentry.colors.muted)
         }
     }
 }

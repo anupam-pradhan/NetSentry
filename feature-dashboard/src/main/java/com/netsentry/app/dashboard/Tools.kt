@@ -2,7 +2,6 @@ package com.netsentry.app.dashboard
 
 import com.netsentry.app.design.BackBar
 import com.netsentry.app.design.contentWidth
-import com.netsentry.app.design.Grotesk
 import com.netsentry.app.design.ScreenHeader
 import com.netsentry.app.design.pressClick
 import androidx.compose.foundation.border
@@ -182,29 +181,22 @@ private fun ToolBox(tool: Tool, hue: Color, value: String, caption: String, modi
             .heightIn(min = 104.dp)
             .clip(shape)
             .background(c.surface)
-            .drawBehind {
-                // A hue edge on the start side: identity without a heavy fill.
-                val w = 3.dp.toPx()
-                val x = if (layoutDirection == LayoutDirection.Rtl) size.width - w else 0f
-                drawRect(hue, Offset(x, 0f), Size(w, size.height))
-            }
-            .border(1.dp, c.outline, shape)
             .pressClick(onClick = onClick)
-            .padding(Spacing.m),
+            .padding(Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.Bottom),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(tool.icon), null, Modifier.size(16.dp), tint = hue)
+            Icon(painterResource(tool.icon), null, Modifier.size(18.dp), tint = c.muted)
             Text(
-                stringResource(tool.title).uppercase(),
-                Modifier.weight(1f).padding(start = Spacing.xs),
-                style = NetSentry.type.caption,
+                stringResource(tool.title),
+                Modifier.weight(1f).padding(start = Spacing.s),
+                style = NetSentry.type.label,
                 color = c.muted,
                 maxLines = 1,
             )
         }
         Column {
-            Text(value, style = NetSentry.type.title.copy(fontFamily = Grotesk).tabular(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(value, style = NetSentry.type.title.tabular(), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(caption, style = NetSentry.type.label, color = c.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }

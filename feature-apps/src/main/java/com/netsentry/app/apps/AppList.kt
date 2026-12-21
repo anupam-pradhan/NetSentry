@@ -45,7 +45,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
@@ -197,7 +201,6 @@ internal fun AppList(
                     rules[a.uid],
                     a.packages.any { it in excluded },
                     if (a.active) a.connections / most.toFloat() else null,
-                    c.palette[index % c.palette.size],
                     first = index == 0,
                     last = index == shown.lastIndex,
                     modifier = Modifier.staggerIn(index, firstAppearance),
@@ -222,10 +225,10 @@ private fun SearchField(query: String, onQuery: (String) -> Unit) {
             .padding(horizontal = Spacing.xl)
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(Radii.medium))
-            .background(c.surface)
-            .border(1.dp, if (query.isEmpty()) c.outline else c.accentInk, RoundedCornerShape(Radii.medium))
-            .padding(horizontal = Spacing.l, vertical = Spacing.m),
+            .heightIn(min = 52.dp)
+            .clip(RoundedCornerShape(percent = 50))
+            .background(c.surfaceVariant)
+            .padding(horizontal = Spacing.xl, vertical = Spacing.m),
         singleLine = true,
         textStyle = NetSentry.type.body.copy(color = c.text),
         cursorBrush = SolidColor(c.accentInk),
@@ -250,69 +253,118 @@ private fun AppListRow(
     rule: AppRule?,
     skipped: Boolean,
     share: Float?,
-    hue: androidx.compose.ui.graphics.Color,
     first: Boolean,
     last: Boolean,
     modifier: Modifier,
     onClick: () -> Unit,
 ) {
     val c = NetSentry.colors
-    val r = Radii.medium
+    val r = Radii.large
     val shape =
         RoundedCornerShape(if (first) r else 0.dp, if (first) r else 0.dp, if (last) r else 0.dp, if (last) r else 0.dp)
+    val name = appLabel(a.uid)
+    val current = rule ?: AppRule()
     Column(modifier.padding(horizontal = Spacing.l)) {
-        Column(
+        Row(
             Modifier
                 .fillMaxWidth()
                 .then(shared.container(a.uid))
                 .clip(shape)
                 .background(c.surface)
                 .pressClick(onClick = onClick)
-                .heightIn(min = 64.dp)
-                .padding(horizontal = Spacing.l, vertical = Spacing.m),
-            verticalArrangement = Arrangement.spacedBy(Spacing.s),
+                .heightIn(min = 76.dp)
+                .padding(start = Spacing.l, end = Spacing.s, top = Spacing.m, bottom = Spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.m), verticalAlignment = Alignment.CenterVertically) {
-                AppIcon(a.uid, appIcon, 40.dp, shared.icon(a.uid))
-                Column(Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                        Text(
-                            appLabel(a.uid),
-                            shared.name(a.uid).weight(1f, fill = false),
-                            style = NetSentry.type.body,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        RuleTag(rule, skipped, a.blocked)
-                    }
+            AppIcon(a.uid, appIcon, 44.dp, shared.icon(a.uid))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(
+                    name,
+                    shared.name(a.uid),
+                    style = NetSentry.type.body.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     Text(
                         if (a.active) {
-                            pluralStringResource(R.plurals.apps_connections, a.connections, a.connections) + "  ·  " +
-                                pluralStringResource(R.plurals.apps_domains, a.domains, a.domains)
+                            pluralStringResource(R.plurals.apps_connections, a.connections, a.connections)
                         } else {
                             stringResource(R.string.apps_no_traffic)
                         },
+                        Modifier.weight(1f, fill = false),
                         style = NetSentry.type.label.tabular(),
                         color = c.muted,
                         maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
+                    if (skipped) RuleTag(rule, skipped, a.blocked) else if (a.blocked > 0) BlockedTag(a.blocked)
                 }
-                Icon(painterResource(DesignR.drawable.ph_caret_right), null, Modifier.size(16.dp), tint = c.muted)
+                if (share != null) {
+                    // How busy this app is next to the busiest one on the list.
+                    Box(Modifier.fillMaxWidth().height(3.dp).background(c.surfaceVariant, RoundedCornerShape(2.dp))) {
+                        Box(Modifier.fillMaxWidth(share.coerceIn(0f, 1f)).fillMaxHeight().background(c.accentInk, RoundedCornerShape(2.dp)))
+                    }
+                }
             }
-            if (share != null) {
-                // Indented under the name, so the bar reads as part of this app's line.
-                Box(
-                    Modifier
-                        .padding(start = 40.dp + Spacing.m)
-                        .fillMaxWidth()
-                        .height(3.dp)
-                        .background(c.surfaceVariant, RoundedCornerShape(2.dp)),
-                ) {
-                    Box(Modifier.fillMaxWidth(share.coerceIn(0f, 1f)).fillMaxHeight().background(hue, RoundedCornerShape(2.dp)))
+            // Block or allow each network right here. An app that skips NetSentry can't be filtered, so no buttons.
+            if (!skipped) {
+                Row {
+                    NetToggle(DesignR.drawable.ph_wifi_high, !current.blockWifi, stringResource(R.string.apps_wifi_for, name)) {
+                        AppRules.set(a.uid, current.copy(blockWifi = it.not()))
+                    }
+                    NetToggle(DesignR.drawable.ph_cell_signal_full, !current.blockCellular, stringResource(R.string.apps_cellular_for, name)) {
+                        AppRules.set(a.uid, current.copy(blockCellular = it.not()))
+                    }
                 }
             }
         }
-        if (!last) HorizontalDivider(Modifier.background(c.surface).padding(horizontal = Spacing.l), color = c.outline)
+        if (!last) HorizontalDivider(Modifier.background(c.surface).padding(start = 44.dp + Spacing.l + Spacing.m), color = c.outline)
+    }
+}
+
+/**
+ * One network for one app: the icon alone when allowed; struck through on a rose disc when blocked, so the
+ * state never rests on colour. A 44dp target; the buzz matches block (reject) and allow (confirm).
+ */
+@Composable
+private fun NetToggle(icon: Int, allowed: Boolean, description: String, onAllowed: (Boolean) -> Unit) {
+    val c = NetSentry.colors
+    val haptics = com.netsentry.app.design.rememberHaptics()
+    val ink = if (allowed) c.text else c.blocked
+    Box(
+        Modifier
+            .size(44.dp)
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .toggleable(allowed, role = androidx.compose.ui.semantics.Role.Switch) {
+                if (it) haptics.confirm() else haptics.reject()
+                onAllowed(it)
+            }
+            .semantics { contentDescription = description },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .size(36.dp)
+                .background(if (allowed) androidx.compose.ui.graphics.Color.Transparent else c.blocked.copy(alpha = 0.16f), androidx.compose.foundation.shape.CircleShape)
+                .drawWithContent {
+                    drawContent()
+                    if (!allowed) {
+                        val pad = size.minDimension * 0.24f
+                        drawLine(
+                            ink,
+                            androidx.compose.ui.geometry.Offset(pad, pad),
+                            androidx.compose.ui.geometry.Offset(size.width - pad, size.height - pad),
+                            2.dp.toPx(),
+                            androidx.compose.ui.graphics.StrokeCap.Round,
+                        )
+                    }
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(painterResource(icon), null, Modifier.size(20.dp), tint = if (allowed) ink else ink.copy(alpha = 0.7f))
+        }
     }
 }
 

@@ -116,8 +116,15 @@ class MainActivity : ComponentActivity() {
                             )
                         } else {
                             Onboarding(onDone = {
+                                // False when the intro is only being replayed from Settings.
+                                val firstRun = !prefs.getBoolean(KEY_ONBOARDED, false)
                                 prefs.edit().putBoolean(KEY_ONBOARDED, true).apply()
                                 onboarded = true
+                                // The person just allowed the VPN to be protected: start now, don't make them tap again.
+                                // Without consent (they chose "Not now") Home shows protection off, as before.
+                                if (firstRun && android.net.VpnService.prepare(this@MainActivity) == null) {
+                                    runCatching { com.netsentry.app.engine.NetSentryVpnService.start(this@MainActivity) }
+                                }
                             })
                         }
                     }

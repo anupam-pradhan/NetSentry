@@ -59,6 +59,7 @@
     <string name="unlock_plans">Planları gör</string>
     <string name="unlock_not_now">Şimdi değil</string>
     <string name="adfree_title">Reklamsız gün</string>
+    <string name="adfree_remove">Bugün reklamları kaldır</string>
     <string name="adfree_body">Bugün %1$d kısa reklam izle, banner\'lar yarına kadar kalksın.</string>
     <string name="adfree_progress">%1$d / %2$d izlendi</string>
     <string name="adfree_watch">Reklam izle</string>

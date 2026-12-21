@@ -45,7 +45,7 @@ fun NetSentrySwitch(
         label = "thumb",
     )
     val track by animateColorAsState(
-        targetValue = if (checked) c.primary else Color.Transparent,
+        targetValue = if (checked) c.text else Color.Transparent,
         animationSpec = Motion.emphasized(Motion.SHORT),
         label = "track",
     )
@@ -61,7 +61,7 @@ fun NetSentrySwitch(
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.size(50.dp, 28.dp)) {
-            val corner = CornerRadius(8.dp.toPx())
+            val corner = CornerRadius(size.height / 2)
             val fraction = t.coerceIn(0f, 1f)
             val stroke = 1.dp.toPx()
             drawRoundRect(track, cornerRadius = corner)
@@ -74,22 +74,14 @@ fun NetSentrySwitch(
                     style = Stroke(stroke),
                 )
             }
-            // Thumb: 20dp rounded square; t (not fraction) drives position so the spring overshoot shows.
+            // Thumb: a 20dp disc; t (not fraction) drives position so the spring overshoot shows.
             val inset = 4.dp.toPx()
             val thumb = size.height - 2 * inset
             val ltrX = inset + (size.width - 2 * inset - thumb) * t
             // Mirrored in right-to-left layouts, where "on" sits at the start (left).
             val x = if (layoutDirection == LayoutDirection.Rtl) size.width - ltrX - thumb else ltrX
-            val ink = lerp(c.muted, c.onPrimary, fraction)
-            drawRoundRect(ink, topLeft = Offset(x, inset), size = Size(thumb, thumb), cornerRadius = CornerRadius(5.dp.toPx()))
-            // Notch: a short vertical groove in the track colour, so the thumb reads as a physical slider.
-            val notch = 2.dp.toPx()
-            drawRoundRect(
-                if (fraction > 0.5f) track else c.background,
-                topLeft = Offset(x + thumb / 2 - notch / 2, inset + thumb * 0.3f),
-                size = Size(notch, thumb * 0.4f),
-                cornerRadius = CornerRadius(notch / 2),
-            )
+            val ink = lerp(c.muted, c.background, fraction)
+            drawRoundRect(ink, topLeft = Offset(x, inset), size = Size(thumb, thumb), cornerRadius = CornerRadius(thumb / 2))
         }
     }
 }

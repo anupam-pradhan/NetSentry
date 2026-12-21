@@ -172,7 +172,7 @@ private fun TopRow(showSkip: Boolean, onSkip: () -> Unit) {
         Text(
             stringResource(R.string.app_name),
             Modifier.weight(1f),
-            style = NetSentry.type.title.copy(fontFamily = com.netsentry.app.design.Grotesk, fontWeight = FontWeight.SemiBold),
+            style = NetSentry.type.title,
             color = c.text,
         )
         AnimatedContent(
@@ -207,7 +207,7 @@ private fun StepPage(step: Step, steps: List<Step>, pager: PagerState, page: Int
         if (step.isPermission) {
             val permissions = steps.filter { it.isPermission }
             Text(
-                stringResource(R.string.onb_permission_step, permissions.indexOf(step) + 1, permissions.size).uppercase(),
+                stringResource(R.string.onb_permission_step, permissions.indexOf(step) + 1, permissions.size),
                 Modifier
                     .border(1.dp, c.accentInk.copy(alpha = 0.5f), RoundedCornerShape(Radii.small))
                     .padding(horizontal = Spacing.s, vertical = Spacing.xs),

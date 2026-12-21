@@ -59,6 +59,7 @@
     <string name="unlock_plans">திட்டங்களைப் பார்</string>
     <string name="unlock_not_now">இப்போது வேண்டாம்</string>
     <string name="adfree_title">விளம்பரமில்லா நாள்</string>
+    <string name="adfree_remove">இன்று விளம்பரங்களை நீக்கு</string>
     <string name="adfree_body">இன்று %1$d சிறிய விளம்பரங்களைப் பாருங்கள், நாளை வரை பேனர்கள் வராது.</string>
     <string name="adfree_progress">%2$d இல் %1$d பார்த்தீர்கள்</string>
     <string name="adfree_watch">விளம்பரம் பார்</string>

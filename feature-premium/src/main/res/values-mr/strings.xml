@@ -59,6 +59,7 @@
     <string name="unlock_plans">प्लॅन पाहा</string>
     <string name="unlock_not_now">आता नको</string>
     <string name="adfree_title">जाहिरातमुक्त दिवस</string>
+    <string name="adfree_remove">आज जाहिराती काढा</string>
     <string name="adfree_body">आज %1$d छोट्या जाहिराती पाहा आणि उद्यापर्यंत बॅनर दिसणार नाहीत.</string>
     <string name="adfree_progress">%2$d पैकी %1$d पाहिल्या</string>
     <string name="adfree_watch">जाहिरात पाहा</string>

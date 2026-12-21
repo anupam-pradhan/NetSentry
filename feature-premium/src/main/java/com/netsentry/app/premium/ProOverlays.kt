@@ -2,6 +2,10 @@
 
 package com.netsentry.app.premium
 
+import com.netsentry.app.design.pressClick
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -64,5 +68,21 @@ fun ProBanner(modifier: Modifier = Modifier) {
     val adsReady by Pro.ads.ready.collectAsState()
     val plans by Pro.plansOpen.collectAsState()
     val now = rememberMinute()
-    if (adsReady && !plans && state.bannerOn(now)) AdBanner(Pro.config.bannerId, modifier)
+    if (!(adsReady && !plans && state.bannerOn(now))) return
+    val c = NetSentry.colors
+    androidx.compose.foundation.layout.Column(modifier, horizontalAlignment = androidx.compose.ui.Alignment.End) {
+        // The way out of ads sits right where the ad is: three short ads clear the day, or a plan clears them for good.
+        androidx.compose.material3.Text(
+            androidx.compose.ui.res.stringResource(R.string.adfree_remove),
+            Modifier
+                .padding(bottom = 6.dp)
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(percent = 50))
+                .background(c.surfaceVariant)
+                .pressClick { Pro.openPlans() }
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            style = NetSentry.type.caption.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
+            color = c.text,
+        )
+        AdBanner(Pro.config.bannerId, Modifier)
+    }
 }

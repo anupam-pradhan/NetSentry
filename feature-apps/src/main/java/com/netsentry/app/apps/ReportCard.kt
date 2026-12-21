@@ -159,9 +159,9 @@ internal fun ReportCardSheet(report: Report, name: String, icon: ImageBitmap?, o
 /** The shareable card itself: always dark, so it looks the same wherever it's posted. */
 @Composable
 private fun Card(name: String, icon: ImageBitmap?, r: Report) {
-    val ink = Color(0xFF0E0F0D)
-    val paper = Color(0xFFF3F4EE)
-    val muted = Color(0xFF9A9C97)
+    val ink = Color(0xFF170D1C)
+    val paper = Color(0xFFF8EFF3)
+    val muted = Color(0xFFBBAABF)
     val g = r.grade
     Column(
         Modifier
@@ -175,7 +175,7 @@ private fun Card(name: String, icon: ImageBitmap?, r: Report) {
             if (icon != null) Image(icon, null, Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)))
             Column(Modifier.weight(1f)) {
                 Text(name, style = NetSentry.type.title, color = paper, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(stringResource(R.string.report_kicker).uppercase(), style = NetSentry.type.caption, color = muted)
+                Text(stringResource(R.string.report_kicker), style = NetSentry.type.caption, color = muted)
             }
             GradeBadge(g.letter, 72.dp)
         }
@@ -189,7 +189,7 @@ private fun Card(name: String, icon: ImageBitmap?, r: Report) {
             Text(r.companies.take(MAX_LISTED).joinToString("  ·  "), style = NetSentry.type.body, color = paper)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            Icon(painterResource(DesignR.drawable.ph_shield_check), null, Modifier.size(16.dp), tint = Color(0xFF3FE0C5))
+            Icon(painterResource(DesignR.drawable.ph_shield_check), null, Modifier.size(16.dp), tint = Color(0xFFFF8A3D))
             Text(stringResource(R.string.report_footer, g.score), style = NetSentry.type.caption, color = muted)
         }
     }
@@ -199,16 +199,16 @@ private fun Card(name: String, icon: ImageBitmap?, r: Report) {
 @Composable
 internal fun GradeBadge(letter: String, size: androidx.compose.ui.unit.Dp, modifier: Modifier = Modifier) {
     val fill = when (letter) {
-        "A", "B" -> Color(0xFF3FE0C5)
-        "C" -> Color(0xFFF2BC45)
+        "A", "B" -> Color(0xFF4FD1B5)
+        "C" -> Color(0xFFF2C14E)
         NO_GRADE -> Color(0xFF8D9692)
-        else -> Color(0xFFFF6B4A)
+        else -> Color(0xFFFF6384)
     }
     Box(modifier.size(size).background(fill, CircleShape), contentAlignment = Alignment.Center) {
         Text(
             letter,
             style = NetSentry.type.display.copy(fontSize = (size.value * 0.55f).sp, fontWeight = FontWeight.SemiBold),
-            color = Color(0xFF0E0F0D),
+            color = Color(0xFF170D1C),
         )
     }
 }
@@ -217,7 +217,7 @@ internal fun GradeBadge(letter: String, size: androidx.compose.ui.unit.Dp, modif
 private fun Stat(value: String, label: String, paper: Color, muted: Color, modifier: Modifier) {
     Column(modifier) {
         Text(value, style = NetSentry.type.headline.tabular(), color = paper)
-        Text(label.uppercase(), style = NetSentry.type.caption, color = muted, maxLines = 2)
+        Text(label, style = NetSentry.type.caption, color = muted, maxLines = 2)
     }
 }
 

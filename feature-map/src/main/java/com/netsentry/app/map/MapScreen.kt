@@ -286,7 +286,7 @@ private fun Overview(
                             color = c.muted,
                         )
                     }
-                    Text(stringResource(R.string.map_see_all).uppercase(), style = NetSentry.type.caption, color = c.accentInk)
+                    Text(stringResource(R.string.map_see_all), style = NetSentry.type.caption, color = c.accentInk)
                 }
             }
         }
@@ -483,7 +483,7 @@ private fun CountryDetail(
                     )
                     Text(
                         listOf(appLabel(e.uid), e.kind, e.target.substringBeforeLast(':').trim('[', ']'), time.format(Date(e.time)))
-                            .joinToString(" · ").uppercase(),
+                            .joinToString(" · "),
                         style = NetSentry.type.caption.tabular(),
                         color = c.muted,
                         maxLines = 1,
@@ -509,7 +509,7 @@ private fun BlockedTag(count: Int) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Icon(painterResource(DesignR.drawable.ph_prohibit), null, Modifier.size(14.dp), tint = NetSentry.colors.blocked)
         Text(
-            pluralStringResource(R.plurals.map_blocked, count, count).uppercase(),
+            pluralStringResource(R.plurals.map_blocked, count, count),
             style = NetSentry.type.caption.tabular(),
             color = NetSentry.colors.blocked,
         )

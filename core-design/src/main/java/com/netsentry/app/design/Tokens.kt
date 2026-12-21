@@ -22,59 +22,63 @@ data class NetSentryColors(
     val outline: Color,
     val text: Color,
     val muted: Color,
-    /** Teal: the one main colour. Fills only (buttons, pills, switch track, power button). */
+    /** Ember orange: the one main colour. Fills only (the main button on a screen, progress). */
     val primary: Color,
     val onPrimary: Color,
-    /** The accent as text, strokes and icons on the background: deep teal on light (bright teal vanishes there), teal on dark. */
+    /** The accent as text, strokes and icons: burnt orange on light, soft ember on dark. */
     val accentInk: Color,
     val blocked: Color,
     val onBlocked: Color,
     val warning: Color,
     /**
      * Categorical hues for identity (countries, stat squares, illustrations), in fixed order. Kept clear of
-     * the status colours (protected green, blocked vermilion, warning amber). Validated with the
+     * the status colours (ember, blocked rose, warning gold): cool hues only. Validated with the
      * dataviz six-checks script on both surfaces. Graphics only: text stays in text tokens.
      */
     val palette: List<Color>,
     val isDark: Boolean,
 )
 
-// Light muted/blocked/warning are darkened so they pass 4.5:1 as text on every surface; teal is
-// fill-only on light (1.1:1 against the background), so text-weight accents use accentInk.
-// ContrastTest guards this; docs/design-system.md has the table.
+// The palette comes from the brand mark, an eye at sunset: plum night for surfaces, warm paper for
+// text, ember orange for the main action, rose for what was blocked, gold for warnings.
+// Every text colour passes 4.5:1 on every surface (ContrastTest); docs/design-system.md has the table.
 val LightColors = NetSentryColors(
-    background = Color(0xFFF1F4F6),
+    background = Color(0xFFF8F2F5),
     surface = Color(0xFFFFFFFF),
-    surfaceVariant = Color(0xFFE4E9EC),
-    outline = Color(0xFFCFD7DC),
-    text = Color(0xFF0F1419),
-    muted = Color(0xFF56606A),
-    primary = Color(0xFF3FE0C5),
-    onPrimary = Color(0xFF0F1419),
-    accentInk = Color(0xFF00695A),
-    blocked = Color(0xFFB9391F),
+    surfaceVariant = Color(0xFFEFE3EA),
+    outline = Color(0xFFDDCDD7),
+    text = Color(0xFF24101F),
+    muted = Color(0xFF6A5566),
+    primary = Color(0xFFFF8A4C),
+    onPrimary = Color(0xFF24101F),
+    accentInk = Color(0xFFA8380C),
+    blocked = Color(0xFFB4123F),
     onBlocked = Color(0xFFFFFFFF),
-    warning = Color(0xFF876000),
-    palette = listOf(Color(0xFF2E6BD1), Color(0xFFC2408A), Color(0xFFA8651A), Color(0xFF6E4FD8), Color(0xFF0093AE)),
+    warning = Color(0xFF765600),
+    palette = listOf(Color(0xFF2F6FD6), Color(0xFF7A4FD8), Color(0xFF0C8A7A), Color(0xFF5B5FC7), Color(0xFF0086A8)),
     isDark = false,
 )
 
 val DarkColors = NetSentryColors(
-    background = Color(0xFF0B0F14),
-    surface = Color(0xFF141A21),
-    surfaceVariant = Color(0xFF1E252D),
-    outline = Color(0xFF2A323B),
-    text = Color(0xFFEEF2F5),
-    muted = Color(0xFF95A0AA),
-    primary = Color(0xFF3FE0C5),
-    onPrimary = Color(0xFF0B0F14),
-    accentInk = Color(0xFF3FE0C5),
-    blocked = Color(0xFFFF6B4A),
-    onBlocked = Color(0xFF0B0F14),
-    warning = Color(0xFFF2BC45),
-    palette = listOf(Color(0xFF4A86E3), Color(0xFFD55B9F), Color(0xFFBB772B), Color(0xFF8A73EA), Color(0xFF15A5C0)),
+    background = Color(0xFF170D1C),
+    surface = Color(0xFF21142A),
+    surfaceVariant = Color(0xFF2D1D37),
+    outline = Color(0xFF45324E),
+    text = Color(0xFFF8EFF3),
+    muted = Color(0xFFBBAABF),
+    primary = Color(0xFFFF8A4C),
+    onPrimary = Color(0xFF1F0E1B),
+    accentInk = Color(0xFFFF9D66),
+    blocked = Color(0xFFFF6384),
+    onBlocked = Color(0xFF1F0E1B),
+    warning = Color(0xFFF2C14E),
+    palette = listOf(Color(0xFF5B9BF0), Color(0xFFA78BFA), Color(0xFF4FD1B5), Color(0xFF8F9BFF), Color(0xFF38BDE0)),
     isDark = true,
 )
+
+/** The two ends of the brand's sunset. Used as a gradient in one place only: the eye (and the launcher icon). */
+val SunsetOrange = Color(0xFFFF8A3D)
+val SunsetRose = Color(0xFFF0386B)
 
 /** All fonts are bundled variable TTFs in res/font (SIL OFL 1.1): no downloadable fonts, no network. */
 private fun manrope(weight: Int) =
@@ -83,11 +87,14 @@ private fun manrope(weight: Int) =
 /** Manrope: the UI face. Open, geometric-humanist, very legible at small sizes. */
 val Manrope = FontFamily(manrope(400), manrope(500), manrope(600), manrope(700), manrope(800))
 
-private fun grotesk(weight: Int) =
-    Font(R.font.space_grotesk, FontWeight(weight), variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
-
-/** Space Grotesk: the technical display face for big numbers, screen titles and highlighted words. */
-val Grotesk = FontFamily(grotesk(400), grotesk(500), grotesk(600), grotesk(700))
+/**
+ * Barlow Condensed: the numeral face. Tall, tight figures in the manner of road signs and gate counters, for
+ * every big number (counts, data, speeds). Digits are universal, so it works in all the app's languages.
+ */
+val Numerals = FontFamily(
+    Font(R.font.barlow_condensed_medium, FontWeight.Medium),
+    Font(R.font.barlow_condensed_semibold, FontWeight.SemiBold),
+)
 
 @Immutable
 data class NetSentryType(
@@ -96,24 +103,24 @@ data class NetSentryType(
     val title: TextStyle,
     val body: TextStyle,
     val label: TextStyle,
-    /** Small, wide-tracked uppercase for section labels and metadata. */
+    /** Small print for metadata under a value or a title. Sentence case, never capitals. */
     val caption: TextStyle,
 )
 
 val NetSentryTypography = NetSentryType(
     display = TextStyle(
-        fontFamily = Grotesk,
+        fontFamily = Numerals,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 46.sp,
-        lineHeight = 50.sp,
-        letterSpacing = (-1.2).sp,
+        fontSize = 64.sp,
+        lineHeight = 64.sp,
+        letterSpacing = (-0.5).sp,
     ),
     headline = TextStyle(
         fontFamily = Manrope,
         fontWeight = FontWeight.ExtraBold,
         fontSize = 26.sp,
         lineHeight = 32.sp,
-        letterSpacing = (-0.4).sp,
+        letterSpacing = (-0.5).sp,
     ),
     title = TextStyle(
         fontFamily = Manrope,
@@ -132,11 +139,20 @@ val NetSentryTypography = NetSentryType(
     ),
     caption = TextStyle(
         fontFamily = Manrope,
-        fontWeight = FontWeight.Bold,
-        fontSize = 10.5.sp,
-        lineHeight = 14.sp,
-        letterSpacing = 1.4.sp,
+        fontWeight = FontWeight.Medium,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.1.sp,
     ),
+)
+
+/** A big number in the numeral face at [size] sp, with tabular figures so it doesn't jitter as digits change. */
+fun figure(size: Int) = TextStyle(
+    fontFamily = Numerals,
+    fontWeight = FontWeight.SemiBold,
+    fontSize = size.sp,
+    lineHeight = (size + 2).sp,
+    fontFeatureSettings = "tnum",
 )
 
 /** Tabular figures, so counters don't jitter as digits change. Use on every number. */
@@ -152,11 +168,11 @@ object Spacing {
     val xxl = 28.dp
 }
 
-/** Tight, technical corners: nothing pill-shaped except status dots. */
+/** Soft corners that follow the eye's curves: small for inputs and badges, large for panels and sheets. */
 object Radii {
-    val small = 6.dp // chips, inputs, badges
-    val medium = 12.dp // buttons, cards
-    val large = 20.dp // sheets
+    val small = 10.dp // inputs, badges, app icons
+    val medium = 16.dp // buttons, tiles
+    val large = 26.dp // panels, sheets
 }
 
 object Motion {

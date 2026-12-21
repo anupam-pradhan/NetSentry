@@ -59,6 +59,7 @@
     <string name="unlock_plans">Abos ansehen</string>
     <string name="unlock_not_now">Nicht jetzt</string>
     <string name="adfree_title">Werbefreier Tag</string>
+    <string name="adfree_remove">Werbung heute entfernen</string>
     <string name="adfree_body">Sieh dir heute %1$d kurze Werbespots an und die Banner verschwinden bis morgen.</string>
     <string name="adfree_progress">%1$d von %2$d angesehen</string>
     <string name="adfree_watch">Werbung ansehen</string>

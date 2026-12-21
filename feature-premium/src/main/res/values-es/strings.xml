@@ -59,6 +59,7 @@
     <string name="unlock_plans">Ver planes</string>
     <string name="unlock_not_now">Ahora no</string>
     <string name="adfree_title">Día sin anuncios</string>
+    <string name="adfree_remove">Quitar anuncios hoy</string>
     <string name="adfree_body">Mira %1$d anuncios cortos hoy y los banners desaparecen hasta mañana.</string>
     <string name="adfree_progress">%1$d de %2$d vistos</string>
     <string name="adfree_watch">Ver un anuncio</string>

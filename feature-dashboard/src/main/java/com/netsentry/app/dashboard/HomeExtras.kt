@@ -57,7 +57,7 @@ import com.netsentry.app.data.RangeStats
 import com.netsentry.app.design.AppPickerSheet
 import com.netsentry.app.design.ButtonKind
 import com.netsentry.app.design.ChoiceChips
-import com.netsentry.app.design.Grotesk
+import com.netsentry.app.design.figure
 import com.netsentry.app.design.IconBadge
 import com.netsentry.app.design.NetSentry
 import com.netsentry.app.design.NetSentryButton
@@ -275,15 +275,14 @@ private fun ControlBox(
         modifier
             .heightIn(min = 88.dp)
             .clip(shape)
-            .background(if (on) hue.copy(alpha = if (c.isDark) 0.14f else 0.1f) else c.surface)
-            .border(1.dp, if (on) hue.copy(alpha = 0.55f) else c.outline, shape)
+            .background(if (on) c.accentInk.copy(alpha = if (c.isDark) 0.18f else 0.12f) else c.surface)
             .pressClick(role = Role.Button, haptic = null, onClick = onClick)
             .semantics(mergeDescendants = true) { stateDescription = state }
-            .padding(Spacing.m),
+            .padding(Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        Icon(painterResource(icon), null, Modifier.size(20.dp), tint = hue)
-        Text(title, style = NetSentry.type.body.copy(fontWeight = FontWeight.SemiBold), maxLines = 2)
+        Icon(painterResource(icon), null, Modifier.size(22.dp), tint = if (on) c.accentInk else c.text)
+        Text(title, style = NetSentry.type.body.copy(fontWeight = FontWeight.Bold), maxLines = 2)
         Text(state, style = NetSentry.type.label, color = if (on) c.text else c.muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -474,7 +473,7 @@ internal fun PrivacyScoreCard(vpnCountry: suspend (ip: String) -> String?, modif
         ) {
             Text(
                 score.grade.name,
-                style = NetSentry.type.display.copy(fontFamily = Grotesk),
+                style = figure(64),
                 color = gradeColor(score.grade),
             )
             Column(Modifier.weight(1f)) {
@@ -585,10 +584,9 @@ private fun HomeCallout(@DrawableRes icon: Int, hue: Color, title: String, body:
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(hue.copy(alpha = if (c.isDark) 0.08f else 0.05f))
-            .border(1.dp, hue.copy(alpha = 0.35f), shape)
+            .background(c.surface)
             .pressClick(onClick = onClick)
-            .padding(Spacing.m),
+            .padding(horizontal = Spacing.l, vertical = Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {

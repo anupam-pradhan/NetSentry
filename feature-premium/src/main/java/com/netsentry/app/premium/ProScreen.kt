@@ -3,7 +3,7 @@
 package com.netsentry.app.premium
 
 import com.netsentry.app.design.BackBar
-import com.netsentry.app.design.Grotesk
+import com.netsentry.app.design.figure
 import com.netsentry.app.design.HexMark
 import com.netsentry.app.design.ScreenTitle
 import com.netsentry.app.design.SkeletonBlock
@@ -50,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -251,7 +252,7 @@ private fun PlanRow(plan: Billing.Plan, selected: Boolean, best: Boolean, onSele
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (best) {
                 Text(
-                    stringResource(R.string.plan_best).uppercase(),
+                    stringResource(R.string.plan_best),
                     Modifier.background(c.primary, RoundedCornerShape(Radii.small)).padding(horizontal = Spacing.s, vertical = 2.dp),
                     style = NetSentry.type.caption,
                     color = c.onPrimary,
@@ -263,7 +264,7 @@ private fun PlanRow(plan: Billing.Plan, selected: Boolean, best: Boolean, onSele
         }
         Column(horizontalAlignment = Alignment.End) {
             // The full price is the big number; the monthly share is only a small helper.
-            Text(plan.price, style = NetSentry.type.headline.copy(fontFamily = Grotesk).tabular(), color = c.text)
+            Text(plan.price, style = figure(34), color = c.text)
             plan.perMonth?.let {
                 Text(stringResource(R.string.plan_per_month_share, it), style = NetSentry.type.label.tabular(), color = c.muted)
             }
@@ -284,17 +285,47 @@ private fun DayPass(state: PremiumState, activity: Activity?) {
 
     SectionLabel(stringResource(R.string.adfree_title), Modifier.padding(top = Spacing.l))
     Tile(Modifier.fillMaxWidth()) {
+        val circle = androidx.compose.foundation.shape.CircleShape
         if (!state.bannerOn(now)) {
-            Text(stringResource(R.string.adfree_active), style = NetSentry.type.body)
+            // Earned: one clear line, no further asks today.
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                androidx.compose.foundation.layout.Box(Modifier.size(44.dp).background(c.primary, circle), contentAlignment = Alignment.Center) {
+                    Icon(painterResource(DesignR.drawable.ph_check), null, Modifier.size(22.dp), tint = c.onPrimary)
+                }
+                Text(stringResource(R.string.adfree_active), Modifier.weight(1f), style = NetSentry.type.body.copy(fontWeight = FontWeight.Bold))
+            }
             return@Tile
         }
         Text(stringResource(R.string.adfree_body, total), style = NetSentry.type.body, color = c.muted)
-        LinearProgressIndicator(
-            progress = { watched / total.toFloat() },
-            modifier = Modifier.fillMaxWidth(),
-            color = c.primary,
-            trackColor = c.surfaceVariant,
-        )
+        // One disc per ad: ticked once watched, the next one ringed in the accent, the rest waiting.
+        Row(Modifier.fillMaxWidth().padding(vertical = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
+            for (i in 0 until total) {
+                val done = i < watched
+                val next = i == watched
+                androidx.compose.foundation.layout.Box(
+                    Modifier
+                        .size(48.dp)
+                        .background(if (done) c.primary else androidx.compose.ui.graphics.Color.Transparent, circle)
+                        .border(2.dp, if (done) c.primary else if (next) c.accentInk else c.outline, circle),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (done) {
+                        Icon(painterResource(DesignR.drawable.ph_check), null, Modifier.size(22.dp), tint = c.onPrimary)
+                    } else {
+                        Text((i + 1).toString(), style = figure(24), color = if (next) c.accentInk else c.muted)
+                    }
+                }
+                if (i < total - 1) {
+                    androidx.compose.foundation.layout.Box(
+                        Modifier
+                            .weight(1f)
+                            .padding(horizontal = Spacing.s)
+                            .height(2.dp)
+                            .background(if (i < watched) c.primary else c.outline, RoundedCornerShape(1.dp)),
+                    )
+                }
+            }
+        }
         Text(stringResource(R.string.adfree_progress, watched, total), style = NetSentry.type.label.tabular(), color = c.muted)
         NetSentryButton(
             stringResource(if (waiting) R.string.unlock_loading else R.string.adfree_watch),
@@ -314,7 +345,6 @@ private fun DayPass(state: PremiumState, activity: Activity?) {
                 }
             },
             Modifier.fillMaxWidth(),
-            kind = ButtonKind.Tonal,
             enabled = !waiting && activity != null,
         )
     }

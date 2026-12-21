@@ -59,6 +59,7 @@
     <string name="unlock_plans">ดูแพ็กเกจ</string>
     <string name="unlock_not_now">ไว้ทีหลัง</string>
     <string name="adfree_title">วันไร้โฆษณา</string>
+    <string name="adfree_remove">ลบโฆษณาวันนี้</string>
     <string name="adfree_body">ดูโฆษณาสั้น %1$d รายการวันนี้ แล้วแบนเนอร์จะหายไปจนถึงพรุ่งนี้</string>
     <string name="adfree_progress">ดูแล้ว %1$d จาก %2$d</string>
     <string name="adfree_watch">ดูโฆษณา</string>

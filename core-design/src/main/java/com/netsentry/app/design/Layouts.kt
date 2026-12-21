@@ -31,6 +31,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -43,8 +44,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 /**
- * Top of every main screen: a small eyebrow line (with an optional live beacon), the screen title in
- * the display face, an optional subtitle, and trailing actions at the title's end.
+ * Top of every main screen: the title with trailing actions, then a status line (with an optional live
+ * beacon) and an optional subtitle under it.
  */
 @Composable
 fun ScreenHeader(
@@ -57,15 +58,16 @@ fun ScreenHeader(
 ) {
     val c = NetSentry.colors
     Column(modifier.padding(top = Spacing.l, bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        if (eyebrow != null || live != null) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                if (live != null) LiveDot(live, dotSize = 6.dp)
-                if (eyebrow != null) Text(eyebrow.uppercase(), style = NetSentry.type.caption, color = c.muted, maxLines = 1)
-            }
-        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             ScreenTitle(title, Modifier.weight(1f).semantics { heading() })
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically, content = actions)
+        }
+        // The status line sits under the title, in plain sentence case: what the screen is showing right now.
+        if (eyebrow != null || live != null) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                if (live != null) LiveDot(live, dotSize = 8.dp)
+                if (eyebrow != null) Text(eyebrow, style = NetSentry.type.label, color = c.muted)
+            }
         }
         if (subtitle != null) Text(subtitle, style = NetSentry.type.body, color = c.muted)
     }
@@ -79,8 +81,10 @@ fun ScreenHeader(
 fun SegmentedControl(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     val c = NetSentry.colors
     val haptics = rememberHaptics()
-    val outer = RoundedCornerShape(Radii.medium)
-    val inner = RoundedCornerShape(Radii.medium - 3.dp)
+    val outer = RoundedCornerShape(percent = 50)
+    val inner = RoundedCornerShape(percent = 50)
+    // The chosen option is a raised pill a step lighter than the track: quiet, so the accent stays rare.
+    val thumb = if (c.isDark) Color.White.copy(alpha = 0.16f) else Color.White
     val pos by animateFloatAsState(
         selected.toFloat(),
         if (NetSentry.reduceMotion) spring(stiffness = 10_000f) else spring(dampingRatio = 0.8f, stiffness = 420f),
@@ -92,8 +96,7 @@ fun SegmentedControl(options: List<String>, selected: Int, onSelect: (Int) -> Un
             .fillMaxWidth()
             .clip(outer)
             .background(c.surfaceVariant)
-            .border(1.dp, c.outline, outer)
-            .padding(3.dp)
+            .padding(4.dp)
             // The block is drawn, not laid out: sliding it only redraws, and it always matches the row's height.
             .drawBehind {
                 // selected = -1 means none (e.g. a picked day stands in for the range).
@@ -101,7 +104,7 @@ fun SegmentedControl(options: List<String>, selected: Int, onSelect: (Int) -> Un
                 val w = size.width / count
                 val start = w * pos
                 val left = if (layoutDirection == LayoutDirection.Rtl) size.width - start - w else start
-                drawRoundRect(c.primary, Offset(left, 0f), Size(w, size.height), CornerRadius((Radii.medium - 3.dp).toPx()))
+                drawRoundRect(thumb, Offset(left, 0f), Size(w, size.height), CornerRadius(size.height / 2))
             }
             .selectableGroup(),
     ) {
@@ -118,7 +121,12 @@ fun SegmentedControl(options: List<String>, selected: Int, onSelect: (Int) -> Un
                     .padding(horizontal = Spacing.s, vertical = Spacing.s),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(label, style = NetSentry.type.label, color = if (i == selected) c.onPrimary else c.text, textAlign = TextAlign.Center)
+                Text(
+                    label,
+                    style = NetSentry.type.label.copy(fontWeight = if (i == selected) FontWeight.Bold else FontWeight.SemiBold),
+                    color = if (i == selected) c.text else c.muted,
+                    textAlign = TextAlign.Center,
+                )
             }
         }
     }

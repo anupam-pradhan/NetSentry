@@ -70,7 +70,7 @@ fun BackBar(parent: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         Icon(painterResource(R.drawable.ph_arrow_left), back, Modifier.size(20.dp), tint = c.text)
-        Text(parent.uppercase(), style = NetSentry.type.caption, color = c.muted, maxLines = 1)
+        Text(parent, style = NetSentry.type.caption, color = c.muted, maxLines = 1)
     }
 }
 

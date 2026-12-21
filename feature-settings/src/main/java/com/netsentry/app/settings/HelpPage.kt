@@ -129,6 +129,9 @@ fun HelpPage(onBack: () -> Unit) {
             NavRow(stringResource(R.string.settings_source), { open(context, SOURCE) }, icon = DesignR.drawable.ph_export)
             HorizontalDivider(color = c.outline)
             NavRow(stringResource(R.string.help_web), { open(context, SUPPORT) }, icon = DesignR.drawable.ph_globe_hemisphere_west)
+            HorizontalDivider(color = c.outline)
+            // The licences of everything NetSentry is built on, including the project it grew from.
+            Credits()
         }
     }
 }

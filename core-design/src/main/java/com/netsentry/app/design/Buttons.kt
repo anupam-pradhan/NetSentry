@@ -57,7 +57,7 @@ fun NetSentryButton(
         label = "press",
     )
     val haptic = LocalHapticFeedback.current
-    val shape = RoundedCornerShape(Radii.medium)
+    val shape = RoundedCornerShape(percent = 50)
     val fill = when (kind) {
         ButtonKind.Primary -> c.primary
         ButtonKind.Tonal -> c.surfaceVariant
@@ -71,7 +71,7 @@ fun NetSentryButton(
     }
     val border = when (kind) {
         ButtonKind.Destructive -> BorderStroke(1.dp, c.blocked)
-        ButtonKind.Tonal -> BorderStroke(1.dp, c.outline)
+        ButtonKind.Tonal -> null
         else -> null
     }
 
@@ -82,7 +82,7 @@ fun NetSentryButton(
                 scaleY = scale
                 alpha = if (enabled) 1f else DISABLED_ALPHA
             }
-            .heightIn(min = if (kind == ButtonKind.Text) 48.dp else 50.dp)
+            .heightIn(min = if (kind == ButtonKind.Text) 48.dp else 54.dp)
             .clip(shape)
             .background(fill)
             .then(if (border != null) Modifier.border(border, shape) else Modifier)
@@ -97,7 +97,7 @@ fun NetSentryButton(
         if (icon != null) Icon(painterResource(icon), null, Modifier.size(18.dp), tint = content)
         Text(
             text,
-            style = NetSentry.type.body.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.2.sp),
+            style = NetSentry.type.body.copy(fontWeight = FontWeight.Bold),
             color = content,
         )
     }

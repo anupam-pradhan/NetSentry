@@ -59,6 +59,7 @@
     <string name="unlock_plans">查看方案</string>
     <string name="unlock_not_now">以后再说</string>
     <string name="adfree_title">无广告日</string>
+    <string name="adfree_remove">今天移除广告</string>
     <string name="adfree_body">今天观看 %1$d 个短广告，横幅将消失到明天。</string>
     <string name="adfree_progress">已观看 %1$d/%2$d</string>
     <string name="adfree_watch">观看广告</string>

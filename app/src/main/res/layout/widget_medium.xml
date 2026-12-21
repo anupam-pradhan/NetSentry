@@ -73,7 +73,7 @@
         android:gravity="center"
         android:maxLines="1"
         android:text="@string/widget_turn_off"
-        android:textColor="#FF0B0F14"
+        android:textColor="#FF1F0E1B"
         android:textSize="13sp"
         android:textStyle="bold"
         android:visibility="visible" />

@@ -59,6 +59,7 @@
     <string name="unlock_plans">Xem các gói</string>
     <string name="unlock_not_now">Để sau</string>
     <string name="adfree_title">Ngày không quảng cáo</string>
+    <string name="adfree_remove">Gỡ quảng cáo hôm nay</string>
     <string name="adfree_body">Xem %1$d quảng cáo ngắn hôm nay và banner sẽ biến mất đến ngày mai.</string>
     <string name="adfree_progress">Đã xem %1$d/%2$d</string>
     <string name="adfree_watch">Xem quảng cáo</string>
