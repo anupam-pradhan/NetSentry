@@ -281,11 +281,12 @@ private fun HeroPanel(state: PowerState, onPowerClick: () -> Unit, stats: RangeS
             .padding(top = Spacing.l, bottom = Spacing.l),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        val reduceMotion = NetSentry.reduceMotion
         PowerButton(state, onPowerClick, size = 136.dp)
         AnimatedContent(
             state,
             transitionSpec = {
-                if (NetSentry.reduceMotion) {
+                if (reduceMotion) {
                     ContentTransform(EnterTransition.None, ExitTransition.None)
                 } else {
                     fadeIn(Motion.emphasized(Motion.MEDIUM)) togetherWith fadeOut(Motion.emphasized(Motion.SHORT))
@@ -437,7 +438,8 @@ private fun ChattyRow(app: AppTotals, index: Int, most: Int, appLabel: (Int) -> 
 @Composable
 private fun ShareBar(share: Float, hue: androidx.compose.ui.graphics.Color) {
     val c = NetSentry.colors
-    val grown = remember { androidx.compose.animation.core.Animatable(if (NetSentry.reduceMotion) 1f else 0f) }
+    val reduceMotion = NetSentry.reduceMotion
+    val grown = remember { androidx.compose.animation.core.Animatable(if (reduceMotion) 1f else 0f) }
     LaunchedEffect(Unit) { grown.animateTo(1f, Motion.emphasized(Motion.COUNT_UP)) }
     Box(
         Modifier

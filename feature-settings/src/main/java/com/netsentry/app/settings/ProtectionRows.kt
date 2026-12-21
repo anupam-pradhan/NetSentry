@@ -69,10 +69,10 @@ internal fun LockdownRow() {
     ) {
         IconBadge(DesignR.drawable.ph_lock_simple, if (on) c.blocked else c.palette[3])
         // Turning lockdown off is always allowed; turning it on needs Pro (free in ad countries).
-        val allowed = rememberProOpen(Feature.Lockdown)
+        val proOpen = rememberProOpen(Feature.Lockdown)
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.lockdown), style = NetSentry.type.body)
-            if (!allowed && !on) ProBadge()
+            if (!proOpen && !on) ProBadge()
             Text(
                 if (on) stringResource(R.string.lockdown_on, allowed.size) else stringResource(R.string.lockdown_off),
                 style = NetSentry.type.label,
@@ -81,7 +81,7 @@ internal fun LockdownRow() {
         }
         NetSentrySwitch(
             on,
-            { if (!it || allowed) AppRules.setLockdown(it) else Pro.ask(Feature.Lockdown) },
+            { if (!it || proOpen) AppRules.setLockdown(it) else Pro.ask(Feature.Lockdown) },
             contentDescription = stringResource(R.string.lockdown),
         )
     }
