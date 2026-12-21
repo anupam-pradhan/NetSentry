@@ -55,7 +55,7 @@
     <string name="settings_privacy">Chính sách quyền riêng tư</string>
     <string name="settings_terms">Điều khoản sử dụng</string>
     <string name="settings_credits_title">Ghi công mã nguồn mở</string>
-    <string name="settings_credits">NetSentry là phần mềm tự do theo GNU GPL v3. Dựa trên Warden của sammyZi (GPL-3.0), có thay đổi. Engine: firestack (MPL-2.0). Định vị IP bởi DB-IP.com (CC BY 4.0). Bản đồ: Natural Earth. Phông chữ: Rubik (OFL). Biểu tượng: Phosphor (MIT).</string>
+    <string name="settings_credits">NetSentry là phần mềm tự do theo GNU GPL v3. Dựa trên Warden của sammyZi (GPL-3.0), có thay đổi. Engine: firestack (MPL-2.0). Định vị IP bởi DB-IP.com (CC BY 4.0). Bản đồ: Natural Earth. Phông chữ: Manrope, Space Grotesk (OFL). Biểu tượng: Lucide (ISC).</string>
     <string name="settings_source">Mã nguồn (GPL-3.0)</string>
     <string name="settings_version">Phiên bản %1$s</string>
     <string name="dns_title">DNS</string>

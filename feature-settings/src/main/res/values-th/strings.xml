@@ -55,7 +55,7 @@
     <string name="settings_privacy">นโยบายความเป็นส่วนตัว</string>
     <string name="settings_terms">ข้อกำหนดการใช้งาน</string>
     <string name="settings_credits_title">เครดิตโอเพนซอร์ส</string>
-    <string name="settings_credits">NetSentry เป็นซอฟต์แวร์เสรีภายใต้ GNU GPL v3 พัฒนาต่อจาก Warden โดย sammyZi (GPL-3.0) พร้อมการแก้ไข เอนจิน: firestack (MPL-2.0) ตำแหน่ง IP โดย DB-IP.com (CC BY 4.0) แผนที่: Natural Earth ฟอนต์: Rubik (OFL) ไอคอน: Phosphor (MIT)</string>
+    <string name="settings_credits">NetSentry เป็นซอฟต์แวร์เสรีภายใต้ GNU GPL v3 พัฒนาต่อจาก Warden โดย sammyZi (GPL-3.0) พร้อมการแก้ไข เอนจิน: firestack (MPL-2.0) ตำแหน่ง IP โดย DB-IP.com (CC BY 4.0) แผนที่: Natural Earth ฟอนต์: Manrope, Space Grotesk (OFL) ไอคอน: Lucide (ISC)</string>
     <string name="settings_source">ซอร์สโค้ด (GPL-3.0)</string>
     <string name="settings_version">เวอร์ชัน %1$s</string>
     <string name="dns_title">DNS</string>

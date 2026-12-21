@@ -55,7 +55,7 @@
     <string name="settings_privacy">ప్రైవసీ పాలసీ</string>
     <string name="settings_terms">వినియోగ నిబంధనలు</string>
     <string name="settings_credits_title">ఓపెన్-సోర్స్ క్రెడిట్స్</string>
-    <string name="settings_credits">NetSentry, GNU GPL v3 కింద ఉచిత సాఫ్ట్‌వేర్. ఇది sammyZi రూపొందించిన Warden (GPL-3.0) ఆధారంగా, మార్పులతో తయారైంది. ఇంజిన్: firestack (MPL-2.0). IP జియోలొకేషన్: DB-IP.com (CC BY 4.0). మ్యాప్: Natural Earth. ఫాంట్: Rubik (OFL). ఐకాన్‌లు: Phosphor (MIT).</string>
+    <string name="settings_credits">NetSentry, GNU GPL v3 కింద ఉచిత సాఫ్ట్‌వేర్. ఇది sammyZi రూపొందించిన Warden (GPL-3.0) ఆధారంగా, మార్పులతో తయారైంది. ఇంజిన్: firestack (MPL-2.0). IP జియోలొకేషన్: DB-IP.com (CC BY 4.0). మ్యాప్: Natural Earth. ఫాంట్: Manrope, Space Grotesk (OFL). ఐకాన్‌లు: Lucide (ISC).</string>
     <string name="settings_source">సోర్స్ కోడ్ (GPL-3.0)</string>
     <string name="settings_version">వెర్షన్ %1$s</string>
     <string name="dns_title">DNS</string>

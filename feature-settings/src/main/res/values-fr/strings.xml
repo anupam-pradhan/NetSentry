@@ -55,7 +55,7 @@
     <string name="settings_privacy">Politique de confidentialité</string>
     <string name="settings_terms">Conditions d\'utilisation</string>
     <string name="settings_credits_title">Crédits open source</string>
-    <string name="settings_credits">NetSentry est un logiciel libre sous GNU GPL v3. Il est basé sur Warden de sammyZi (GPL-3.0), avec des modifications. Moteur : firestack (MPL-2.0). Géolocalisation IP par DB-IP.com (CC BY 4.0). Carte : Natural Earth. Police : Rubik (OFL). Icônes : Phosphor (MIT).</string>
+    <string name="settings_credits">NetSentry est un logiciel libre sous GNU GPL v3. Il est basé sur Warden de sammyZi (GPL-3.0), avec des modifications. Moteur : firestack (MPL-2.0). Géolocalisation IP par DB-IP.com (CC BY 4.0). Carte : Natural Earth. Police : Manrope, Space Grotesk (OFL). Icônes : Lucide (ISC).</string>
     <string name="settings_source">Code source (GPL-3.0)</string>
     <string name="settings_version">Version %1$s</string>
     <string name="dns_title">DNS</string>

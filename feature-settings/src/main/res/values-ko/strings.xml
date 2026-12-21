@@ -55,7 +55,7 @@
     <string name="settings_privacy">개인정보처리방침</string>
     <string name="settings_terms">이용약관</string>
     <string name="settings_credits_title">오픈소스 크레딧</string>
-    <string name="settings_credits">NetSentry는 GNU GPL v3에 따른 자유 소프트웨어예요. sammyZi의 Warden(GPL-3.0)을 바탕으로 수정했어요. 엔진: firestack (MPL-2.0). IP 위치 정보: DB-IP.com (CC BY 4.0). 지도: Natural Earth. 글꼴: Rubik (OFL). 아이콘: Phosphor (MIT).</string>
+    <string name="settings_credits">NetSentry는 GNU GPL v3에 따른 자유 소프트웨어예요. sammyZi의 Warden(GPL-3.0)을 바탕으로 수정했어요. 엔진: firestack (MPL-2.0). IP 위치 정보: DB-IP.com (CC BY 4.0). 지도: Natural Earth. 글꼴: Manrope, Space Grotesk (OFL). 아이콘: Lucide (ISC).</string>
     <string name="settings_source">소스 코드 (GPL-3.0)</string>
     <string name="settings_version">버전 %1$s</string>
     <string name="dns_title">DNS</string>

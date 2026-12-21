@@ -55,7 +55,7 @@
     <string name="settings_privacy">پرائیویسی پالیسی</string>
     <string name="settings_terms">استعمال کی شرائط</string>
     <string name="settings_credits_title">اوپن سورس کریڈٹس</string>
-    <string name="settings_credits">NetSentry، GNU GPL v3 کے تحت مفت سافٹ ویئر ہے۔ یہ sammyZi کے Warden (GPL-3.0) پر مبنی ہے، تبدیلیوں کے ساتھ۔ انجن: firestack (MPL-2.0)۔ IP جیولوکیشن: DB-IP.com (CC BY 4.0)۔ نقشہ: Natural Earth۔ فونٹ: Rubik (OFL)۔ آئیکنز: Phosphor (MIT)۔</string>
+    <string name="settings_credits">NetSentry، GNU GPL v3 کے تحت مفت سافٹ ویئر ہے۔ یہ sammyZi کے Warden (GPL-3.0) پر مبنی ہے، تبدیلیوں کے ساتھ۔ انجن: firestack (MPL-2.0)۔ IP جیولوکیشن: DB-IP.com (CC BY 4.0)۔ نقشہ: Natural Earth۔ فونٹ: Manrope, Space Grotesk (OFL)۔ آئیکنز: Lucide (ISC)۔</string>
     <string name="settings_source">سورس کوڈ (GPL-3.0)</string>
     <string name="settings_version">ورژن %1$s</string>
     <string name="dns_title">DNS</string>
