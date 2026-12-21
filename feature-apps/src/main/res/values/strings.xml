@@ -250,4 +250,19 @@
     <string name="pack_need">Enter a per-day or total size, and the days.</string>
     <string name="pack_remove">Remove pack</string>
     <string name="helper_support">Still not working? Ask us</string>
+    <string name="speed_title">Speed limit</string>
+    <string name="speed_beta">Beta</string>
+    <string name="speed_switch">Limit this app\'s speed</string>
+    <string name="speed_body">Slows downloads and uploads so this app can\'t hog your connection.</string>
+    <string name="speed_down">Download</string>
+    <string name="speed_up">Upload</string>
+    <string name="speed_none">No limit</string>
+    <string name="speed_custom">Custom</string>
+    <string name="speed_kbps">%1$d kbps</string>
+    <string name="speed_mbps">%1$s Mbps</string>
+    <string name="speed_slider">%1$s limit, %2$s</string>
+    <string name="speed_live">Now %1$s of %2$s down, %3$s of %4$s up</string>
+    <string name="speed_when_on">Applies while protection is on.</string>
+    <string name="speed_routed">Not applied while this app goes through Tor or your VPN.</string>
+    <string name="speed_note">Beta. While limited, the app\'s UDP traffic (QUIC, some calls and games) is stopped so it uses TCP, which can be slowed. Lookups and rules work as usual.</string>
 </resources>

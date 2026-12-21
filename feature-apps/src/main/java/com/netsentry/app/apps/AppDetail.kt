@@ -118,6 +118,7 @@ internal fun AppDetail(
     val context = LocalContext.current
     val packageName = remember(uid) { runCatching { context.packageManager.getPackagesForUid(uid)?.firstOrNull() }.getOrNull() }
     val expert by Features.settings.collectAsState()
+    val speedSupported = remember { speedLimitSupported(context) }
     val firstMinute by FirstMinute.reports.collectAsState()
 
     LazyColumn(Modifier.fillMaxSize().contentWidth()) {
@@ -209,6 +210,9 @@ internal fun AppDetail(
         item { Section(stringResource(R.string.cond_title)) { ConditionsCard(uid, name) } }
         item { Section(stringResource(R.string.sched_title)) { Tile(Modifier.fillMaxWidth()) { SchedulesEditor(uid) } } }
         item { Section(stringResource(R.string.cap_title)) { Tile(Modifier.fillMaxWidth()) { DataCapEditor(uid) } } }
+        if (speedSupported) {
+            item { Section(stringResource(R.string.speed_title)) { Tile(Modifier.fillMaxWidth()) { SpeedLimitEditor(uid) } } }
+        }
         if (expert.expertMode) {
             item { Section(stringResource(R.string.ip_title)) { Tile(Modifier.fillMaxWidth()) { IpRulesEditor(uid) } } }
             item { Section(stringResource(R.string.sim_title)) { SimCard(uid) } }

@@ -35,6 +35,7 @@ data class RulesSnapshot(
     val ipRules: List<IpRule> = emptyList(),
     val caps: List<DataCap> = emptyList(),
     val countries: Map<Int, Set<String>> = emptyMap(),
+    val speedLimits: Map<Int, SpeedLimit> = emptyMap(),
     val blocklists: Set<String> = emptySet(),
     val customLists: Map<String, String> = emptyMap(), // name -> url
     val settings: FeatureSettings? = null,
@@ -56,6 +57,7 @@ data class RulesSnapshot(
             ipRules = ipRules.mapNotNull { r -> m(r.uid)?.let { r.copy(uid = it) } },
             caps = caps.mapNotNull { c -> m(c.uid)?.let { c.copy(uid = it) } },
             countries = countries.mapNotNull { (u, c) -> m(u)?.let { it to c } }.toMap(),
+            speedLimits = speedLimits.mapNotNull { (u, l) -> m(u)?.let { it to l } }.toMap(),
         )
     }
 
@@ -81,6 +83,7 @@ object SnapshotCodec {
         put("ipRules", IpRules.encode(s.ipRules))
         put("caps", DataCaps.encodeCaps(s.caps))
         put("countries", JsonObject(s.countries.mapKeys { it.key.toString() }.mapValues { jsonStrs(it.value) }))
+        put("speedLimits", SpeedLimits.encode(s.speedLimits))
         put("blocklists", jsonStrs(s.blocklists))
         put("customLists", JsonObject(s.customLists.mapValues { JsonPrimitive(it.value) }))
         s.settings?.let { put("settings", Features.encode(it)) }
@@ -103,6 +106,7 @@ object SnapshotCodec {
             ipRules = IpRules.decode(o["ipRules"] ?: JsonArray(emptyList())),
             caps = DataCaps.decodeCaps(o["caps"] ?: JsonArray(emptyList())),
             countries = intKeys("countries").associate { (u, v) -> u to v.strList().toSet() },
+            speedLimits = SpeedLimits.decode(o["speedLimits"] ?: JsonObject(emptyMap())),
             blocklists = o["blocklists"]?.strList().orEmpty().toSet(),
             customLists = o["customLists"].obj().mapNotNull { (k, v) -> (v as? JsonPrimitive)?.content?.let { k to it } }.toMap(),
             settings = o["settings"]?.let(Features::decode),
@@ -164,6 +168,7 @@ object Backup {
             domains.keys.mapNotNullTo(this) { it.substringBefore(':').toIntOrNull() }
             Schedules.rules.value.mapTo(this) { it.uid }; IpRules.rules.value.mapTo(this) { it.uid }
             DataCaps.caps.value.mapTo(this) { it.uid }; addAll(CountryRules.rules.value.keys)
+            addAll(SpeedLimits.limits.value.keys)
         }
         return RulesSnapshot(
             packages = uids.mapNotNull { u -> pm.getPackagesForUid(u)?.firstOrNull()?.let { u to it } }.toMap(),
@@ -177,6 +182,7 @@ object Backup {
             ipRules = IpRules.rules.value,
             caps = DataCaps.caps.value,
             countries = CountryRules.rules.value,
+            speedLimits = SpeedLimits.limits.value,
             blocklists = Blocklists.states.value.filterValues { it.enabled }.keys.filter { id -> Blocklists.sources.value.any { it.id == id && !it.custom } }.toSet(),
             customLists = Blocklists.sources.value.filter { it.custom }.associate { it.name to it.url },
             settings = if (withSettings) Features.value else null,
@@ -204,6 +210,7 @@ object Backup {
         IpRules.store.set(s.ipRules)
         DataCaps.capsStore.set(s.caps)
         CountryRules.store.set(s.countries)
+        SpeedLimits.store.set(s.speedLimits)
         Blocklists.sources.value.filterNot { it.custom }.forEach { src ->
             val on = src.id in s.blocklists
             if (Blocklists.states.value[src.id]?.enabled != on) Blocklists.setEnabled(src.id, on)

@@ -20,7 +20,8 @@
    - `onQuery` for every DNS question: NetSentry answers with `BlockAll` or the system resolver.
    - `preflow`/`flow` for every connection: NetSentry resolves the owner UID
      (`getConnectionOwnerUid`, or firestack's `/proc/net` below Android 10) and returns
-     `Block`, `Exit` (direct) or `Base` (our own DNS).
+     `Block`, `Exit` (direct), `Base` (our own DNS) or a proxy id (Tor, WireGuard, or the per-app
+     speed-limit relay `SpeedRelay`).
    - `onResponse`/`postflow` report answers and byte counts.
 3. Every decision goes through `Rules.blocks(uid, domains, cellular)`:
    per-app domain rule > per-app network rule > global domain rule > blocklists > allow.

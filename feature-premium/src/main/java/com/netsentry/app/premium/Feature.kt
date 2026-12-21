@@ -30,4 +30,5 @@ enum class Feature(val key: String, @StringRes val title: Int) {
     PrivacyDetails("privacy_details", R.string.feature_privacy_details),
     CountryBlock("country_block", R.string.feature_country_block),
     PackAutoBlock("pack_auto_block", R.string.feature_pack_auto_block),
+    SpeedLimit("speed_limit", R.string.feature_speed_limit),
 }

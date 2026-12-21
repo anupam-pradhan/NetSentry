@@ -109,8 +109,12 @@ Settings for everything below: `Features.settings: StateFlow<FeatureSettings>`, 
 ## 23 Dual SIM (Pro)
 - `Policy.simRules`, `Policy.setSimBlocked(subId, uid, blocked)`; current data SIM `Sims.activeDataSubId()` (no permission). SIM names need READ_PHONE_STATE (not declared): show "SIM 1/2" by subId.
 
-## 24 Per-app speed limit — skipped
-firestack gives no per-flow rate control; throttling would need patching firestack (against the engine rules) or a hand-written packet path. Not built.
+## 24 Per-app speed limit (Pro, beta)
+- `SpeedLimits.limits: StateFlow<Map<Int, SpeedLimit>>`, `SpeedLimits.set(uid, SpeedLimit(downKbps, upKbps))` (0 = that direction unlimited; null or both 0 removes; clamped 32..50 000 kbps). Presets `SpeedLimits.PRESETS_KBPS` (64 kbps .. 10 Mbps). Saved with the other feature state and in backup/export (`speedLimits`).
+- Live: `SpeedMeter.live: StateFlow<Map<Int, LiveSpeed>>` (bytes/s down/up, once a second while the app has relayed connections; empty when the VPN is off).
+- How (firestack has no per-flow rate control, and is not patched): the same per-app proxy path as Tor. `SpeedRelay` (core-engine) is a SOCKS5 relay (TCP CONNECT only) on 127.0.0.1, one random port per limited app, one NIO selector thread, token buckets shared by all of an app's connections, 16 KB buffers each way, max 256 connections. `SpeedLimiter` adds one firestack SOCKS5 proxy per app (id `S5Speed<uid>`, URL with a per-run secret login so no other app can use the port to leave through NetSentry, which is outside the VPN). `flow()` sends the app's TCP to it; its UDP (QUIC) is refused so it falls back to TCP, except port 53. Domain/IP/country rules, DNS and data counting stay as for any Direct app.
+- Tor / Your VPN win: an app routed through Tor or Your VPN (also via "VPN for all apps") is not limited (`SpeedLimits.active()`); the UI says so. If the relay or its proxy can't start, the app goes out unlimited (fail open: it's not a privacy setting).
+- Off on `ActivityManager.isLowRamDevice()` (engine ignores limits; UI hides the section).
 
 ## 25 Focus mode (one preset Free, custom Pro)
 - `Policy.focus`, `Policy.startFocus(uids, minutes 25..120)` (`FOCUS_FREE_PRESET` = 25), `Policy.endFocus()`.
@@ -138,4 +142,4 @@ firestack gives no per-flow rate control; throttling would need patching firesta
 - Setting `liteMode`; `Features.liteSuggested(ctx)` (low-RAM device). Logging to history off, no live bandwidth; counters still work.
 
 ## Not possible without root
-None of the above needs root. Speed limit is skipped for engine reasons (24).
+None of the above needs root.

@@ -1,5 +1,6 @@
 package com.netsentry.app.engine
 
+import android.app.ActivityManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -43,6 +44,7 @@ import com.netsentry.app.rules.PinLock
 import com.netsentry.app.rules.Policy
 import com.netsentry.app.rules.Profiles
 import com.netsentry.app.rules.Shield
+import com.netsentry.app.rules.SpeedLimits
 import com.netsentry.app.rules.Dns
 import com.netsentry.app.rules.Route
 import com.netsentry.app.rules.Routing
@@ -53,6 +55,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -74,6 +77,7 @@ class NetSentryVpnService : VpnService(), Bridge {
     private var restarts: Job? = null
     private var tor: Job? = null
     private var detours: Job? = null
+    private var speedJob: Job? = null
     private var features: Job? = null
     private var shieldJob: Job? = null
     private var packages: PackageWatcher? = null
@@ -109,6 +113,9 @@ class NetSentryVpnService : VpnService(), Bridge {
     @Volatile private var wgDns: String? = null
 
     @Volatile private var wgApplied: String? = null // the WireGuard config now in the tunnel
+
+    // Per-app speed limit (beta): limited apps' TCP goes through a local throttling relay.
+    private val speed = SpeedLimiter({ s -> protect(s) }, { cm })
 
     // IPv6 on the real network, as the tunnel was built and as last seen. A change rebuilds the tunnel.
     @Volatile private var tunnelHas6 = false
@@ -249,6 +256,7 @@ class NetSentryVpnService : VpnService(), Bridge {
             Rules.restarts.collect { mainHandler.post { reconnect() } }
         }
         detours = watchDetours()
+        speedJob = watchSpeedLimits()
         // Tor takes a while to connect: add its proxy once it's up, drop it if it goes down.
         tor = CoroutineScope(Dispatchers.Default).launch {
             BuiltInTor.state.collect { useTor(it) }
@@ -372,6 +380,27 @@ class NetSentryVpnService : VpnService(), Bridge {
         }
     }
 
+    /**
+     * Speed limits follow the saved limits and routes (Tor / Your VPN apps aren't limited). Apps that
+     * become or stop being limited have their connections closed so the next one takes the new path.
+     * Off on low-RAM phones (the UI hides it there too).
+     */
+    private fun watchSpeedLimits() = CoroutineScope(Dispatchers.Default).launch {
+        val lowRam = getSystemService(ActivityManager::class.java).isLowRamDevice
+        var before: Set<Int>? = null
+        combine(SpeedLimits.limits, Routing.routes, Routing.vpnForAll, Routing.wireGuard) { _, _, _, _ ->
+            if (lowRam) emptyMap() else SpeedLimits.active()
+        }.distinctUntilChanged().collect { active ->
+            val t = tunnel ?: return@collect
+            speed.apply(t, active)
+            val old = before
+            before = active.keys
+            if (old == null) return@collect
+            val changed = (old - active.keys) + (active.keys - old)
+            if (changed.isNotEmpty()) runCatching { t.closeConns(changed.joinToString(",")) }
+        }
+    }
+
     /** Tor runs while some app uses it (its proxy follows [BuiltInTor.state]); WireGuard likewise. */
     private fun useDetours() {
         val t = tunnel ?: return
@@ -432,7 +461,9 @@ class NetSentryVpnService : VpnService(), Bridge {
     }
 
     private fun teardown() {
-        listOfNotNull(counter, resets, restarts, tor, detours, features, shieldJob).forEach { it.cancel() }
+        listOfNotNull(counter, resets, restarts, tor, detours, speedJob, features, shieldJob).forEach { it.cancel() }
+        speedJob = null
+        speed.stop(tunnel)
         features = null
         shieldJob = null
         Shield.release()
@@ -558,7 +589,11 @@ class NetSentryVpnService : VpnService(), Bridge {
         // Domain rules plus IP/CIDR/port and country rules (Pro) for this connection.
         val ruled = !toOurDns && Rules.blocksConnection(uid, names, cellular, host(dst), port(dst))
         // Tor carries TCP only, so a Tor app's UDP (QUIC, mostly) is refused; it retries over TCP.
-        val blocked = !toOurDns && (bypass || ruled || (route == Route.Tor && protocol == UDP))
+        // Speed-limited app (beta): TCP goes through the throttling relay; UDP (QUIC, mostly) is refused so
+        // the app falls back to TCP, except plain DNS. Its domain/IP rules above still apply as usual.
+        val limiter = if (!toOurDns && route == Route.Direct) speed.proxies[uid] else null
+        val slowed = limiter != null && protocol == UDP && port(dst) != DNS_PORT
+        val blocked = !toOurDns && (bypass || ruled || slowed || (route == Route.Tor && protocol == UDP))
         if (!toOurDns) {
             val now = System.currentTimeMillis()
             val domain = names.firstOrNull()
@@ -578,7 +613,7 @@ class NetSentryVpnService : VpnService(), Bridge {
             }
         }
         return Mark().apply {
-            pidcsv = route(toOurDns, blocked, route)
+            pidcsv = route(toOurDns, blocked, route, limiter.takeIf { protocol == TCP })
             this.cid = cid
             this.uid = uid.toString()
         }
@@ -586,13 +621,15 @@ class NetSentryVpnService : VpnService(), Bridge {
 
     /**
      * Base = handled inside the tunnel (our fake DNS), Exit = dial out directly, Block = refuse, or a
-     * proxy id. Fail closed: with Tor or WireGuard chosen but not up, the app gets nothing.
+     * proxy id. Fail closed: with Tor or WireGuard chosen but not up, the app gets nothing. [limiter] is a
+     * speed-limited app's relay proxy (TCP only); without one the app goes out directly.
      */
-    private fun route(toOurDns: Boolean, blocked: Boolean, route: Route): String = when {
+    private fun route(toOurDns: Boolean, blocked: Boolean, route: Route, limiter: String?): String = when {
         toOurDns -> Backend.Base
         blocked -> Backend.Block
         route == Route.Tor -> torProxy ?: Backend.Block
         route == Route.Vpn -> wgProxy ?: Backend.Block
+        limiter != null -> limiter
         else -> Backend.Exit
     }
 
@@ -706,6 +743,8 @@ class NetSentryVpnService : VpnService(), Bridge {
         private const val NOTIFY_EVERY_MS = 10_000L
         private const val UNKNOWN_UID = -1
         private const val UDP = 17
+        private const val TCP = 6
+        private const val DNS_PORT = 53
         private const val TOR_DNS = "TorDns"
         private val WG_ID = Backend.WG + "0" // firestack treats ids starting "wg" as WireGuard
 

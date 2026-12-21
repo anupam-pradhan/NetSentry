@@ -175,5 +175,6 @@ private fun loadFeatureState(context: Context) {
         Features.store, TempAllow.store, Schedules.store, Policy.conditions, Policy.focusStore, Policy.panicStore,
         Policy.saverStore, Policy.simStore, IpRules.store, CountryRules.store, DataCaps.capsStore, DataCaps.usageStore,
         DataCaps.packStore, Profiles.store, Profiles.activeStore, PinLock.store,
+        SpeedLimits.store,
     ).forEach { it.load(context) }
 }
