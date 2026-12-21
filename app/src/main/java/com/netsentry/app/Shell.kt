@@ -106,6 +106,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
 import com.netsentry.app.data.History
+import com.netsentry.app.data.Range
+import com.netsentry.app.data.RangeStats
 import com.netsentry.app.engine.Engine
 import com.netsentry.app.rules.Blocklists
 import com.netsentry.app.engine.NetSentryVpnService
@@ -178,6 +180,16 @@ internal fun Shell(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onRep
         if (running && Growth.daysOfUse() >= REVIEW_AFTER_DAYS) {
             delay(REVIEW_DELAY_MS)
             (context as? Activity)?.let(Growth::maybeReview)
+        }
+    }
+    // Another good moment: all-time blocked first passes 1,000 (marked done once the card was requested).
+    val allTime by remember { History.stats(Range.All) }.collectAsState(null as RangeStats?)
+    val pastThousand = (allTime?.blocked ?: 0) >= REVIEW_BLOCKED
+    LaunchedEffect(pastThousand) {
+        if (pastThousand && !Growth.flag(REVIEW_BLOCKED_DONE)) {
+            delay(REVIEW_DELAY_MS)
+            val asked = (context as? Activity)?.let { Growth.maybeReview(it) } ?: false
+            if (asked) Growth.setFlag(REVIEW_BLOCKED_DONE, true)
         }
     }
     // Saved history, so lists survive restarts; the engine feeds it in 1.5s batches.
@@ -479,4 +491,6 @@ internal class AppInfo(private val pm: PackageManager, context: Context) {
 
 private const val CONNECT_TIMEOUT_MS = 10_000L
 private const val REVIEW_AFTER_DAYS = 7
+private const val REVIEW_BLOCKED = 1_000
+private const val REVIEW_BLOCKED_DONE = "review_1k_blocked"
 private const val REVIEW_DELAY_MS = 4_000L

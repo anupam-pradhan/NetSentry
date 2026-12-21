@@ -44,7 +44,7 @@ internal object Notifications {
         scheduleTrialReminder(context)
     }
 
-    /** (Re)arms the alarm; called at every app start because alarms do not survive a reboot. */
+    /** (Re)arms the inexact alarm; called at every app start and by [TrialRebootReceiver] after a reboot. */
     fun scheduleTrialReminder(context: Context) {
         val end = Growth.long(TRIAL_END)
         val now = System.currentTimeMillis()
@@ -92,6 +92,15 @@ internal object Notifications {
         if (now - Growth.long(LAST_HINT) < HINT_GAP_MS) return null
         Growth.putLong(LAST_HINT, now)
         return context.getString(R.string.n_digest_pro_hint)
+    }
+}
+
+/** Re-arms the trial reminder after a reboot or an app update (alarms do not survive either). */
+class TrialRebootReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
+        // Application.onCreate (Growth.init) has run before any receiver, so the saved trial end is readable.
+        Notifications.scheduleTrialReminder(context)
     }
 }
 

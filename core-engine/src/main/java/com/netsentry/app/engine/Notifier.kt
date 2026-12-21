@@ -36,6 +36,10 @@ object Notifier {
     const val ID_MALWARE = 2003
     const val ID_DIGEST = 4001
     const val ID_FOCUS = 5001
+
+    /** Extra on the intent that opens NetSentry from a notification; [FROM_DIGEST] for the weekly digest. */
+    const val EXTRA_FROM = "com.netsentry.app.extra.FROM"
+    const val FROM_DIGEST = "digest"
     const val ID_PACK = 3999
     private const val BASE_NEW_APP = 10_000 // + uid % 10000
     private const val BASE_UPDATE = 20_000
@@ -136,7 +140,10 @@ object Notifier {
     fun digest(context: Context, blocked: Int, trackers: Int, companies: Int) {
         val text = context.getString(R.string.n_digest_text, blocked, trackers, companies)
         val extra = runCatching { digestExtra?.invoke(context) }.getOrNull()
-        post(context, ID_DIGEST, "digest", DAY, builder(context, CH_DIGEST, context.getString(R.string.n_digest_title), if (extra != null) "$text\n$extra" else text))
+        post(
+            context, ID_DIGEST, "digest", DAY,
+            builder(context, CH_DIGEST, context.getString(R.string.n_digest_title), if (extra != null) "$text\n$extra" else text, FROM_DIGEST, ID_DIGEST),
+        )
     }
 
     /** Ongoing countdown; cancelled with [cancelFocus]. */
@@ -169,9 +176,16 @@ object Notifier {
         runCatching { context.getSystemService(NotificationManager::class.java).notify(id, b.build()) }
     }
 
-    private fun builder(context: Context, channel: String, title: String, text: String): Notification.Builder {
+    /** [from] tags the open intent (own request code, so its extra is not lost to a shared PendingIntent). */
+    private fun builder(
+        context: Context, channel: String, title: String, text: String, from: String? = null, requestCode: Int = 0,
+    ): Notification.Builder {
         val open = context.packageManager.getLaunchIntentForPackage(context.packageName)?.let {
-            PendingIntent.getActivity(context, 0, it, PendingIntent.FLAG_IMMUTABLE)
+            if (from != null) {
+                // Delivered to the running screen too (onNewIntent), not just a task brought to front.
+                it.putExtra(EXTRA_FROM, from).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            }
+            PendingIntent.getActivity(context, requestCode, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         }
         return Notification.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_shield_check)

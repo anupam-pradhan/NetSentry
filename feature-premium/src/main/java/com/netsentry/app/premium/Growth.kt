@@ -108,14 +108,16 @@ object Growth {
     /**
      * Asks Google Play for the review card at a good moment: never in the first 3 days, at most once
      * in 90 days, never right after a paywall, an error or a support mail. Play may still show nothing.
+     * Returns true when the card was requested.
      */
-    fun maybeReview(activity: Activity, now: Long = System.currentTimeMillis()) {
-        if (!playCoreAllowed(activity)) return
+    fun maybeReview(activity: Activity, now: Long = System.currentTimeMillis()): Boolean {
+        if (!playCoreAllowed(activity)) return false
         val p = prefs()
-        if (daysOfUse(now) < REVIEW_MIN_DAYS) return
-        if (now - p.getLong(LAST_REVIEW, 0L) < REVIEW_GAP_MS || now < p.getLong(QUIET_UNTIL, 0L)) return
+        if (daysOfUse(now) < REVIEW_MIN_DAYS) return false
+        if (now - p.getLong(LAST_REVIEW, 0L) < REVIEW_GAP_MS || now < p.getLong(QUIET_UNTIL, 0L)) return false
         p.edit().putLong(LAST_REVIEW, now).apply()
         launchReview(activity) {}
+        return true
     }
 
     /** "Rate NetSentry" in Help: the review card when Play allows it, else the Play listing. */

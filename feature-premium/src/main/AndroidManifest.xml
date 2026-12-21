@@ -5,5 +5,14 @@
         <receiver
             android:name="com.netsentry.app.premium.TrialReminderReceiver"
             android:exported="false" />
+        <!-- Re-arms that reminder after a reboot or an update (RECEIVE_BOOT_COMPLETED comes from core-engine). -->
+        <receiver
+            android:name="com.netsentry.app.premium.TrialRebootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

@@ -1,5 +1,6 @@
 package com.netsentry.app
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -27,6 +28,8 @@ import com.netsentry.app.design.ThemeMode
 import com.netsentry.app.design.NetSentry
 import com.netsentry.app.design.NetSentryTheme
 import com.netsentry.app.data.History
+import com.netsentry.app.engine.Notifier
+import com.netsentry.app.premium.Growth
 import com.netsentry.app.rules.Rules
 
 class MainActivity : ComponentActivity() {
@@ -42,8 +45,22 @@ class MainActivity : ComponentActivity() {
         super.onStop()
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        reviewIfFromDigest(intent)
+    }
+
+    /** Opening the weekly digest is a good moment for a review ask (Growth applies every limit). */
+    private fun reviewIfFromDigest(intent: Intent?) {
+        if (intent?.getStringExtra(Notifier.EXTRA_FROM) != Notifier.FROM_DIGEST) return
+        intent.removeExtra(Notifier.EXTRA_FROM) // once per tap, not again on rotation
+        window.decorView.postDelayed({ if (!isFinishing) Growth.maybeReview(this) }, DIGEST_REVIEW_DELAY_MS)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) reviewIfFromDigest(intent)
         // Android 12+: drop the system splash at once; SplashIntro continues from the same mark.
         if (Build.VERSION.SDK_INT >= 31) splashScreen.setOnExitAnimationListener { it.remove() }
         val coldStart = savedInstanceState == null
@@ -126,5 +143,6 @@ class MainActivity : ComponentActivity() {
     private companion object {
         const val KEY_ONBOARDED = "onboarded"
         const val KEY_THEME = "theme"
+        const val DIGEST_REVIEW_DELAY_MS = 2_500L
     }
 }
