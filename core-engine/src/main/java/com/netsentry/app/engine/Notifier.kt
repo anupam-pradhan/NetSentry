@@ -17,6 +17,8 @@ import com.netsentry.app.rules.CapNetwork
 import com.netsentry.app.rules.CapPeriod
 import com.netsentry.app.rules.FirstMinuteReport
 import com.netsentry.app.rules.FocusState
+import com.netsentry.app.rules.GameMode
+import com.netsentry.app.rules.GameState
 import com.netsentry.app.rules.PackStatus
 import java.util.concurrent.ConcurrentHashMap
 
@@ -30,12 +32,14 @@ object Notifier {
     const val CH_DIGEST = "digest"
     const val CH_CAPS = "caps"
     const val CH_FOCUS = "focus"
+    const val CH_GAME = "game"
 
     const val ID_STOPPED = 2001
     const val ID_TAMPER = 2002
     const val ID_MALWARE = 2003
     const val ID_DIGEST = 4001
     const val ID_FOCUS = 5001
+    const val ID_GAME = 5002
 
     /** Extra on the intent that opens NetSentry from a notification; [FROM_DIGEST] for the weekly digest. */
     const val EXTRA_FROM = "com.netsentry.app.extra.FROM"
@@ -63,6 +67,7 @@ object Notifier {
             Triple(CH_DIGEST, R.string.ch_digest, NotificationManager.IMPORTANCE_LOW),
             Triple(CH_CAPS, R.string.ch_caps, NotificationManager.IMPORTANCE_DEFAULT),
             Triple(CH_FOCUS, R.string.ch_focus, NotificationManager.IMPORTANCE_LOW),
+            Triple(CH_GAME, R.string.ch_game, NotificationManager.IMPORTANCE_LOW),
         ).forEach { (id, name, importance) -> nm.createNotificationChannel(NotificationChannel(id, context.getString(name), importance)) }
     }
 
@@ -82,10 +87,14 @@ object Notifier {
             else -> R.string.n_new_app_text
         }
         val id = BASE_NEW_APP + uid % UID_SLOTS
-        post(context, id, "new:$pkg", MINUTE, builder(context, CH_NEW_APPS, context.getString(R.string.n_new_app_title, label), context.getString(text))
-            .addAction(action(context, R.string.a_block, ActionReceiver.appRule(context, uid, "block", id)))
-            .addAction(action(context, R.string.a_allow, ActionReceiver.appRule(context, uid, "allow", id)))
-            .addAction(action(context, R.string.a_wifi_only, ActionReceiver.appRule(context, uid, "wifi", id))))
+        // Android shows three actions: the rule already applied is left out; "Allow 1 hour" blocks after an hour.
+        val rules = listOf("block" to R.string.a_block, "allow" to R.string.a_allow, "wifi" to R.string.a_wifi_only)
+            .filterNot { it.first == applied || (applied == "none" && it.first == "allow") }
+            .take(2)
+        val b = builder(context, CH_NEW_APPS, context.getString(R.string.n_new_app_title, label), context.getString(text))
+        rules.forEach { (rule, name) -> b.addAction(action(context, name, ActionReceiver.appRule(context, uid, rule, id))) }
+        b.addAction(action(context, R.string.a_allow_hour, ActionReceiver.appRule(context, uid, ActionReceiver.RULE_HOUR, id)))
+        post(context, id, "new:$pkg", MINUTE, b)
     }
 
     fun internetRegranted(context: Context, uid: Int, pkg: String) {
@@ -162,6 +171,25 @@ object Notifier {
 
     fun cancelFocus(context: Context) = context.getSystemService(NotificationManager::class.java).cancel(ID_FOCUS)
 
+    /** Ongoing while game mode is on, with "End"; counts down when it has a timer. Never muted. */
+    fun game(context: Context, g: GameState) {
+        val now = System.currentTimeMillis()
+        if (!g.active(now)) return cancelGame(context)
+        val text = context.resources.getQuantityString(R.plurals.n_game_text, g.games.size, g.games.size)
+        val b = builder(context, CH_GAME, context.getString(R.string.n_game_title), text)
+            .setOngoing(true)
+            .setAutoCancel(false)
+            .addAction(action(context, R.string.a_end, ActionReceiver.endGame(context)))
+        if (g.endsAt > 0) {
+            b.setWhen(g.endsAt).setUsesChronometer(true).setChronometerCountDown(true).setTimeoutAfter(g.endsAt - now)
+        } else {
+            b.setWhen(g.startedAt).setUsesChronometer(true)
+        }
+        post(context, ID_GAME, "game:${g.startedAt}", 0, b)
+    }
+
+    fun cancelGame(context: Context) = context.getSystemService(NotificationManager::class.java).cancel(ID_GAME)
+
     fun firstMinute(context: Context, r: FirstMinuteReport) {
         val title = context.getString(R.string.n_first_minute_title, label(context, r.packageName))
         val text = context.resources.getQuantityString(R.plurals.n_first_minute_text, r.domains.size, r.domains.size)
@@ -171,9 +199,13 @@ object Notifier {
     fun cancel(context: Context, id: Int) = context.getSystemService(NotificationManager::class.java).cancel(id)
 
     private fun post(context: Context, id: Int, key: String, gapMs: Long, b: Notification.Builder) {
-        if (!canPost(context) || !allowed(key, gapMs)) return
+        if (!canPost(context)) return
+        val n = b.build()
+        // Game mode can hold back the non-critical ones; alerts, caps and the game/focus timers always show.
+        if (n.channelId in MUTABLE && GameMode.muting()) return
+        if (!allowed(key, gapMs)) return
         ensureChannels(context)
-        runCatching { context.getSystemService(NotificationManager::class.java).notify(id, b.build()) }
+        runCatching { context.getSystemService(NotificationManager::class.java).notify(id, n) }
     }
 
     /** [from] tags the open intent (own request code, so its extra is not lost to a shared PendingIntent). */
@@ -209,4 +241,5 @@ object Notifier {
     private const val HALF_DAY = 43_200_000L
     private const val DAY = 86_400_000L
     private const val ALLOW_MINUTES = 30
+    private val MUTABLE = setOf(CH_NEW_APPS, CH_DIGEST)
 }

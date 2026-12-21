@@ -144,6 +144,7 @@ object Policy {
         val panicNow = panicStore.value
         if (panicNow.active && uid !in panicNow.allow) return true
         if (focusStore.value.let { it.active(now) && uid in it.apps }) return true
+        if (GameMode.blocks(uid, now)) return true
         conditions.value[uid]?.let { if (conditionsBlock(it, ctx, uid)) return true }
         if (cellular && ctx.roaming && Features.value.blockRoaming) return true
         val saver = saverStore.value

@@ -119,6 +119,11 @@ object History {
         Triple(dao.blockedSince(since), t.trackers, t.companies)
     }
 
+    /** Blocked connections since midnight, for the home-screen widget (not tied to a visible screen). */
+    suspend fun blockedToday(): Int = withContext(Dispatchers.IO) {
+        if (!::dao.isInitialized) 0 else runCatching { dao.blockedSince(start(Range.Today)) }.getOrDefault(0)
+    }
+
     /** Delete all saved history (and the engine's in-memory list). */
     fun clear() {
         Engine.clear()

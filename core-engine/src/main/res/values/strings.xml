@@ -60,4 +60,12 @@
         <item quantity="other">Contacted %d servers.</item>
     </plurals>
     <string name="panic_tile">Block all</string>
+    <string name="ch_game">Game mode</string>
+    <string name="a_allow_hour">Allow 1 hour</string>
+    <string name="a_end">End</string>
+    <string name="n_game_title">Game mode is on</string>
+    <plurals name="n_game_text">
+        <item quantity="one">Only your game and voice chat can go online. Downloads and updates wait.</item>
+        <item quantity="other">Only your %d games and voice chat can go online. Downloads and updates wait.</item>
+    </plurals>
 </resources>

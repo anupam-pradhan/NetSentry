@@ -2,7 +2,6 @@
 
 package com.netsentry.app.dashboard
 
-import android.text.format.DateUtils
 import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
@@ -54,8 +53,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.netsentry.app.apps.PackDialog
-import com.netsentry.app.data.History
-import com.netsentry.app.data.Range
 import com.netsentry.app.data.RangeStats
 import com.netsentry.app.design.AppPickerSheet
 import com.netsentry.app.design.ButtonKind
@@ -79,6 +76,7 @@ import com.netsentry.app.design.tabular
 import com.netsentry.app.design.timeLeft
 import com.netsentry.app.engine.Engine
 import com.netsentry.app.engine.DataSaver
+import com.netsentry.app.engine.GameSession
 import com.netsentry.app.engine.Guard
 import com.netsentry.app.engine.LeakProbe
 import com.netsentry.app.engine.Panic
@@ -94,19 +92,16 @@ import com.netsentry.app.rules.DataCaps
 import com.netsentry.app.rules.Dns
 import com.netsentry.app.rules.Features
 import com.netsentry.app.rules.FixHint
+import com.netsentry.app.rules.GameMode
 import com.netsentry.app.rules.Grade
 import com.netsentry.app.rules.Impact
 import com.netsentry.app.rules.LeakFinding
 import com.netsentry.app.rules.LeakKind
 import com.netsentry.app.rules.PinLock
 import com.netsentry.app.rules.Policy
-import com.netsentry.app.rules.PrivacyInputs
 import com.netsentry.app.rules.Severity
-import com.netsentry.app.rules.Trackers
 import com.netsentry.app.rules.moneySaved
 import com.netsentry.app.rules.pricePerGb
-import com.netsentry.app.rules.privacyScore
-import com.netsentry.app.rules.summarizeTrackers
 import java.text.NumberFormat
 import java.util.Currency
 import kotlinx.coroutines.Dispatchers
@@ -151,7 +146,12 @@ internal fun AttentionCallouts() {
  * that shows its state in words and colour (not colour alone), with a 48dp+ target.
  */
 @Composable
-internal fun QuickControls(appLabel: (Int) -> String, appIcon: (Int) -> ImageBitmap?, onStartProtection: () -> Unit) {
+internal fun QuickControls(
+    appLabel: (Int) -> String,
+    appIcon: (Int) -> ImageBitmap?,
+    vpnCountry: suspend (ip: String) -> String?,
+    onStartProtection: () -> Unit,
+) {
     val context = LocalContext.current
     val c = NetSentry.colors
     val haptics = rememberHaptics()
@@ -161,7 +161,18 @@ internal fun QuickControls(appLabel: (Int) -> String, appIcon: (Int) -> ImageBit
     val now = rememberMinute()
     var focusOpen by rememberSaveable { mutableStateOf(false) }
     var leakOpen by rememberSaveable { mutableStateOf(false) }
+    val game by GameMode.state.collectAsState()
+    var gameOpen by rememberSaveable { mutableStateOf(false) }
+    val cardRequested by PrivacyCardRequest.requested.collectAsState()
+    var cardOpen by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(cardRequested) {
+        if (cardRequested) {
+            cardOpen = true
+            PrivacyCardRequest.consume()
+        }
+    }
     val focusOn = focus.active(now)
+    val gameOn = game.active(now)
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             ControlBox(
@@ -212,8 +223,39 @@ internal fun QuickControls(appLabel: (Int) -> String, appIcon: (Int) -> ImageBit
                 Modifier.weight(1f),
             ) { leakOpen = true }
         }
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            ControlBox(
+                DesignR.drawable.ph_game_controller,
+                c.palette[3],
+                stringResource(R.string.home_game),
+                when {
+                    !gameOn -> stringResource(R.string.home_off)
+                    game.endsAt > 0 -> stringResource(R.string.home_focus_left, timeLeft(context, game.endsAt, now))
+                    else -> stringResource(R.string.home_game_on)
+                },
+                gameOn,
+                Modifier.weight(1f),
+            ) {
+                if (gameOn) {
+                    haptics.confirm()
+                    GameSession.end(context)
+                } else {
+                    gameOpen = true
+                }
+            }
+            ControlBox(
+                DesignR.drawable.ph_export,
+                c.palette[0],
+                stringResource(R.string.home_card),
+                stringResource(R.string.home_card_state),
+                false,
+                Modifier.weight(1f),
+            ) { cardOpen = true }
+        }
     }
     if (focusOpen) FocusSheet(appLabel, appIcon) { focusOpen = false }
+    if (gameOpen) GameModeSheet(appLabel, appIcon) { gameOpen = false }
+    if (cardOpen) PrivacyCardSheet(rememberWeekScore(vpnCountry), appLabel) { cardOpen = false }
     if (leakOpen) LeakSheet(onStartProtection) { leakOpen = false }
 }
 
@@ -412,34 +454,17 @@ private fun leakBody(k: LeakKind) = when (k) {
 internal fun PrivacyScoreCard(vpnCountry: suspend (ip: String) -> String?, modifier: Modifier = Modifier) {
     val c = NetSentry.colors
     val details = rememberProOpen(Feature.PrivacyDetails)
-    val domains by remember { History.domains(Range.Week) }.collectAsState(null as List<String>?)
-    val all by remember { History.stats(Range.Week) }.collectAsState(null as RangeStats?)
-    val off by remember { History.apps(Range.Week, screenOffOnly = true, limit = APP_ROWS) }.collectAsState(emptyList())
-    val blocked by remember { History.blockedDomains(Range.Week, limit = BLOCKED_ROWS) }.collectAsState(emptyList())
-    val events by remember { History.connectionsSince(System.currentTimeMillis() - DateUtils.WEEK_IN_MILLIS, IP_ROWS) }.collectAsState(emptyList())
-    val countries by produceState(0, events) {
-        value = events.asSequence()
-            .map { it.target.substringBeforeLast(':').trim('[', ']') }
-            .distinct()
-            .toList()
-            .mapNotNull { runCatching { vpnCountry(it) }.getOrNull() }
-            .toSet().size
-    }
+    val week = rememberWeekScore(vpnCountry)
     var open by rememberSaveable { mutableStateOf(false) }
     Tile(modifier.fillMaxWidth()) {
-        val d = domains
-        val stats = all
-        if (d == null || stats == null) {
+        if (week == null) {
             SkeletonList(rows = 1)
             return@Tile
         }
-        val t = remember(d) { summarizeTrackers(d) }
-        val trackerBlocked = remember(blocked) { blocked.count { Trackers.lookup(it.domain) != null } }
-        val total = (stats.connections + stats.blocked).coerceAtLeast(1)
-        val offShare = off.sumOf { it.connections + it.blocked }.toDouble() / total
-        val score = privacyScore(
-            PrivacyInputs(t.trackers, t.companies, offShare, countries, trackerBlocked.toDouble() / t.trackers.coerceAtLeast(1)),
-        )
+        val t = week.trackers
+        val offShare = week.offShare
+        val countries = week.countries
+        val score = week.score
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button) {
                 if (details) open = !open else Pro.ask(Feature.PrivacyDetails)
@@ -587,9 +612,6 @@ internal fun OfferAfterValue(running: Boolean, stats: RangeStats?) {
 
 private val FOCUS_CHOICES = listOf(25, 45, 60, 90, 120)
 private const val PREVIEW_APPS = 4
-private const val APP_ROWS = 500
-private const val BLOCKED_ROWS = 500
-private const val IP_ROWS = 300
 private const val PERCENT = 100
 private const val BATTERY_ROWS = 3
 private const val VALUE_BLOCKED = 50

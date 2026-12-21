@@ -21,6 +21,7 @@
     <string name="feature_privacy_details">Privacy score details</string>
     <string name="feature_country_block">Block by country</string>
     <string name="feature_pack_auto_block">Pack saver</string>
+    <string name="feature_game_multi">Game mode plus</string>
     <string name="feature_speed_limit">Speed limit per app (beta)</string>
 
     <string name="pro_badge">PRO</string>

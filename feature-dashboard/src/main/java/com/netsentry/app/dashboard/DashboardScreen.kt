@@ -217,7 +217,7 @@ fun DashboardScreen(
             Spacer(Modifier.height(Spacing.xxl))
             Column(Modifier.staggerIn(section++, entering), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 SectionLabel(stringResource(R.string.home_controls))
-                QuickControls(appLabel, appIcon, onStartProtection = { if (state == PowerState.Off) onPowerClick() })
+                QuickControls(appLabel, appIcon, vpnCountry, onStartProtection = { if (state == PowerState.Off) onPowerClick() })
                 PrivacyScoreCard(vpnCountry)
                 PackCard(stats)
                 val features by Features.settings.collectAsState()

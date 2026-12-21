@@ -32,4 +32,16 @@
     <string name="onb_finish">Finish</string>
     <string name="onb_permission_step">Step %1$d of %2$d</string>
     <string name="onb_progress">Page %1$d of %2$d</string>
+
+    <string name="widget_label">NetSentry protection</string>
+    <string name="widget_description">Protection on or off, and what was blocked today.</string>
+    <string name="widget_on">Protected</string>
+    <string name="widget_off">Protection off</string>
+    <string name="widget_turn_on">Turn on</string>
+    <string name="widget_turn_off">Turn off</string>
+    <string name="widget_blocked_label">Blocked today</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="one">%s blocked today</item>
+        <item quantity="other">%s blocked today</item>
+    </plurals>
 </resources>

@@ -10,10 +10,16 @@ import com.netsentry.app.premium.Pro
 import com.netsentry.app.premium.Growth
 import com.netsentry.app.rules.CountryRules
 import com.netsentry.app.map.ipCountryNow
+import com.netsentry.app.engine.Engine
+import com.netsentry.app.engine.GameSession
 import com.netsentry.app.engine.Notifier
 import com.netsentry.app.rules.Rules
 import com.netsentry.app.settings.UpdateCheck
 import java.io.File
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /** Process-wide startup: rules and the history writer run whether the UI or only the VPN is alive. */
 class NetSentryApp : Application() {
@@ -34,6 +40,11 @@ class NetSentryApp : Application() {
         CountryRules.resolver = { ip -> ipCountryNow(this, ip) }
         // The weekly digest may carry one short Pro line, once a month, where a plan is needed.
         Notifier.digestExtra = { ctx -> Pro.digestHint(ctx) }
+        // Game mode's auto-end watcher survives a process restart; the widget redraws when protection flips.
+        GameSession.resume(this)
+        CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
+            Engine.running.collect { ProtectionWidget.refresh(this@NetSentryApp) }
+        }
     }
 
     private fun processName(): String = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {

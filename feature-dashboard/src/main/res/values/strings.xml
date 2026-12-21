@@ -209,4 +209,55 @@
     <string name="battery_body">These apps keep retrying blocked servers. NetSentry slows their retries to save battery.</string>
     <string name="battery_quiet">Quietened · %1$d/h</string>
     <string name="battery_rate">%1$d tries/h</string>
+
+    <!-- Game mode -->
+    <string name="home_game">Game mode</string>
+    <string name="home_game_on">On until you end it</string>
+    <string name="game_body">Only your game and voice chat stay online. Downloads and app updates wait until you finish.</string>
+    <string name="game_pick">Pick your game</string>
+    <plurals name="game_games">
+        <item quantity="one">%d game</item>
+        <item quantity="other">%d games</item>
+    </plurals>
+    <string name="game_voice_pick">Voice chat apps</string>
+    <plurals name="game_voice">
+        <item quantity="one">%d voice chat app stays online</item>
+        <item quantity="other">%d voice chat apps stay online</item>
+    </plurals>
+    <string name="game_voice_note">Calls, texts and Google Play services always stay online.</string>
+    <plurals name="game_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <string name="game_until_end">Until I end it</string>
+    <string name="game_mute">Keep NetSentry quiet</string>
+    <string name="game_mute_body">Holds back new-app and weekly notes. Alerts still show.</string>
+    <string name="game_auto_end">End when I stop playing</string>
+    <string name="game_auto_end_body">Ends two minutes after the game leaves the screen.</string>
+    <string name="game_auto_end_access">Needs usage access, so NetSentry can see which app is in front.</string>
+    <string name="game_start">Start game mode</string>
+
+    <!-- Weekly privacy card -->
+    <string name="home_card">Weekly card</string>
+    <string name="home_card_state">Share your week</string>
+    <string name="card_title">Your privacy week</string>
+    <string name="card_loading">Counting your week…</string>
+    <string name="card_brand">NetSentry</string>
+    <string name="card_kicker">My privacy week</string>
+    <plurals name="card_blocked">
+        <item quantity="one">connection blocked</item>
+        <item quantity="other">connections blocked</item>
+    </plurals>
+    <string name="card_trackers">Tracker calls stopped</string>
+    <string name="card_saved">Data not spent</string>
+    <string name="card_companies">Most blocked companies</string>
+    <string name="card_apps">Apps blocked most</string>
+    <string name="card_points">%d / 100</string>
+    <string name="card_footer">Blocked on my phone by NetSentry</string>
+    <string name="card_play">No root, no account. Free on Google Play.</string>
+    <string name="card_include_apps">Include app names</string>
+    <string name="card_include_apps_body">Off by default. The card never shows websites you visited.</string>
+    <string name="card_share">Share card</string>
+    <string name="card_share_failed">Couldn\'t share the card. Try again.</string>
+    <string name="card_share_text">My week with NetSentry, the no-root firewall: %1$s</string>
 </resources>

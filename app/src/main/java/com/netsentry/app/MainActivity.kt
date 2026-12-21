@@ -27,6 +27,8 @@ import com.netsentry.app.design.Motion
 import com.netsentry.app.design.ThemeMode
 import com.netsentry.app.design.NetSentry
 import com.netsentry.app.design.NetSentryTheme
+import com.netsentry.app.design.rememberScheduledDark
+import com.netsentry.app.dashboard.PrivacyCardRequest
 import com.netsentry.app.data.History
 import com.netsentry.app.engine.Notifier
 import com.netsentry.app.premium.Growth
@@ -42,6 +44,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         History.screenStopped()
+        ProtectionWidget.refresh(this) // today's count is fresh when the home screen shows again
         super.onStop()
     }
 
@@ -55,6 +58,7 @@ class MainActivity : ComponentActivity() {
     private fun reviewIfFromDigest(intent: Intent?) {
         if (intent?.getStringExtra(Notifier.EXTRA_FROM) != Notifier.FROM_DIGEST) return
         intent.removeExtra(Notifier.EXTRA_FROM) // once per tap, not again on rotation
+        PrivacyCardRequest.open() // Home offers the shareable weekly card
         window.decorView.postDelayed({ if (!isFinishing) Growth.maybeReview(this) }, DIGEST_REVIEW_DELAY_MS)
     }
 
@@ -78,6 +82,7 @@ class MainActivity : ComponentActivity() {
                 ThemeMode.System -> isSystemInDarkTheme()
                 ThemeMode.Light -> false
                 ThemeMode.Dark -> true
+                ThemeMode.Scheduled -> rememberScheduledDark()
             }
             // Status/nav bar icons follow the in-app theme, not just the system one.
             LaunchedEffect(dark) {

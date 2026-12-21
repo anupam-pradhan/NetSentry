@@ -34,6 +34,22 @@
             </intent-filter>
         </activity>
 
+        <!-- Home-screen widget: protection state, blocked today, on/off. -->
+        <receiver
+            android:name=".ProtectionWidget"
+            android:exported="true"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+        <receiver
+            android:name=".WidgetToggleReceiver"
+            android:exported="false" />
+
         <!-- AdMob app id (sample id in test builds, the real one in releases). Ads show only in some
              countries and never to Pro owners; see feature-premium. -->
         <meta-data

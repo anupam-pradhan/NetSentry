@@ -22,7 +22,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 
 /** User's appearance choice in Settings. */
-enum class ThemeMode { System, Light, Dark }
+enum class ThemeMode { System, Light, Dark, Scheduled }
 
 private val LocalNetSentryColors = staticCompositionLocalOf { LightColors }
 private val LocalReduceMotion = staticCompositionLocalOf { false }

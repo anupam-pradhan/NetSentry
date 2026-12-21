@@ -143,3 +143,21 @@ Settings for everything below: `Features.settings: StateFlow<FeatureSettings>`, 
 
 ## Not possible without root
 None of the above needs root.
+
+## 33 Home-screen widget (Free)
+- `:app` `ProtectionWidget` (classic AppWidgetProvider + RemoteViews; Glance is not a dependency). 2x1 and 2x2 (size map on Android 12+, min height below). State, `History.blockedToday()`, toggle.
+- Toggle goes through the non-exported `WidgetToggleReceiver`; with VPN consent missing or a PIN set (when on) it opens the app instead. No polling: `ProtectionWidget.refresh(ctx)` on `Engine.running` changes and when the app leaves the screen, plus the system's 30-min update.
+
+## 34 New-app "Allow 1 hour" (Free)
+- New-app notification: two rule actions (the one already applied is left out) + "Allow 1 hour" = block rule + `TempAllow.allowApp(uid, 60)`, so the app is tried for an hour, then blocked.
+
+## 35 Weekly privacy card (Free)
+- feature-dashboard `PrivacyCardSheet`: blocked count, tracker calls stopped, top blocked companies, grade, data not spent (blocked × `AVG_BLOCKED_BYTES`); app names only with "Include app names"; never domains. PNG via graphics layer, shared through the `${applicationId}.reports` FileProvider + ACTION_SEND.
+- Entry: Home quick controls "Weekly card"; opening the weekly digest calls `PrivacyCardRequest.open()`.
+
+## 36 Theme schedule (Free)
+- `ThemeMode.Scheduled` + `ThemeSchedule.hours(ctx)` / `set(ctx, DarkHours(start, end))` (core-design), `rememberScheduledDark()`. Settings > Appearance. "Dark at sunset" not built: sunset needs location.
+
+## 37 Game mode (one game Free; several games + auto-end Pro `Feature.GameMulti`)
+- `GameMode.state` (core-rules, checked in `Policy.blocks` after focus): only games + voice picks + dialer/SMS + Google Play services. `GameSession.start(ctx, games, voice, minutes?, mute, autoEnd)` / `end(ctx)` / `resume(ctx)` (core-engine).
+- Ongoing notification channel `game` id 5002 with "End". `mute` holds back `new_apps` and `digest` posts. Auto-end: usage access, 2 min after the game leaves the screen (checked every 15 s); otherwise the timer.

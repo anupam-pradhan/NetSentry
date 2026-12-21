@@ -79,7 +79,6 @@ import com.netsentry.app.data.History
 import androidx.compose.material3.AlertDialog
 import com.netsentry.app.design.Motion
 import com.netsentry.app.design.SectionLabel
-import com.netsentry.app.design.SegmentedControl
 import com.netsentry.app.design.BarSpacer
 import com.netsentry.app.design.Spacing
 import com.netsentry.app.design.StatSquare
@@ -250,19 +249,7 @@ private fun SettingsHome(
         }
 
         Section(stringResource(R.string.settings_appearance)) {
-            SegmentedControl(
-                ThemeMode.entries.map {
-                    stringResource(
-                        when (it) {
-                            ThemeMode.System -> R.string.settings_theme_system
-                            ThemeMode.Light -> R.string.settings_theme_light
-                            ThemeMode.Dark -> R.string.settings_theme_dark
-                        },
-                    )
-                },
-                themeMode.ordinal,
-                { onThemeMode(ThemeMode.entries[it]) },
-            )
+            AppearanceRows(themeMode, onThemeMode)
         }
 
         Section(stringResource(R.string.settings_general)) {

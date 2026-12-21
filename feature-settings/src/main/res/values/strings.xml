@@ -40,6 +40,11 @@
     <string name="settings_theme_system">System</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_scheduled">Timed</string>
+    <string name="settings_theme_schedule_note">Dark between these times, light the rest of the day.</string>
+    <string name="settings_theme_dark_from">Dark from</string>
+    <string name="settings_theme_light_from">Light from</string>
+    <string name="settings_theme_set">Set</string>
 
     <string name="settings_general">General</string>
     <string name="settings_replay_intro">Show the intro again</string>
