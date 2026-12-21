@@ -119,7 +119,7 @@ object Pro {
     fun subscriptionsUrl(sku: String?): String =
         "https://play.google.com/store/account/subscriptions?package=$PACKAGE" + (sku?.let { "&sku=$it" } ?: "")
 
-    private const val PACKAGE = "com.netsentry.app"
+    private const val PACKAGE = "com.netsentryfirewall.app"
     internal const val LAPSED = "plan_lapsed"
     private const val WIN_BACK_SHOWN = "win_back_shown"
     private const val REMOVE_ADS_SHOWN = "remove_ads_shown"

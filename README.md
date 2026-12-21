@@ -28,7 +28,7 @@
 </p>
 
 > **NetSentry is a modified version of [Warden](https://github.com/sammyZi/warden) by sammyZi**, used under the
-> GNU GPL v3. Changes: new name, package (`com.netsentry.app`), colours, icon, wording and Google Play
+> GNU GPL v3. Changes: new name, app ID (`com.netsentryfirewall.app`), colours, icon, wording and Google Play
 > packaging; the GitHub update checker is turned off. NetSentry stays under GPL-3.0 (see [LICENSE](LICENSE)).
 
 ## Features

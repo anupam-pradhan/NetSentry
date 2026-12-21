@@ -27,7 +27,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.netsentry.app"
+        applicationId = "com.netsentryfirewall.app"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.compileSdk.get().toInt()
         versionCode = 5

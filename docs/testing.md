@@ -19,9 +19,9 @@ and rule precedence.
 
 ## Frame timing
 ```bash
-adb shell dumpsys gfxinfo com.netsentry.app reset
+adb shell dumpsys gfxinfo com.netsentryfirewall.app reset
 # use the app for 30 s
-adb shell dumpsys gfxinfo com.netsentry.app
+adb shell dumpsys gfxinfo com.netsentryfirewall.app
 ```
 
 ## Verifying traffic with PCAPdroid or Wireshark

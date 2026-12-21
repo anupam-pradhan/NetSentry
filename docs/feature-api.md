@@ -96,7 +96,7 @@ Settings for everything below: `Features.settings: StateFlow<FeatureSettings>`, 
 - Setting `expertMode`.
 
 ## 20 Store flavors
-- `play` / `github` (dimension `store`), same `com.netsentry.app`. `BuildConfig.STORE`; library side `Store.isPlay`.
+- `play` / `github` (dimension `store`), same applicationId `com.netsentryfirewall.app`. `BuildConfig.STORE`; library side `Store.isPlay`.
 - Play: `Blocklists.catalog` drops every `ListCategory.Ads` list. Build: `bundlePlayRelease`, `assembleGithubRelease`.
 
 ## 21 Prepaid pack (Free; auto-block Pro)

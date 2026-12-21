@@ -209,5 +209,5 @@ private const val PRIVACY = "https://quickmediasolution.pages.dev/products/netse
 private const val TERMS = "https://quickmediasolution.pages.dev/products/netsentry/terms"
 private const val DELETE = "https://quickmediasolution.pages.dev/products/netsentry/delete-data"
 private const val SOURCE = "https://github.com/anupam-pradhan/NetSentry"
-private const val PLAY_URL = "https://play.google.com/store/apps/details?id=com.netsentry.app"
+private const val PLAY_URL = "https://play.google.com/store/apps/details?id=com.netsentryfirewall.app"
 private const val MAX_CRASH = 6000
