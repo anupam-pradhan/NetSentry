@@ -39,10 +39,11 @@ android {
     }
 
     // One APK per CPU type keeps downloads small (the engine's native library is ~20 MB per type),
-    // plus a universal APK for anyone unsure which to pick.
+    // plus a universal APK for anyone unsure which to pick. Off for bundles: Play splits those itself.
+    val bundling = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
     splits {
         abi {
-            isEnable = true
+            isEnable = !bundling
             reset()
             include("arm64-v8a", "armeabi-v7a")
             isUniversalApk = true
