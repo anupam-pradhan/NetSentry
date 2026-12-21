@@ -5,6 +5,8 @@ import android.os.Build
 import com.netsentry.app.data.CrashLog
 import com.netsentry.app.data.History
 import com.netsentry.app.data.UsageStore
+import com.netsentry.app.premium.AdConfig
+import com.netsentry.app.premium.Pro
 import com.netsentry.app.rules.Rules
 import com.netsentry.app.settings.UpdateCheck
 import java.io.File
@@ -20,6 +22,8 @@ class NetSentryApp : Application() {
         History.init(this)
         UsageStore.init(this)
         UpdateCheck.setEnabled(this, false) // Play builds update only through Google Play.
+        // Pro plans and, in some countries, ads. NetSentry's own traffic skips its VPN, so these reach Google directly.
+        Pro.init(this, AdConfig(BuildConfig.ADMOB_BANNER_ID, BuildConfig.ADMOB_REWARDED_ID, BuildConfig.FORCE_COUNTRY))
     }
 
     private fun processName(): String = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {

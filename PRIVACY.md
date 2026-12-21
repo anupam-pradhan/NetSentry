@@ -1,9 +1,13 @@
 # Privacy policy
 
-Last updated: 19 November 2026 · Applies to NetSentry 0.2.1 and later
+Last updated: 21 December 2026 · Applies to NetSentry 0.3.0 and later
 
-NetSentry is a firewall that runs on your phone. It has no account, no analytics, no ads and no servers of its
-own. The developer never receives anything about you or your traffic.
+NetSentry is a firewall that runs on your phone. It has no account, no analytics and no servers of its own.
+The developer never receives anything about you or your traffic. The firewall never sends your traffic
+anywhere, and nothing it sees (connections, domains, history) is ever used for ads.
+
+The Google Play version is paid for with optional plans and, in some countries only, ads. See
+"Plans and ads" below.
 
 ## What stays on your phone
 
@@ -32,7 +36,26 @@ NetSentry's own traffic goes straight to these services, each with its own priva
 | Tor | Only while an app is set to Tor | The Tor network. Relays see encrypted traffic; exits see where it goes, not who you are |
 | Your VPN | Only while an app uses it | The WireGuard server you added, run by you or your provider |
 
+| Google Play Billing | When the Pro screen opens and when you buy or restore a plan | Google sees your Play account, country and purchases, under Google's privacy policy |
+| Google AdMob and its consent form | Only in some countries and only without a plan | Google sees your IP address, device and advertising ID to show and measure ads |
+
 Nothing else is sent anywhere. There is no telemetry and no automatic crash reporting.
+
+## Plans and ads
+
+- **Plans** (lifetime, yearly, monthly) are sold through Google Play Billing. NetSentry only learns from
+  Google Play whether a plan is active and which country your Play account is in; it never sees your
+  payment details.
+- **Ads** are shown only when your Google Play country is one where the app is ad-supported, and never
+  when you have a plan. They are small banners on the main tabs and optional rewarded ads you choose to
+  watch to open a Pro feature for 24 hours. Ads are served by Google AdMob, which may use your advertising
+  ID and IP address. Where the law requires it (for example in the EEA and UK) Google's consent form asks
+  first, and you can change your choice later on the Pro screen → Ad privacy choices. You can also reset
+  or delete your advertising ID in Android settings.
+- Ads and billing use NetSentry's own connection, which skips its VPN. The ad SDK never sees your other
+  apps' traffic, NetSentry's history or your rules.
+- What NetSentry keeps on the phone for this: whether a plan is active, your Play country type, which
+  features you opened with an ad and until when, and today's ad-free-day count.
 
 ## Permissions
 
@@ -46,7 +69,7 @@ Nothing else is sent anywhere. There is no telemetry and no automatic crash repo
 
 ## Children
 
-NetSentry collects no personal data from anyone, children included.
+NetSentry collects no personal data from anyone, children included. NetSentry is not directed at children.
 
 ## Changes and contact
 

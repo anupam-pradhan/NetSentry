@@ -13,7 +13,7 @@
     <string name="onb_local_title">A firewall that lives on *your phone*</string>
     <string name="onb_local_body">NetSentry uses Android\'s VPN slot to see each connection your apps make. It\'s a local VPN: your traffic never goes to a server of ours, because there isn\'t one.</string>
     <string name="onb_private_title">*Nothing* leaves your phone</string>
-    <string name="onb_private_body">No account, no analytics, no cloud. The only downloads are blocklists you choose, and you can switch those off.</string>
+    <string name="onb_private_body">No account, no analytics, no cloud. Your traffic is never sent to us or used for ads. The only downloads are blocklists you choose, and you can switch those off.</string>
     <string name="onb_tls_title">*Where*, never what</string>
     <string name="onb_tls_body">NetSentry reads destinations, like graph.facebook.com. It never decrypts HTTPS, so your messages and passwords stay sealed.</string>
     <string name="onb_vpn_title">Allow the *local VPN*</string>

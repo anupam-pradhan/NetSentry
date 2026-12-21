@@ -82,6 +82,10 @@ import com.netsentry.app.rules.Rules
 import kotlinx.coroutines.delay
 import java.text.DateFormat
 import java.util.Date
+import com.netsentry.app.premium.Feature
+import com.netsentry.app.premium.LockCorner
+import com.netsentry.app.premium.Pro
+import com.netsentry.app.premium.rememberProOpen
 import com.netsentry.app.design.R as DesignR
 
 private enum class Filter(val label: Int, val keep: (NetEvent) -> Boolean) {
@@ -284,9 +288,12 @@ private fun ExportButton(appLabel: (Int) -> String) {
             toast(context, rows)
         }
     }
+    val allowed = rememberProOpen(Feature.Export)
     Box {
         Box(
-            Modifier.size(48.dp).clip(CircleShape).clickable(enabled = !busy, role = Role.Button) { open = true }
+            Modifier.size(48.dp).clip(CircleShape).clickable(enabled = !busy, role = Role.Button) {
+                if (allowed) open = true else Pro.ask(Feature.Export)
+            }
                 .semantics { if (busy) stateDescription = busyText },
             contentAlignment = Alignment.Center,
         ) {
@@ -296,6 +303,7 @@ private fun ExportButton(appLabel: (Int) -> String) {
                 Icon(painterResource(DesignR.drawable.ph_export), stringResource(R.string.log_export), Modifier.size(24.dp), tint = c.text)
             }
         }
+        if (!allowed) LockCorner(Modifier.align(Alignment.BottomEnd))
         DropdownMenu(open, { open = false }, containerColor = c.surface) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.log_export_share), style = NetSentry.type.body) },

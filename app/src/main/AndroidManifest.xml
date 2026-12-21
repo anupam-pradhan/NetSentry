@@ -33,5 +33,11 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
             </intent-filter>
         </activity>
+
+        <!-- AdMob app id (sample id in test builds, the real one in releases). Ads show only in some
+             countries and never to Pro owners; see feature-premium. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
     </application>
 </manifest>

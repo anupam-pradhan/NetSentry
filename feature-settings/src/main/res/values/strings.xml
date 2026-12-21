@@ -50,7 +50,7 @@
     <string name="settings_clear_confirm">Clear</string>
     <string name="settings_cancel">Cancel</string>
     <string name="settings_about">About</string>
-    <string name="settings_promise">No account, no analytics, no ads. Nothing is decrypted or sent to us.</string>
+    <string name="settings_promise">No account, no analytics. Your traffic is never decrypted, sent to us or used for ads. Ads appear only in some countries, never with Pro.</string>
     <string name="settings_privacy">Privacy policy</string>
     <string name="settings_terms">Terms of use</string>
     <string name="settings_credits_title">Open-source credits</string>

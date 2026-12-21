@@ -21,8 +21,8 @@
   <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white">
   <a href="LICENSE"><img alt="license GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-e05d44"></a>
   <img alt="root not needed" src="https://img.shields.io/badge/root-not%20needed-1F6F5B">
-  <img alt="ads none" src="https://img.shields.io/badge/ads-none-1F6F5B">
-  <img alt="trackers none" src="https://img.shields.io/badge/trackers-none-1F6F5B">
+  <img alt="Pro plans" src="https://img.shields.io/badge/Pro-Google%20Play%20plans-1F6F5B">
+  <img alt="traffic never sent" src="https://img.shields.io/badge/your%20traffic-never%20sent-1F6F5B">
   <br>
   <a href="https://github.com/anupam-pradhan/NetSentry/releases"><img alt="downloads" src="https://img.shields.io/github/downloads/anupam-pradhan/NetSentry/total?color=e05d44"></a>
 </p>
@@ -64,7 +64,8 @@
 - **Update alerts**: a daily check for a new release on GitHub (switch it off in Settings).
 
 **Built to be light and private**
-- No account, no analytics, no ads, no cloud. Nothing about your traffic leaves the phone.
+- No account, no analytics, no cloud. Nothing about your traffic leaves the phone, and it is never used for ads.
+- **NetSentry Pro** (Google Play plans) opens lockdown, your own blocklists, Tor and your VPN, the world map, past days and log export. In some countries the Play build shows a small AdMob banner on the main tabs instead, and a Pro feature can be opened for 24 hours with a rewarded ad; a plan removes ads everywhere.
 - Screens pause their work in the background and history is written in batches, to keep battery use low.
 
 ## Screenshots
@@ -103,8 +104,10 @@ flowchart LR
 
 ## Privacy promise
 
-- No account, no analytics, no automatic crash reporting, no ads, no cloud. After a crash, a report stays
+- No account, no analytics, no automatic crash reporting, no cloud. After a crash, a report stays
   on your phone until you choose to copy it.
+- Ads (Google AdMob) appear only in the Play build, only in some countries, and never with a Pro plan.
+  They never see your traffic or connection history. Plans are paid through Google Play Billing.
 - NetSentry's own network calls: a daily update check to GitHub (on by default, can be switched off),
   blocklists you switch on, lookups to the DNS server you pick, and Tor or your WireGuard server only for
   apps you route there.

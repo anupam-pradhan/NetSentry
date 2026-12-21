@@ -74,6 +74,9 @@ import androidx.compose.foundation.layout.Spacer
 import com.netsentry.app.rules.Routing
 import com.netsentry.app.rules.Route
 import com.netsentry.app.rules.summarizeTrackers
+import com.netsentry.app.premium.Feature
+import com.netsentry.app.premium.Pro
+import com.netsentry.app.premium.rememberProOpen
 import com.netsentry.app.design.R as DesignR
 
 /** Home's tools. Each is a box on Home and a screen of its own; new tools add an entry here. */
@@ -265,7 +268,13 @@ internal fun ToolScreen(
                         },
                         Modifier.weight(1f),
                     )
-                    if (days) CalendarButton(active = calendarOpen || day != null) { calendarOpen = !calendarOpen }
+                    if (days) {
+                        // Days before today are Pro (or a 24-hour unlock); today stays free above.
+                        val pastOpen = rememberProOpen(Feature.History)
+                        CalendarButton(active = calendarOpen || day != null, locked = !pastOpen) {
+                            if (pastOpen || calendarOpen) calendarOpen = !calendarOpen else Pro.ask(Feature.History)
+                        }
+                    }
                 }
                 if (days) {
                     val reduceMotion = NetSentry.reduceMotion

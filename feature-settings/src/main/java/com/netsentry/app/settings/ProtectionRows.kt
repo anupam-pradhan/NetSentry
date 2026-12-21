@@ -49,6 +49,10 @@ import com.netsentry.app.design.NetSentryButton
 import com.netsentry.app.design.NetSentrySwitch
 import com.netsentry.app.rules.AppRules
 import com.netsentry.app.rules.Routing
+import com.netsentry.app.premium.Feature
+import com.netsentry.app.premium.Pro
+import com.netsentry.app.premium.ProBadge
+import com.netsentry.app.premium.rememberProOpen
 import com.netsentry.app.design.R as DesignR
 
 /** Lockdown: every app offline unless allowed on its own page. */
@@ -63,15 +67,22 @@ internal fun LockdownRow() {
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         IconBadge(DesignR.drawable.ph_lock_simple, if (on) c.blocked else c.palette[3])
+        // Turning lockdown off is always allowed; turning it on needs Pro or a 24-hour unlock.
+        val allowed = rememberProOpen(Feature.Lockdown)
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.lockdown), style = NetSentry.type.body)
+            if (!allowed && !on) ProBadge()
             Text(
                 if (on) stringResource(R.string.lockdown_on, allowed.size) else stringResource(R.string.lockdown_off),
                 style = NetSentry.type.label,
                 color = if (on) c.blocked else c.muted,
             )
         }
-        NetSentrySwitch(on, AppRules::setLockdown, contentDescription = stringResource(R.string.lockdown))
+        NetSentrySwitch(
+            on,
+            { if (!it || allowed) AppRules.setLockdown(it) else Pro.ask(Feature.Lockdown) },
+            contentDescription = stringResource(R.string.lockdown),
+        )
     }
 }
 

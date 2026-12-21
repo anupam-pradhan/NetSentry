@@ -76,6 +76,10 @@ import com.netsentry.app.design.StatSquare
 import com.netsentry.app.design.Tile
 import com.netsentry.app.design.NetSentry
 import com.netsentry.app.design.tabular
+import com.netsentry.app.premium.Feature
+import com.netsentry.app.premium.LockCorner
+import com.netsentry.app.premium.Pro
+import com.netsentry.app.premium.rememberProOpen
 import com.netsentry.app.design.R as DesignR
 
 @Composable
@@ -363,11 +367,17 @@ private fun LockdownButton(modifier: Modifier = Modifier) {
     val running by Engine.running.collectAsState()
     val context = LocalContext.current
     val shape = RoundedCornerShape(Radii.medium)
+    // Turning lockdown off is always allowed; turning it on needs Pro or a 24-hour unlock.
+    val allowed = rememberProOpen(Feature.Lockdown)
     Box(
         modifier
             .clip(shape)
             .background(if (on) c.blocked.copy(alpha = 0.16f) else c.surface)
             .clickable(role = Role.Switch) {
+                if (!on && !allowed) {
+                    Pro.ask(Feature.Lockdown)
+                    return@clickable
+                }
                 AppRules.setLockdown(!on)
                 // Lockdown only blocks while NetSentry filters traffic, so say so when protection is off.
                 if (!on && !running) {
@@ -383,5 +393,6 @@ private fun LockdownButton(modifier: Modifier = Modifier) {
             Modifier.size(24.dp),
             tint = if (on) c.blocked else c.muted,
         )
+        if (!on && !allowed) LockCorner(Modifier.align(Alignment.TopEnd).padding(Spacing.s))
     }
 }

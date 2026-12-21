@@ -73,6 +73,12 @@ import com.netsentry.app.rules.BlocklistState
 import com.netsentry.app.rules.Blocklists
 import com.netsentry.app.rules.Rules
 import java.text.NumberFormat
+import com.netsentry.app.premium.Feature
+import com.netsentry.app.premium.LockIcon
+import com.netsentry.app.premium.Pro
+import com.netsentry.app.premium.rememberPremiumState
+import com.netsentry.app.premium.rememberProOpen
+import com.netsentry.app.premium.R as ProR
 import com.netsentry.app.design.R as DesignR
 
 /** Settings home plus the "Your rules" page it opens. DNS and retention settings land in Milestone 7. */
@@ -133,6 +139,8 @@ private fun SettingsHome(
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
         ScreenTitle(stringResource(R.string.settings_title_sans), Modifier.padding(top = Spacing.s, bottom = Spacing.m))
+
+        ProEntry()
 
         // Rules overview first: it's what people come here for.
         Tile(Modifier.fillMaxWidth(), onClick = onOpenRules) {
@@ -308,7 +316,15 @@ internal fun AddListButton() {
     val context = LocalContext.current
     val c = NetSentry.colors
     var open by rememberSaveable { mutableStateOf(false) }
-    NetSentryButton(stringResource(R.string.settings_bl_add), { open = true }, Modifier.fillMaxWidth(), kind = ButtonKind.Tonal)
+    // Lists already added keep working; only adding a new one needs Pro (or a 24-hour unlock).
+    val allowed = rememberProOpen(Feature.CustomLists)
+    NetSentryButton(
+        stringResource(R.string.settings_bl_add),
+        { if (allowed) open = true else Pro.ask(Feature.CustomLists) },
+        Modifier.fillMaxWidth(),
+        kind = ButtonKind.Tonal,
+        icon = if (allowed) null else LockIcon,
+    )
     if (!open) return
     var name by rememberSaveable { mutableStateOf("") }
     var url by rememberSaveable { mutableStateOf("https://") }
@@ -395,3 +411,25 @@ private fun openPage(context: Context, url: String) {
 private const val PRIVACY_URL = "https://github.com/anupam-pradhan/NetSentry/blob/main/PRIVACY.md"
 private const val SOURCE_URL = "https://github.com/anupam-pradhan/NetSentry"
 private const val TERMS_URL = "https://github.com/anupam-pradhan/NetSentry/blob/main/TERMS.md"
+
+/** NetSentry Pro at the top of Settings: opens the plans screen. */
+@Composable
+private fun ProEntry() {
+    val c = NetSentry.colors
+    val state = rememberPremiumState()
+    Tile(Modifier.fillMaxWidth(), onClick = Pro::openPlans) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            IconBadge(if (state.pro) DesignR.drawable.ph_check else LockIcon, c.accentInk)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(ProR.string.pro_settings_entry), style = NetSentry.type.title)
+                val note = when {
+                    state.pro -> ProR.string.pro_settings_entry_pro
+                    state.showAds -> ProR.string.pro_settings_entry_ads
+                    else -> ProR.string.pro_settings_entry_other
+                }
+                Text(stringResource(note), style = NetSentry.type.label, color = c.muted)
+            }
+            Icon(painterResource(DesignR.drawable.ph_caret_right), null, Modifier.size(18.dp), tint = c.muted)
+        }
+    }
+}

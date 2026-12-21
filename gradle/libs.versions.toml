@@ -21,6 +21,10 @@ tor-android = "0.4.9.17"
 # QR scan for WireGuard configs: camera preview (AndroidX) and decoding (ZXing), both Apache-2.0.
 camerax = "1.7.0"
 zxing = "3.5.4"
+# Pro plans and ads in some countries (owner, 2026-12): Google Play Billing, AdMob and its consent form.
+billing = "8.0.0"
+play-services-ads = "24.4.0"
+ump = "3.2.0"
 # detekt 2.x is still alpha (Oct 2026); 1.23.8 runs with its own embedded Kotlin.
 detekt = "1.23.8"
 
@@ -43,6 +47,9 @@ camerax-view = { module = "androidx.camera:camera-view", version.ref = "camerax"
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 tor-android = { module = "info.guardianproject:tor-android", version.ref = "tor-android" }
 haze-blur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "haze" }
+billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "billing" }
+play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "play-services-ads" }
+ump = { module = "com.google.android.ump:user-messaging-platform", version.ref = "ump" }
 detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
 
 [plugins]

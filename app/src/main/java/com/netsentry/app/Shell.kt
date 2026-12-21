@@ -102,6 +102,12 @@ import com.netsentry.app.settings.SettingsScreen
 import com.netsentry.app.settings.VpnScreen
 import com.netsentry.app.settings.BlocklistsScreen
 import com.netsentry.app.map.ipCountry
+import com.netsentry.app.premium.Feature
+import com.netsentry.app.premium.LockedScreen
+import com.netsentry.app.premium.MapLockedBody
+import com.netsentry.app.premium.ProBanner
+import com.netsentry.app.premium.ProOverlays
+import com.netsentry.app.premium.rememberProOpen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.delay
@@ -208,13 +214,17 @@ internal fun Shell(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onRep
                             mapFromApp = true
                             tab = Tab.Map
                         })
-                        Tab.Map -> MapScreen(
-                            apps::label,
-                            apps::icon,
-                            onOpenApp = openFrom,
-                            focusApp = mapFocus,
-                            onFocusApplied = { mapFocus = null },
-                        )
+                        Tab.Map -> if (rememberProOpen(Feature.Map)) {
+                            MapScreen(
+                                apps::label,
+                                apps::icon,
+                                onOpenApp = openFrom,
+                                focusApp = mapFocus,
+                                onFocusApplied = { mapFocus = null },
+                            )
+                        } else {
+                            LockedScreen(Feature.Map, MapLockedBody)
+                        }
                         Tab.Log -> LogScreen(events, running, apps::label, apps::icon)
                         Tab.Settings -> SettingsScreen(
                             version = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty(),
@@ -228,16 +238,18 @@ internal fun Shell(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onRep
                 }
             }
         }
-        BottomBar(
-            tab,
-            haze,
-            Modifier.align(Alignment.BottomCenter).onSizeChanged { barHeight = with(density) { it.height.toDp() } },
-        ) {
-            if (it == Tab.Apps && tab == Tab.Apps) openApp = null // re-tap the tab to get back to the list
-            returnTo = null
-            mapFromApp = false
-            tab = it
+        // The ad banner (ad countries only, main tabs only) sits just above the tab bar; both count as the bar's inset.
+        Column(Modifier.align(Alignment.BottomCenter).onSizeChanged { barHeight = with(density) { it.height.toDp() } }) {
+            ProBanner(Modifier.padding(horizontal = Spacing.l))
+            BottomBar(tab, haze, Modifier) {
+                if (it == Tab.Apps && tab == Tab.Apps) openApp = null // re-tap the tab to get back to the list
+                returnTo = null
+                mapFromApp = false
+                tab = it
+            }
         }
+        // Unlock dialog, Pro screen and the ad consent form; the shell only shows after onboarding.
+        ProOverlays()
     }
 }
 

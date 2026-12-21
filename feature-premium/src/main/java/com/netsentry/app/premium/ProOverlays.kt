@@ -1,0 +1,65 @@
+/* NetSentry (2026) - Anupam Pradhan. Part of NetSentry, a modified version of Warden by sammyZi. Licensed under the GNU GPL v3. */
+
+package com.netsentry.app.premium
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import com.netsentry.app.design.NetSentry
+
+/**
+ * Put once at the end of the main shell (never on onboarding): asks Google's consent form when ads
+ * apply, then shows the unlock dialog and the Pro screen whenever a screen asks for them.
+ */
+@Composable
+fun ProOverlays() {
+    if (!Pro.ready) return
+    val context = LocalContext.current
+    val state by Pro.store.flow.collectAsState()
+    val asking by Pro.prompt.collectAsState()
+    val plans by Pro.plansOpen.collectAsState()
+
+    LaunchedEffect(Unit) { Pro.billing.refresh() }
+    // The Play country may arrive after the first launch, so start ads whenever they begin to apply.
+    LaunchedEffect(state.showAds) {
+        if (state.showAds) context.findActivity()?.let(Pro.ads::prepare)
+    }
+
+    asking?.let { feature ->
+        UnlockDialog(feature, onDismiss = Pro::dismissPrompt, onShowPlans = Pro::openPlans)
+    }
+    if (plans) {
+        // Takes every touch, so nothing on the tab underneath reacts.
+        val swallow = remember { MutableInteractionSource() }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(NetSentry.colors.background)
+                .clickable(interactionSource = swallow, indication = null) {}
+                .statusBarsPadding(),
+        ) {
+            ProScreen(onBack = Pro::closePlans)
+        }
+    }
+}
+
+/** The banner for the main tabs: only in ad countries, without a plan or a day pass, and not over the Pro screen. */
+@Composable
+fun ProBanner(modifier: Modifier = Modifier) {
+    if (!Pro.ready) return
+    val state by Pro.store.flow.collectAsState()
+    val adsReady by Pro.ads.ready.collectAsState()
+    val plans by Pro.plansOpen.collectAsState()
+    val now = rememberMinute()
+    if (adsReady && !plans && state.bannerOn(now)) AdBanner(Pro.config.bannerId, modifier)
+}

@@ -26,6 +26,10 @@ import com.netsentry.app.engine.Engine
 import com.netsentry.app.engine.TorState
 import com.netsentry.app.rules.Route
 import com.netsentry.app.rules.Routing
+import com.netsentry.app.premium.Feature
+import com.netsentry.app.premium.Pro
+import com.netsentry.app.premium.ProBadge
+import com.netsentry.app.premium.rememberProOpen
 import com.netsentry.app.design.R as DesignR
 
 /** Where this app's traffic goes: direct, through Tor (built in), or through the user's WireGuard server. */
@@ -44,11 +48,23 @@ internal fun RouteRow(uid: Int, name: String) {
             tint = if (route == Route.Direct) c.text else c.accentInk,
         )
         Text(stringResource(R.string.route_title), Modifier.weight(1f).padding(start = Spacing.m), style = NetSentry.type.body)
+        // Tor and Your VPN are Pro (or a 24-hour unlock). An app already on one keeps it until moved back to Direct.
+        val torOpen = rememberProOpen(Feature.Tor)
+        val vpnOpen = rememberProOpen(Feature.VpnRouting)
+        if (route == Route.Direct && !(torOpen && vpnOpen)) ProBadge()
     }
     SegmentedControl(
         listOf(stringResource(R.string.route_direct), stringResource(R.string.route_tor), stringResource(R.string.route_vpn)),
         route.ordinal,
-        { Routing.set(uid, Route.entries[it]) },
+        { picked ->
+            val target = Route.entries[picked]
+            val feature = when (target) {
+                Route.Tor -> Feature.Tor
+                Route.Vpn -> Feature.VpnRouting
+                Route.Direct -> null
+            }
+            if (feature == null || target == route || Pro.isOpen(feature)) Routing.set(uid, target) else Pro.ask(feature)
+        },
     )
     when (route) {
         Route.Direct -> if (Routing.vpnForAll.collectAsState().value && wireGuard != null) {

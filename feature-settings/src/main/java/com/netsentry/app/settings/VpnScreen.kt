@@ -59,6 +59,10 @@ import com.netsentry.app.rules.Route
 import com.netsentry.app.rules.Routing
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.netsentry.app.premium.Feature
+import com.netsentry.app.premium.LockIcon
+import com.netsentry.app.premium.Pro
+import com.netsentry.app.premium.rememberProOpen
 import com.netsentry.app.design.R as DesignR
 
 /**
@@ -118,7 +122,16 @@ fun VpnScreen(
                     uids.isEmpty() -> Text(stringResource(R.string.vpn_apps_none), style = NetSentry.type.body, color = c.muted)
                     else -> AppStack(uids, appIcon) { picking = route }
                 }
-                NetSentryButton(stringResource(R.string.vpn_add_apps), { picking = route }, Modifier.fillMaxWidth(), kind = ButtonKind.Tonal)
+                // Apps already on a route stay there (and can be taken off); adding apps needs Pro or a 24-hour unlock.
+                val feature = proFeature(route)
+                val allowed = rememberProOpen(feature)
+                NetSentryButton(
+                    stringResource(R.string.vpn_add_apps),
+                    { if (allowed) picking = route else Pro.ask(feature) },
+                    Modifier.fillMaxWidth(),
+                    kind = ButtonKind.Tonal,
+                    icon = if (allowed) null else LockIcon,
+                )
             }
         }
 
@@ -179,7 +192,12 @@ private fun StatusCard(countryOf: suspend (ip: String) -> String?) {
             HorizontalDivider(color = c.outline)
             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.wg_all), Modifier.weight(1f), style = NetSentry.type.body)
-                NetSentrySwitch(all, Routing::setVpnForAll, contentDescription = stringResource(R.string.wg_all))
+                val allowed = rememberProOpen(Feature.VpnRouting)
+                NetSentrySwitch(
+                    all,
+                    { if (!it || allowed) Routing.setVpnForAll(it) else Pro.ask(Feature.VpnRouting) },
+                    contentDescription = stringResource(R.string.wg_all),
+                )
             }
         }
     }
@@ -284,7 +302,10 @@ private fun AppPicker(route: Route, apps: List<Int>, appLabel: (Int) -> String, 
                     }
                     NetSentrySwitch(
                         on,
-                        { Routing.set(uid, if (it) route else Route.Direct) },
+                        {
+                            val feature = proFeature(route)
+                            if (!it || Pro.isOpen(feature)) Routing.set(uid, if (it) route else Route.Direct) else Pro.ask(feature)
+                        },
                         contentDescription = appLabel(uid),
                     )
                 }
@@ -308,3 +329,6 @@ private fun internetApps(pm: PackageManager): List<Int> =
         }
         .map { it.uid }
         .distinct()
+
+/** The Pro feature behind a detour: built-in Tor, or the user's own VPN server. */
+internal fun proFeature(route: Route): Feature = if (route == Route.Tor) Feature.Tor else Feature.VpnRouting

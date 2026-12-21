@@ -5,6 +5,19 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Ads: Google's public sample ad ids, used until the real ones are passed in as ADMOB_APP_ID,
+// ADMOB_BANNER_ID and ADMOB_REWARDED_ID. A release build refuses the sample ids (see the end of this file).
+val sampleAdsAppId = "ca-app-pub-3940256099942544~3347511713"
+val sampleBannerId = "ca-app-pub-3940256099942544/6300978111"
+val sampleRewardedId = "ca-app-pub-3940256099942544/5224354917"
+fun envOr(name: String, fallback: String): String =
+    providers.environmentVariable(name).orNull?.takeIf { it.isNotBlank() } ?: fallback
+val admobAppId = envOr("ADMOB_APP_ID", sampleAdsAppId)
+val admobBannerId = envOr("ADMOB_BANNER_ID", sampleBannerId)
+val admobRewardedId = envOr("ADMOB_REWARDED_ID", sampleRewardedId)
+// Test builds can pretend to be in a country (FORCE_COUNTRY=IN), because an emulator has no Play Store.
+val forcedCountry = envOr("FORCE_COUNTRY", "").trim()
+
 android {
     namespace = "com.netsentry.app"
     compileSdk {
@@ -17,6 +30,10 @@ android {
         targetSdk = libs.versions.compileSdk.get().toInt()
         versionCode = 5
         versionName = "0.3.0"
+        manifestPlaceholders["admobAppId"] = admobAppId
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
+        buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewardedId\"")
+        buildConfigField("String", "FORCE_COUNTRY", "\"$forcedCountry\"")
     }
 
     // One APK per CPU type keeps downloads small (the engine's native library is ~20 MB per type),
@@ -58,6 +75,7 @@ android {
     }
 
     buildFeatures.compose = true
+    buildFeatures.buildConfig = true
 }
 
 dependencies {
@@ -70,8 +88,19 @@ dependencies {
     implementation(project(":feature-map"))
     implementation(project(":feature-logs"))
     implementation(project(":feature-settings"))
+    implementation(project(":feature-premium"))
     implementation(libs.activity.compose)
     implementation(libs.haze)
     implementation(libs.haze.blur)
     debugImplementation(libs.compose.ui.tooling)
+}
+
+// A release must never ship Google's sample ad ids or a forced country. Read from the requested task
+// names (not the task graph) so it works with the configuration cache.
+val releaseRequested = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+val sampleAds = admobAppId == sampleAdsAppId || admobBannerId == sampleBannerId || admobRewardedId == sampleRewardedId
+if (releaseRequested && (sampleAds || forcedCountry.isNotEmpty()) && !project.hasProperty("allowTestAds")) {
+    throw GradleException(
+        "Release build needs ADMOB_APP_ID, ADMOB_BANNER_ID and ADMOB_REWARDED_ID, and no FORCE_COUNTRY (or -PallowTestAds for a trial build).",
+    )
 }

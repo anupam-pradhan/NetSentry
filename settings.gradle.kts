@@ -27,4 +27,5 @@ include(
     ":feature-map",
     ":feature-logs",
     ":feature-settings",
+    ":feature-premium",
 )

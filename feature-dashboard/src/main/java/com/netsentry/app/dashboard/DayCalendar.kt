@@ -56,23 +56,28 @@ import java.time.temporal.WeekFields
 import java.util.Locale
 import kotlin.math.sqrt
 import java.time.format.TextStyle as DateStyle
+import com.netsentry.app.premium.LockCorner
 import com.netsentry.app.design.R as DesignR
 
 /** Round calendar button beside the range control: lime while a day is shown or the calendar is open. */
 @Composable
-internal fun CalendarButton(active: Boolean, onClick: () -> Unit) {
+internal fun CalendarButton(active: Boolean, locked: Boolean = false, onClick: () -> Unit) {
     val c = NetSentry.colors
     val description = stringResource(R.string.data_pick_day)
-    Box(
-        Modifier
-            .size(48.dp)
-            .clip(CircleShape)
-            .background(if (active) c.primary else c.surfaceVariant)
-            .clickable(onClick = onClick)
-            .semantics { contentDescription = description },
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(painterResource(DesignR.drawable.ph_calendar_blank), null, Modifier.size(20.dp), tint = if (active) c.onPrimary else c.text)
+    Box {
+        Box(
+            Modifier
+                .size(48.dp)
+                .clip(CircleShape)
+                .background(if (active) c.primary else c.surfaceVariant)
+                .clickable(onClick = onClick)
+                .semantics { contentDescription = description },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(painterResource(DesignR.drawable.ph_calendar_blank), null, Modifier.size(20.dp), tint = if (active) c.onPrimary else c.text)
+        }
+        // Past days are a Pro feature: a small lock in the corner while it is closed.
+        if (locked) LockCorner(Modifier.align(Alignment.BottomEnd))
     }
 }
 
