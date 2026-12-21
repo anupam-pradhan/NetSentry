@@ -6,4 +6,15 @@
     <string name="state_retry">Try again</string>
     <string name="state_loading">Loading</string>
     <string name="nav_back">Back</string>
+    <string name="kit_done">Done</string>
+    <string name="kit_save">Save</string>
+    <string name="kit_cancel">Cancel</string>
+    <string name="kit_search_apps">Search apps</string>
+    <string name="kit_no_apps">No apps match.</string>
+    <string name="kit_every_day">Every day</string>
+    <string name="kit_from">From %1$s</string>
+    <string name="kit_to">To %1$s</string>
+    <string name="kit_overnight">Runs overnight, into the next day.</string>
+    <string name="kit_minutes">%1$d min</string>
+    <string name="kit_hours_minutes">%1$d h %2$d min</string>
 </resources>

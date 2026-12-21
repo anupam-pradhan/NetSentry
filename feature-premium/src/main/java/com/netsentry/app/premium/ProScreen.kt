@@ -53,6 +53,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
+import com.netsentry.app.design.rememberHaptics
 import com.netsentry.app.design.ButtonKind
 import com.netsentry.app.design.NetSentry
 import com.netsentry.app.design.NetSentryButton
@@ -65,7 +69,10 @@ import java.util.Calendar
 import kotlinx.coroutines.launch
 import com.netsentry.app.design.R as DesignR
 
-/** NetSentry Pro: what it opens, the plans with Google Play's own prices, the ad-free day, restore. */
+/**
+ * NetSentry Pro: what it opens, the plans with Google Play's own prices (Yearly first), trial and
+ * renewal terms in plain words, the ad-free day, restore. The close button stays pinned on top.
+ */
 @Composable
 internal fun ProScreen(onBack: () -> Unit) {
     val back = PredictiveBack(onBack = onBack)
@@ -84,46 +91,59 @@ internal fun ProScreen(onBack: () -> Unit) {
         }
     }
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .backPreview(back)
-            .verticalScroll(rememberScrollState())
-            .contentWidth()
-            .padding(horizontal = Spacing.xl)
-            .navigationBarsPadding(),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s),
-    ) {
-        BackBar(stringResource(R.string.pro_back), onBack)
-        val intro = when {
-            state.pro -> R.string.pro_active
-            state.adRegion -> R.string.pro_ad_region
-            else -> R.string.pro_other
-        }
-        ProHero(stringResource(intro))
+    Column(Modifier.fillMaxSize().backPreview(back).navigationBarsPadding()) {
+        // Pinned, so closing never needs a scroll.
+        BackBar(stringResource(R.string.pro_back), onBack, Modifier.contentWidth().padding(horizontal = Spacing.xl))
+        Column(
+            Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .contentWidth()
+                .padding(horizontal = Spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        ) {
+            val intro = when {
+                state.pro -> R.string.pro_active
+                state.adRegion -> R.string.pro_ad_region
+                else -> R.string.pro_other
+            }
+            ProHero(stringResource(intro))
 
-        if (!state.pro) {
-            SectionLabel(stringResource(R.string.pro_plans), Modifier.padding(top = Spacing.l))
-            Plans(billing, activity)
-            if (state.showAds) DayPass(state, activity)
-        }
+            if (!state.pro) {
+                SectionLabel(stringResource(R.string.pro_plans), Modifier.padding(top = Spacing.l))
+                Plans(billing, activity)
+                if (state.showAds) DayPass(state, activity)
+            }
 
-        SectionLabel(stringResource(R.string.pro_features), Modifier.padding(top = Spacing.l))
-        Features(state)
+            SectionLabel(stringResource(R.string.pro_features), Modifier.padding(top = Spacing.l))
+            Features(state)
 
-        Tile(Modifier.fillMaxWidth().padding(top = Spacing.l)) {
-            NetSentryButton(stringResource(R.string.pro_restore), { Pro.billing.restore() }, Modifier.fillMaxWidth(), kind = ButtonKind.Tonal)
-            if (privacyChoices && activity != null) {
+            Tile(Modifier.fillMaxWidth().padding(top = Spacing.l)) {
+                NetSentryButton(stringResource(R.string.pro_restore), { Pro.billing.restore() }, Modifier.fillMaxWidth(), kind = ButtonKind.Tonal)
                 NetSentryButton(
-                    stringResource(R.string.ads_privacy_choices),
-                    { Pro.ads.showPrivacyChoices(activity) },
+                    stringResource(R.string.pro_manage),
+                    { openUrl(context, Pro.subscriptionsUrl(null)) },
                     Modifier.fillMaxWidth(),
                     kind = ButtonKind.Text,
                 )
+                if (privacyChoices && activity != null) {
+                    NetSentryButton(
+                        stringResource(R.string.ads_privacy_choices),
+                        { Pro.ads.showPrivacyChoices(activity) },
+                        Modifier.fillMaxWidth(),
+                        kind = ButtonKind.Text,
+                    )
+                }
             }
+            Text(stringResource(R.string.pro_payment_note), style = NetSentry.type.label, color = c.muted)
+            Spacer(Modifier.padding(bottom = Spacing.xxl))
         }
-        Text(stringResource(R.string.pro_payment_note), style = NetSentry.type.label, color = c.muted)
-        Spacer(Modifier.padding(bottom = Spacing.xxl))
+    }
+}
+
+internal fun openUrl(context: android.content.Context, url: String) {
+    runCatching {
+        context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 }
 
@@ -152,12 +172,37 @@ private fun ProHero(intro: String) {
 @Composable
 private fun Plans(billing: Billing.State, activity: Activity?) {
     val c = NetSentry.colors
+    val context = LocalContext.current
     when {
-        billing.plans.isNotEmpty() -> billing.plans.forEach { plan ->
-            PlanRow(plan, best = plan.id == Billing.YEARLY) { activity?.let { Pro.billing.buy(it, plan) } }
+        billing.plans.isNotEmpty() -> {
+            // Yearly is chosen to start with (it leads the list); nothing is bought until the button.
+            var chosen by remember { mutableStateOf<String?>(null) }
+            val plan = billing.plans.firstOrNull { it.id == chosen }
+                ?: billing.plans.firstOrNull { it.id == Billing.YEARLY } ?: billing.plans.first()
+            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                billing.plans.forEach { p ->
+                    PlanRow(p, selected = p.id == plan.id, best = p.id == Billing.YEARLY) { chosen = p.id }
+                }
+            }
+            val cta = when {
+                plan.trialDays != null -> stringResource(R.string.plan_cta_trial, plan.trialDays)
+                plan.subscription -> stringResource(R.string.plan_cta_subscribe)
+                else -> stringResource(R.string.plan_cta_once)
+            }
+            NetSentryButton(cta, { activity?.let { Pro.billing.buy(it, plan) } }, Modifier.fillMaxWidth().padding(top = Spacing.s), enabled = activity != null)
+            Terms(plan)
+            if (plan.subscription) {
+                NetSentryButton(
+                    stringResource(R.string.pro_how_cancel),
+                    { openUrl(context, Pro.subscriptionsUrl(plan.id)) },
+                    Modifier.fillMaxWidth(),
+                    kind = ButtonKind.Text,
+                )
+            }
         }
         billing.loaded -> Tile(Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.pro_unavailable), style = NetSentry.type.body, color = c.muted)
+            NetSentryButton(stringResource(R.string.pro_retry), { Pro.billing.refresh() }, kind = ButtonKind.Tonal)
         }
         else -> Column(
             Modifier.semantics(mergeDescendants = true) {},
@@ -170,31 +215,58 @@ private fun Plans(billing: Billing.State, activity: Activity?) {
     }
 }
 
+/** What happens after tapping: trial length, the price after it, renewal, and how to cancel. */
 @Composable
-private fun PlanRow(plan: Billing.Plan, best: Boolean, onBuy: () -> Unit) {
+private fun Terms(plan: Billing.Plan) {
+    val c = NetSentry.colors
+    val period = stringResource(if (plan.id == Billing.YEARLY) R.string.plan_per_year else R.string.plan_per_month)
+    val text = when {
+        !plan.subscription -> stringResource(R.string.plan_terms_once)
+        plan.trialDays != null -> stringResource(R.string.plan_terms_trial, plan.trialDays, plan.price, period)
+        else -> stringResource(R.string.plan_terms_sub, plan.price, period)
+    }
+    Text(text, style = NetSentry.type.label, color = c.muted)
+}
+
+@Composable
+private fun PlanRow(plan: Billing.Plan, selected: Boolean, best: Boolean, onSelect: () -> Unit) {
     val c = NetSentry.colors
     val shape = RoundedCornerShape(Radii.medium)
-    Tile(
+    val haptics = rememberHaptics()
+    Row(
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .border(if (best) 2.dp else 1.dp, if (best) c.accentInk else c.outline, shape),
-        onClick = onBuy,
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                if (best) {
-                    Text(
-                        stringResource(R.string.plan_best).uppercase(),
-                        Modifier.background(c.primary, RoundedCornerShape(Radii.small)).padding(horizontal = Spacing.s, vertical = 2.dp),
-                        style = NetSentry.type.caption,
-                        color = c.onPrimary,
-                    )
-                }
-                Text(stringResource(plan.nameRes), style = NetSentry.type.title)
-                Text(stringResource(plan.noteRes), style = NetSentry.type.label, color = c.muted)
+            .background(c.surface)
+            .border(if (selected) 2.dp else 1.dp, if (selected) c.accentInk else c.outline, shape)
+            .selectable(selected, role = Role.RadioButton) {
+                if (!selected) haptics.tick()
+                onSelect()
             }
-            Text(plan.price, style = NetSentry.type.headline.copy(fontFamily = Grotesk).tabular(), color = c.accentInk)
+            .heightIn(min = 72.dp)
+            .padding(Spacing.l),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (best) {
+                Text(
+                    stringResource(R.string.plan_best).uppercase(),
+                    Modifier.background(c.primary, RoundedCornerShape(Radii.small)).padding(horizontal = Spacing.s, vertical = 2.dp),
+                    style = NetSentry.type.caption,
+                    color = c.onPrimary,
+                )
+            }
+            Text(stringResource(plan.nameRes), style = NetSentry.type.title)
+            val note = plan.trialDays?.let { stringResource(R.string.plan_trial_days, it) } ?: stringResource(plan.noteRes)
+            Text(note, style = NetSentry.type.label, color = if (plan.trialDays != null) c.accentInk else c.muted)
+        }
+        Column(horizontalAlignment = Alignment.End) {
+            // The full price is the big number; the monthly share is only a small helper.
+            Text(plan.price, style = NetSentry.type.headline.copy(fontFamily = Grotesk).tabular(), color = c.text)
+            plan.perMonth?.let {
+                Text(stringResource(R.string.plan_per_month_share, it), style = NetSentry.type.label.tabular(), color = c.muted)
+            }
         }
     }
 }

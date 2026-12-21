@@ -28,6 +28,7 @@ fun ProOverlays() {
     val state by Pro.store.flow.collectAsState()
     val asking by Pro.prompt.collectAsState()
     val plans by Pro.plansOpen.collectAsState()
+    val offer by Pro.offer.collectAsState()
 
     LaunchedEffect(Unit) { Pro.billing.refresh() }
     // The Play country may arrive after the first launch, so start ads whenever they begin to apply.
@@ -35,6 +36,8 @@ fun ProOverlays() {
         if (state.showAds) context.findActivity()?.let(Pro.ads::prepare)
     }
 
+    val kind = offer
+    if (kind != null && !plans) SoftOffer(kind, onPlans = { Pro.dismissOffer(); Pro.openPlans() }, onDismiss = Pro::dismissOffer)
     asking?.let { feature ->
         UnlockDialog(feature, onDismiss = Pro::dismissPrompt, onShowPlans = Pro::openPlans)
     }

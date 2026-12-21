@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Posts the "free trial ends in 2 days" reminder (only with notifications allowed). -->
+        <receiver
+            android:name="com.netsentry.app.premium.TrialReminderReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

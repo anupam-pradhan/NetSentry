@@ -15,6 +15,7 @@ android {
 dependencies {
     implementation(project(":core-design"))
     implementation(project(":feature-premium"))
+    implementation(project(":feature-apps"))
     implementation(project(":core-rules"))
     implementation(project(":core-data"))
     implementation(libs.activity.compose)

@@ -41,10 +41,16 @@ class Billing(context: Context, private val store: PremiumStore, private val for
         val price: String,
         internal val details: ProductDetails,
         internal val offerToken: String?,
+        /** Free-trial length from the Play offer, or null when this offer has none. */
+        val trialDays: Int? = null,
+        /** For the yearly plan: the regular price split over 12 months, in the same currency. */
+        val perMonth: String? = null,
+        val subscription: Boolean = false,
     )
 
     data class State(val plans: List<Plan> = emptyList(), val loaded: Boolean = false, @StringRes val message: Int? = null)
 
+    private val appContext = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
     private val current = MutableStateFlow(State())
     private val client: BillingClient = BillingClient.newBuilder(context.applicationContext)
@@ -120,13 +126,13 @@ class Billing(context: Context, private val store: PremiumStore, private val for
 
     private fun applyCountry(country: String) {
         val adRegion = AdCountries.isAdCountry(country)
-        main.post { store.update { it.copy(adRegion = adRegion) } }
+        main.post { store.update { it.copy(adRegion = adRegion, countryKnown = true) } }
     }
 
     private fun loadPlans() {
         query(ProductType.INAPP, listOf(LIFETIME)) { once ->
             query(ProductType.SUBS, listOf(YEARLY, MONTHLY)) { subs ->
-                val plans = (once + subs).mapNotNull(::toPlan).sortedBy { PLAN_ORDER.indexOf(it.id) }
+                val plans = (once + subs).mapNotNull(::toPlan).sortedBy { SHOW_ORDER.indexOf(it.id) }
                 current.update { it.copy(plans = plans, loaded = true) }
             }
         }
@@ -147,10 +153,16 @@ class Billing(context: Context, private val store: PremiumStore, private val for
             val price = details.oneTimePurchaseOfferDetails?.formattedPrice ?: return null
             return Plan(details.productId, name, note, price, details, offerToken = null)
         }
-        val offer = details.subscriptionOfferDetails?.firstOrNull() ?: return null
+        val offers = details.subscriptionOfferDetails.orEmpty()
+        // Prefer the offer with a free trial (Play only returns offers this account may use).
+        val offer = offers.firstOrNull { o -> o.pricingPhases.pricingPhaseList.any { it.priceAmountMicros == 0L } }
+            ?: offers.firstOrNull() ?: return null
+        val phases = offer.pricingPhases.pricingPhaseList
         // The last phase is the regular price; earlier phases are trials or intro prices.
-        val price = offer.pricingPhases.pricingPhaseList.lastOrNull()?.formattedPrice ?: return null
-        return Plan(details.productId, name, note, price, details, offer.offerToken)
+        val regular = phases.lastOrNull() ?: return null
+        val trial = phases.firstOrNull { it.priceAmountMicros == 0L }?.billingPeriod?.let(::periodDays)?.takeIf { it > 0 }
+        val perMonth = if (details.productId == YEARLY) monthlyShare(regular.priceAmountMicros, regular.priceCurrencyCode) else null
+        return Plan(details.productId, name, note, regular.formattedPrice, details, offer.offerToken, trial, perMonth, subscription = true)
     }
 
     private fun loadOwned() {
@@ -180,13 +192,26 @@ class Billing(context: Context, private val store: PremiumStore, private val for
         }
         val pending = purchases.any { it.purchaseState == Purchase.PurchaseState.PENDING }
         val owned = mine.isNotEmpty()
+        if (!complete) noteTrials(mine)
         if (!owned && !complete) {
             if (pending) say(R.string.billing_pending)
             return
         }
         main.post {
+            // A plan that was active and is gone now (ended or refunded): offer a way back once.
+            if (complete && store.value.pro && !owned) Growth.setFlag(Pro.LAPSED, true)
+            if (owned) Growth.setFlag(Pro.LAPSED, false)
             store.update { it.copy(pro = owned) }
             if (owned && !complete) say(R.string.billing_thanks)
+        }
+    }
+
+    /** A new subscription with a free trial: remember when the trial ends, for the reminder 2 days before. */
+    private fun noteTrials(bought: List<Purchase>) {
+        bought.forEach { purchase ->
+            val plan = current.value.plans.firstOrNull { it.id in purchase.products } ?: return@forEach
+            val days = plan.trialDays ?: return@forEach
+            main.post { Notifications.trialStarted(appContext, purchase.purchaseTime + days * DAY_MS, plan.id) }
         }
     }
 
@@ -206,6 +231,9 @@ class Billing(context: Context, private val store: PremiumStore, private val for
         const val MONTHLY = "netsentry_pro_monthly"
         val PLAN_ORDER = listOf(LIFETIME, YEARLY, MONTHLY)
 
+        /** On the plans screen Yearly leads, then Monthly, then the one-time Lifetime. */
+        private val SHOW_ORDER = listOf(YEARLY, MONTHLY, LIFETIME)
+
         private val PLAN_TEXT = mapOf(
             LIFETIME to (R.string.plan_lifetime to R.string.plan_lifetime_note),
             YEARLY to (R.string.plan_yearly to R.string.plan_yearly_note),
@@ -213,3 +241,23 @@ class Billing(context: Context, private val store: PremiumStore, private val for
         )
     }
 }
+
+/** Days in an ISO-8601 billing period such as P7D, P1W, P2W or P1M (a month counts as 30 days). */
+internal fun periodDays(iso: String): Int {
+    val m = Regex("""P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)W)?(?:(\d+)D)?""").matchEntire(iso.trim()) ?: return 0
+    fun n(i: Int) = m.groupValues[i].toIntOrNull() ?: 0
+    return n(1) * DAYS_YEAR + n(2) * DAYS_MONTH + n(3) * DAYS_WEEK + n(4)
+}
+
+/** A yearly price shown per month, e.g. "≈ €2.50". Null when the currency is unknown. */
+internal fun monthlyShare(yearMicros: Long, currency: String): String? = runCatching {
+    java.text.NumberFormat.getCurrencyInstance().apply { this.currency = java.util.Currency.getInstance(currency) }
+        .format(yearMicros / MICROS / MONTHS)
+}.getOrNull()
+
+private const val DAYS_YEAR = 365
+private const val DAYS_MONTH = 30
+private const val DAYS_WEEK = 7
+private const val MICROS = 1_000_000.0
+private const val MONTHS = 12
+private const val DAY_MS = 86_400_000L

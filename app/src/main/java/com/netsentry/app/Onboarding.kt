@@ -90,7 +90,8 @@ private enum class Step(@StringRes val title: Int, @StringRes val body: Int, @St
 @Composable
 internal fun Onboarding(onDone: () -> Unit) {
     val context = LocalContext.current
-    val steps = remember { Step.entries.filter { it != Step.Notifications || Build.VERSION.SDK_INT >= 33 } }
+    // Notifications are asked in context, right after protection is first switched on (see NotificationPrimer).
+    val steps = remember { Step.entries.filter { it != Step.Notifications } }
     val pager = rememberPagerState { steps.size }
     val scope = rememberCoroutineScope()
     val reduceMotion = NetSentry.reduceMotion

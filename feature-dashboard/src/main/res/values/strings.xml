@@ -123,4 +123,90 @@
     <string name="dns_tag_fast">Fast</string>
     <string name="dns_tag_malware">Blocks malware</string>
     <string name="dns_tag_yours">Your server</string>
+
+    <!-- Home: attention, quick controls -->
+    <string name="home_panic_title">Block all is on</string>
+    <string name="home_panic_body">Only calls and messaging get through. Tap to end it.</string>
+    <string name="home_tamper_title">Protection was turned off while locked</string>
+    <string name="home_tamper_body">Someone stopped NetSentry while the PIN lock was on. Tap to dismiss.</string>
+    <string name="home_always_on_title">Turn on Always-on VPN</string>
+    <string name="home_always_on_body">So Android restarts NetSentry by itself and nothing slips past while it starts.</string>
+    <string name="home_controls">Quick controls</string>
+    <string name="home_off">Off</string>
+    <string name="home_focus">Focus</string>
+    <string name="home_focus_left">%1$s left. Tap to end</string>
+    <string name="home_saver">Data saver</string>
+    <string name="home_saver_on">On: background data off</string>
+    <string name="home_panic">Block all</string>
+    <string name="home_panic_on">On: only calls and chats</string>
+    <string name="home_panic_off">One tap, everything offline</string>
+    <string name="home_leak">Leak check</string>
+    <string name="home_leak_run">Check DNS and leaks</string>
+    <string name="focus_body">The apps you pick stay offline until the timer ends. You can end it early from here or the notification.</string>
+    <string name="focus_pick">Pick distracting apps</string>
+    <plurals name="focus_apps">
+        <item quantity="one">%1$d app goes offline</item>
+        <item quantity="other">%1$d apps go offline</item>
+    </plurals>
+    <string name="focus_length">How long</string>
+    <string name="focus_minutes">%1$d min</string>
+    <string name="focus_start">Start focus</string>
+
+    <!-- Leak check -->
+    <string name="leak_clean">All clear: DNS goes through NetSentry and nothing leaks past it.</string>
+    <string name="leak_failed">The check could not run. Try again.</string>
+    <string name="leak_again">Check again</string>
+    <string name="leak_fix">Fix</string>
+    <string name="leak_reconnect_hint">Turn protection off and on again from Home.</string>
+    <string name="leak_off_title">Protection is off</string>
+    <string name="leak_off_body">Nothing is filtered until you turn it on.</string>
+    <string name="leak_pdns_title">Private DNS goes around NetSentry</string>
+    <string name="leak_pdns_body">A Private DNS host is set in Android, so domain blocking cannot see lookups. Set Private DNS to Automatic or Off.</string>
+    <string name="leak_ipv6_title">IPv6 is not covered</string>
+    <string name="leak_ipv6_body">Your network has IPv6 but the tunnel does not carry it yet. Reconnect protection.</string>
+    <string name="leak_doh_title">Apps use their own encrypted DNS</string>
+    <string name="leak_doh_body">Some apps tried DNS over HTTPS, which skips domain rules.</string>
+    <string name="leak_bypass_title">Bypass guard is off</string>
+    <string name="leak_bypass_body">Apps with their own DNS can slip past. Turn the guard on.</string>
+    <string name="leak_always_title">Always-on VPN is off</string>
+    <string name="leak_always_body">Android will not restart NetSentry by itself after a crash or update.</string>
+    <string name="leak_lockdown_title">Block connections without VPN is off</string>
+    <string name="leak_lockdown_body">While NetSentry starts, apps can connect unfiltered. Turn it on in Android\'s VPN settings.</string>
+
+    <!-- Privacy score -->
+    <string name="score_title">Privacy score, last 7 days</string>
+    <string name="score_points">%1$d of 100</string>
+    <string name="score_why">See why</string>
+    <string name="score_hide">Hide</string>
+    <string name="score_clean">No trackers, little background traffic. Nice.</string>
+    <plurals name="score_trackers">
+        <item quantity="one">%1$d tracker domain contacted</item>
+        <item quantity="other">%1$d tracker domains contacted</item>
+    </plurals>
+    <plurals name="score_companies">
+        <item quantity="one">%1$d tracking company</item>
+        <item quantity="other">%1$d tracking companies</item>
+    </plurals>
+    <string name="score_background">%1$d%% of traffic with the screen off</string>
+    <plurals name="score_countries">
+        <item quantity="one">Data went to %1$d country</item>
+        <item quantity="other">Data went to %1$d countries</item>
+    </plurals>
+    <string name="score_blocked">Blocking trackers raised your score</string>
+
+    <!-- Prepaid pack, money saved, battery guard -->
+    <string name="pack_card_title">Data pack</string>
+    <plurals name="pack_days_left">
+        <item quantity="one">%1$d day left</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+    <string name="pack_left_today">Left today</string>
+    <string name="pack_left_total">Left in pack</string>
+    <string name="pack_heavy_on">Almost used up: the heaviest apps are off mobile data.</string>
+    <string name="money_saved">Saved by blocking</string>
+    <string name="money_saved_note">ESTIMATE: BLOCKED CALLS NEVER DOWNLOAD, SO WE COUNT ABOUT 40 KB EACH</string>
+    <string name="battery_title">Battery guard</string>
+    <string name="battery_body">These apps keep retrying blocked servers. NetSentry slows their retries to save battery.</string>
+    <string name="battery_quiet">Quietened · %1$d/h</string>
+    <string name="battery_rate">%1$d tries/h</string>
 </resources>

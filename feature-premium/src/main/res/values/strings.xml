@@ -8,6 +8,19 @@
     <string name="feature_map">World map</string>
     <string name="feature_history">Past days</string>
     <string name="feature_export">Export the log</string>
+    <string name="feature_schedules">Schedules</string>
+    <string name="feature_data_caps">Data limits</string>
+    <string name="feature_profiles">Profiles</string>
+    <string name="feature_foreground_only">Only while open</string>
+    <string name="feature_ip_rules">IP and port rules</string>
+    <string name="feature_pin_lock">PIN lock and category lists</string>
+    <string name="feature_capture">Packet capture</string>
+    <string name="feature_auto_backup">Daily backup</string>
+    <string name="feature_dual_sim">Rules per SIM</string>
+    <string name="feature_focus_custom">Custom focus</string>
+    <string name="feature_privacy_details">Privacy score details</string>
+    <string name="feature_country_block">Block by country</string>
+    <string name="feature_pack_auto_block">Pack saver</string>
 
     <string name="pro_badge">PRO</string>
     <string name="pro_title">NetSentry Pro</string>
@@ -60,4 +73,36 @@
     <string name="locked_title">%1$s is part of Pro</string>
     <string name="locked_map_body">See every server your apps reach on a world map, country by country.</string>
     <string name="locked_open">Unlock</string>
+
+    <string name="pro_manage">Manage subscriptions in Google Play</string>
+    <string name="pro_how_cancel">How to cancel</string>
+    <string name="pro_retry">Try again</string>
+    <string name="plan_cta_trial">Start %1$d-day free trial</string>
+    <string name="plan_cta_subscribe">Subscribe</string>
+    <string name="plan_cta_once">Buy once</string>
+    <string name="plan_per_year">year</string>
+    <string name="plan_per_month">month</string>
+    <string name="plan_per_month_share">≈ %1$s a month</string>
+    <string name="plan_trial_days">%1$d-day free trial</string>
+    <string name="plan_terms_trial">Free for %1$d days, then %2$s a %3$s. Renews automatically until you cancel. Cancel any time in Google Play before the trial ends and you pay nothing.</string>
+    <string name="plan_terms_sub">%1$s a %2$s. Renews automatically until you cancel. Cancel any time in Google Play; you keep Pro until the paid period ends.</string>
+    <string name="plan_terms_once">One payment. No renewal.</string>
+
+    <string name="offer_title">NetSentry is working</string>
+    <string name="offer_body">It has already stopped dozens of connections you never asked for. Pro adds schedules, data limits, profiles, the world map and more. Everything you use now stays free.</string>
+    <string name="offer_plans">See plans</string>
+    <string name="offer_close">Close</string>
+    <string name="offer_ads_title">Enjoying NetSentry?</string>
+    <string name="offer_ads_body">Every feature stays free here. If you would like it without the banner, a plan removes the ads and supports the project.</string>
+    <string name="offer_back_title">Your Pro plan has ended</string>
+    <string name="offer_back_body">Your rules and settings are all still here, and Pro features you had on keep working. Pick a plan any time to add new ones again.</string>
+
+    <string name="n_account_channel">Plan and trial</string>
+    <string name="n_trial_title">Your free trial ends in 2 days</string>
+    <string name="n_trial_text">Nothing to do if you want to keep Pro. To avoid being charged, cancel in Google Play before the trial ends. Tap to manage.</string>
+    <string name="n_digest_pro_hint">Pro adds schedules, data limits and the world map.</string>
+
+    <string name="update_ready">Update ready</string>
+    <string name="update_restart">Restart</string>
+    <string name="update_later">Later</string>
 </resources>

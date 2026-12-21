@@ -1,5 +1,6 @@
 package com.netsentry.app.dashboard
 
+import com.netsentry.app.rules.Features
 import com.netsentry.app.design.ScreenTitle
 import com.netsentry.app.engine.Engine
 import android.widget.Toast
@@ -184,6 +185,8 @@ fun DashboardScreen(
                 LockdownButton(Modifier.weight(1f).fillMaxHeight())
             }
             PrivateDnsWarning()
+            AttentionCallouts()
+            OfferAfterValue(state == PowerState.On, stats)
             if (!blocklistsOn) {
                 // Nothing is blocked until a list is on; say so where the zero shows up.
                 Spacer(Modifier.height(Spacing.s))
@@ -208,6 +211,17 @@ fun DashboardScreen(
                 )
                 Spacer(Modifier.height(Spacing.m))
                 ActivityPanel(activity, stats, range)
+            }
+
+            // Quick controls, the privacy grade and (when set) the prepaid pack. Expert mode adds Battery guard.
+            Spacer(Modifier.height(Spacing.xxl))
+            Column(Modifier.staggerIn(section++, entering), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                SectionLabel(stringResource(R.string.home_controls))
+                QuickControls(appLabel, appIcon, onStartProtection = { if (state == PowerState.Off) onPowerClick() })
+                PrivacyScoreCard(vpnCountry)
+                PackCard(stats)
+                val features by Features.settings.collectAsState()
+                if (features.expertMode) BatteryGuardCard(appLabel)
             }
 
             Spacer(Modifier.height(Spacing.xxl))

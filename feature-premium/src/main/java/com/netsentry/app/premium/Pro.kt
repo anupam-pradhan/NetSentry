@@ -27,12 +27,16 @@ object Pro {
 
     private val asking = MutableStateFlow<Feature?>(null)
     private val plans = MutableStateFlow(false)
+    private val offering = MutableStateFlow<OfferKind?>(null)
 
     /** The feature whose unlock dialog is showing, if any. */
     val prompt: StateFlow<Feature?> = asking.asStateFlow()
 
     /** True while the full Pro screen is showing (banners hide then). */
     val plansOpen: StateFlow<Boolean> = plans.asStateFlow()
+
+    /** The soft offer showing now, if any. */
+    val offer: StateFlow<OfferKind?> = offering.asStateFlow()
 
     val ready: Boolean get() = ::store.isInitialized
 
@@ -69,5 +73,58 @@ object Pro {
 
     fun closePlans() {
         plans.value = false
+        Growth.hush() // no review ask right after a paywall
     }
+
+    /**
+     * Call at a value moment (protection on and the first 50 blocked connections). Shows one
+     * dismissible offer, once ever, only where a plan is needed: never in ad countries, never before
+     * Google Play has told us the country, never to Pro owners, and at most one offer a week.
+     */
+    fun offerAfterValue() {
+        if (!ready || store.offerShown || !Growth.canOffer()) return
+        val s = store.value
+        if (!s.countryKnown || s.allOpen) return
+        store.offerShown = true
+        show(OfferKind.Value)
+    }
+
+    /**
+     * Call on app start: the "remove ads" offer once after 14 days of use in ad countries, or the
+     * way-back offer once after a plan lapsed. Both obey the one-a-week limit.
+     */
+    fun offerOnStart() {
+        if (!ready || !Growth.canOffer()) return
+        val s = store.value
+        when {
+            s.pro -> Unit
+            Growth.flag(LAPSED) && Growth.once(WIN_BACK_SHOWN) -> show(OfferKind.WinBack)
+            s.showAds && Growth.daysOfUse() >= REMOVE_ADS_DAYS && Growth.once(REMOVE_ADS_SHOWN) -> show(OfferKind.RemoveAds)
+        }
+    }
+
+    private fun show(kind: OfferKind) {
+        Growth.markOffer()
+        offering.value = kind
+    }
+
+    fun dismissOffer() {
+        offering.value = null
+    }
+
+    /** The weekly digest's optional Pro line (see Notifier.digestExtra). */
+    fun digestHint(context: android.content.Context): String? = Notifications.digestHint(context)
+
+    /** Google Play's own subscription page for this app (cancel, change card, see renewal). */
+    fun subscriptionsUrl(sku: String?): String =
+        "https://play.google.com/store/account/subscriptions?package=$PACKAGE" + (sku?.let { "&sku=$it" } ?: "")
+
+    private const val PACKAGE = "com.netsentry.app"
+    internal const val LAPSED = "plan_lapsed"
+    private const val WIN_BACK_SHOWN = "win_back_shown"
+    private const val REMOVE_ADS_SHOWN = "remove_ads_shown"
+    private const val REMOVE_ADS_DAYS = 14
 }
+
+/** Which soft offer is showing: after a first value moment, ad removal (ad countries), or way back after a lapse. */
+enum class OfferKind { Value, RemoveAds, WinBack }

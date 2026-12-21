@@ -127,8 +127,17 @@ object Notifier {
         post(context, ID_PACK, "pack:${s.level}", HALF_DAY, builder(context, CH_CAPS, title, context.getString(R.string.n_pack_text, left)))
     }
 
-    fun digest(context: Context, blocked: Int, trackers: Int, companies: Int) =
-        post(context, ID_DIGEST, "digest", DAY, builder(context, CH_DIGEST, context.getString(R.string.n_digest_title), context.getString(R.string.n_digest_text, blocked, trackers, companies)))
+    /**
+     * Set by the app: an optional extra line for the weekly digest (a small Pro hint, at most once a
+     * month, paying countries only). The engine knows nothing about plans; null adds nothing.
+     */
+    @Volatile var digestExtra: ((Context) -> String?)? = null
+
+    fun digest(context: Context, blocked: Int, trackers: Int, companies: Int) {
+        val text = context.getString(R.string.n_digest_text, blocked, trackers, companies)
+        val extra = runCatching { digestExtra?.invoke(context) }.getOrNull()
+        post(context, ID_DIGEST, "digest", DAY, builder(context, CH_DIGEST, context.getString(R.string.n_digest_title), if (extra != null) "$text\n$extra" else text))
+    }
 
     /** Ongoing countdown; cancelled with [cancelFocus]. */
     fun focus(context: Context, f: FocusState) {

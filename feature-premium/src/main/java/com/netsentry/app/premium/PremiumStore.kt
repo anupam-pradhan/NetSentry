@@ -27,7 +27,13 @@ class PremiumStore(context: Context) {
         adFreeUntil = prefs.getLong("ad_free_until", 0L),
         adPassCount = prefs.getInt("ad_pass_count", 0).coerceIn(0, PremiumState.AD_PASS_ADS),
         adPassDay = prefs.getLong("ad_pass_day", 0L),
+        countryKnown = prefs.getBoolean("country_known", false),
     )
+
+    /** The one soft Pro offer after the first value moment; never shown twice. */
+    var offerShown: Boolean
+        get() = prefs.getBoolean("offer_shown", false)
+        set(value) = prefs.edit().putBoolean("offer_shown", value).apply()
 
     private fun write(state: PremiumState) {
         prefs.edit()
@@ -36,6 +42,7 @@ class PremiumStore(context: Context) {
             .putLong("ad_free_until", state.adFreeUntil)
             .putInt("ad_pass_count", state.adPassCount)
             .putLong("ad_pass_day", state.adPassDay)
+            .putBoolean("country_known", state.countryKnown)
             .apply()
     }
 }

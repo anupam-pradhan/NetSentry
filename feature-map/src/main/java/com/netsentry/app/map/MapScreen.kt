@@ -423,6 +423,8 @@ private fun CountryDetail(
             Column(Modifier.padding(horizontal = Spacing.xl)) {
                 if (d.country.iso.startsWith(Geo.EDGE_PREFIX)) {
                     Text(stringResource(R.string.map_edge_explain), style = NetSentry.type.body, color = c.muted)
+                } else {
+                    CountryBlockRow(d.country.iso, countryName(d.country.iso))
                 }
             }
         }
@@ -555,6 +557,24 @@ private fun loadGeo(context: Context): Geo = cachedGeo ?: synchronized(Geo::clas
 }
 
 private const val DEFAULT_LAT = 20f
+
+/**
+ * Synchronous country lookup for the engine's country rules (CountryRules.resolver). Never loads
+ * the database on the caller's thread: the first call starts loading it in the background and
+ * returns null (not blocked) until it is ready, so a connection is never held up.
+ */
+fun ipCountryNow(context: Context, ip: String): String? {
+    val geo = cachedGeo
+    if (geo == null) {
+        if (geoLoading.compareAndSet(false, true)) {
+            Thread({ runCatching { loadGeo(context.applicationContext) }; geoLoading.set(false) }, "geo-load").start()
+        }
+        return null
+    }
+    return geo.lookup(ip.trim('[', ']'))?.iso?.takeUnless { it.startsWith(Geo.EDGE_PREFIX) }
+}
+
+private val geoLoading = java.util.concurrent.atomic.AtomicBoolean(false)
 
 /**
  * ISO country of a literal IP, from the bundled offline database (nothing is looked up online).

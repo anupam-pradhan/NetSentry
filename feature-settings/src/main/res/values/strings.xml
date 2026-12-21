@@ -180,4 +180,264 @@
     <string name="err_ipv6">an IPv6 server address goes in brackets, like [2001:db8::1]:51820</string>
     <string name="err_not_https">Needs a full https:// address</string>
     <string name="err_already_added">That list is already added</string>
+
+    <!-- Mode -->
+    <string name="mode_title">Mode</string>
+    <string name="mode_simple">Simple</string>
+    <string name="mode_expert">Expert</string>
+    <string name="mode_simple_note">The essentials only. Switch to Expert for every control.</string>
+    <string name="mode_expert_note">Every control is shown, plus the Advanced page.</string>
+
+    <!-- Protection extras -->
+    <string name="prot_boot">Start at boot</string>
+    <string name="prot_boot_body">Turns back on after a restart and holds apps back until lists are ready</string>
+    <string name="prot_always_on">Always-on VPN</string>
+    <string name="prot_always_on_body">Let Android keep NetSentry running</string>
+    <string name="prot_always_on_yes">On. Android keeps NetSentry running</string>
+    <string name="prot_always_on_no">Off. Tap to turn it on in Android</string>
+    <string name="prot_roaming">Block mobile data abroad</string>
+    <string name="prot_roaming_body">No app uses mobile data while roaming</string>
+    <string name="prot_watchdog">Watchdog</string>
+    <string name="prot_watchdog_body">Checks every 15 minutes and restarts protection if it stopped</string>
+    <string name="prot_battery">Battery guard</string>
+    <string name="prot_battery_body">Slows apps that keep retrying blocked servers</string>
+    <string name="prot_metered">Treat hotspots as mobile data</string>
+    <string name="prot_metered_body">Metered Wi-Fi follows your mobile data rules</string>
+
+    <!-- New apps -->
+    <string name="newapps_title">New apps</string>
+    <string name="newapps_note">What happens when an app is installed while NetSentry runs.</string>
+    <string name="newapps_prompt">Ask about new apps</string>
+    <string name="newapps_prompt_body">A notification with Block, Allow and Wi-Fi only</string>
+    <string name="newapps_default">New apps start as</string>
+    <string name="newapps_ask">Allowed, ask me</string>
+    <string name="newapps_allow">Allowed</string>
+    <string name="newapps_block">Blocked</string>
+    <string name="newapps_wifi">Wi-Fi only</string>
+    <string name="newapps_first_minute">First-minute report</string>
+    <string name="newapps_first_minute_body">Shows which servers a new app reached in its first minute</string>
+    <string name="newapps_update">Alert when an update adds internet</string>
+    <string name="newapps_update_body">If an app that had no internet gets it in an update</string>
+
+    <!-- Safety -->
+    <string name="safety_title">Safety</string>
+    <string name="safety_malware">Malware and phishing alerts</string>
+    <string name="safety_malware_body">Tells you when an app tries a known dangerous site</string>
+    <string name="profiles_title">Profiles</string>
+    <string name="profiles_row_body">Home, Work, Travel: switch all rules at once</string>
+    <string name="profiles_active">In use: %1$s</string>
+    <string name="lock_title">PIN lock and categories</string>
+    <string name="lock_row_body">Stop protection only with a PIN; block adult, gambling and more</string>
+    <string name="lock_row_on">PIN is set</string>
+
+    <!-- Data -->
+    <string name="data_title">Data</string>
+    <string name="data_note">Prepaid packs and what Data saver always lets through.</string>
+    <string name="data_pack">Prepaid data pack</string>
+    <string name="data_pack_body">Count down what is left of your pack</string>
+    <string name="data_pack_set">Set. Tap to change or remove</string>
+    <string name="data_saver_allow">Data saver: always allow</string>
+    <string name="data_saver_allow_body">Calls, chats and maps are already allowed</string>
+    <string name="data_saver_allow_n">%1$d more apps allowed</string>
+    <string name="data_saver_allow_note">Pick apps that must work in the background, like your bank.</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_keep">Keep the log for</string>
+    <string name="history_one_day">1 day</string>
+    <string name="history_days">%1$d days</string>
+    <string name="history_system">Show system apps</string>
+    <string name="history_system_body">Include Android\'s own apps in app lists and pickers</string>
+    <string name="history_lite">Lite mode</string>
+    <string name="history_lite_body">Saves memory and battery: no saved log or live speeds, counters still work</string>
+    <string name="history_lite_suggest">Recommended for this phone: it has little memory</string>
+
+    <!-- Profiles page -->
+    <string name="profiles_body">Each profile keeps its own rules. Switching saves your current rules into the profile you leave.</string>
+    <string name="profiles_auto">Switch by itself</string>
+    <string name="profiles_auto_body">By Wi-Fi name, roaming or time of day</string>
+    <string name="profiles_location_why">Android shows Wi-Fi names only to apps with location access. NetSentry uses it only to read the name, never your location.</string>
+    <string name="profiles_location_allow">Allow location for Wi-Fi names</string>
+    <string name="profiles_list">Your profiles</string>
+    <string name="profiles_empty_title">No profiles yet</string>
+    <string name="profiles_empty_body">Save your current rules as a profile, then make another for work or travel.</string>
+    <string name="profiles_add">Save current rules as profile</string>
+    <string name="profiles_add_body">The rules you have now are saved under this name.</string>
+    <string name="profiles_name">Name</string>
+    <string name="profiles_home">Home</string>
+    <string name="profiles_work">Work</string>
+    <string name="profiles_travel">Travel</string>
+    <string name="profiles_custom">Other</string>
+    <string name="profiles_in_use">In use</string>
+    <string name="profiles_tap">Tap to switch</string>
+    <string name="profiles_edit">Edit</string>
+    <string name="profiles_wifi">Switch on these Wi-Fi networks</string>
+    <string name="profiles_wifi_hint">Names, separated by commas</string>
+    <string name="profiles_wifi_current">Add %1$s</string>
+    <string name="profiles_roaming">When roaming</string>
+    <string name="profiles_time">Add a time</string>
+    <string name="profiles_time_clear">Remove the time</string>
+    <string name="profiles_save_rules">Save current rules into this profile</string>
+    <string name="profiles_delete">Delete profile</string>
+
+    <!-- Lock page -->
+    <string name="lock_body">With a PIN, protection can only be stopped inside NetSentry with the PIN. If it is switched off another way, you are told.</string>
+    <string name="lock_pin">PIN</string>
+    <string name="lock_pin_on">A PIN is set.</string>
+    <string name="lock_pin_off">No PIN.</string>
+    <string name="lock_set">Set a PIN</string>
+    <string name="lock_remove">Remove the PIN</string>
+    <string name="lock_pin_hint">4 to 12 digits</string>
+    <string name="lock_pin_again">Same PIN again</string>
+    <string name="lock_pin_bad">The PINs need 4 to 12 digits and must match.</string>
+    <string name="lock_wrong">Wrong PIN.</string>
+    <string name="lock_locked_out">Too many tries. Wait a little and try again.</string>
+    <string name="lock_categories">Category lists</string>
+    <string name="lock_categories_note">Open lists, updated over https. Turning one off always works.</string>
+    <string name="lock_categories_none">No category lists in this build.</string>
+
+    <!-- Notifications page -->
+    <string name="notif_title">Notifications</string>
+    <string name="notif_body">All are quiet and limited, so you never get a flood.</string>
+    <string name="notif_off_title">Notifications are off</string>
+    <string name="notif_off_body">NetSentry can\'t tell you about new apps, alerts or limits until you allow them.</string>
+    <string name="notif_turn_on">Allow notifications</string>
+    <string name="notif_channels">Kinds</string>
+    <string name="notif_alerts">Alerts</string>
+    <string name="notif_alerts_body">Protection off, tampering, malware</string>
+    <string name="notif_new_apps">New apps</string>
+    <string name="notif_new_apps_body">Choose what a new app may do</string>
+    <string name="notif_digest">Weekly summary</string>
+    <string name="notif_digest_body">What was blocked this week</string>
+    <string name="notif_digest_on">Send the weekly summary</string>
+    <string name="notif_caps">Data limits</string>
+    <string name="notif_caps_body">At 80% and 100% of a limit or pack</string>
+    <string name="notif_focus">Focus</string>
+    <string name="notif_focus_body">Countdown with End now</string>
+    <string name="notif_status">Protection status</string>
+    <string name="notif_status_body">The one that keeps NetSentry running</string>
+    <string name="notif_blocked">Off in Android settings</string>
+    <string name="notif_no_promos">NetSentry never sends ads or tips as notifications.</string>
+    <string name="notif_system">Open Android notification settings</string>
+
+    <!-- Backup page -->
+    <string name="backup_title">Backup and restore</string>
+    <string name="backup_row_body">Save your rules, or move them to another phone</string>
+    <string name="backup_body">Rules, app choices, lists and schedules. Apps are matched by name on the new phone.</string>
+    <string name="backup_save">Save</string>
+    <string name="backup_to_file">Save to a file</string>
+    <string name="backup_to_qr">Show as QR code</string>
+    <string name="backup_to_qr_body">Scan it with NetSentry on another phone</string>
+    <string name="backup_restore">Restore</string>
+    <string name="backup_restore_note">Restoring replaces your current rules.</string>
+    <string name="backup_from_file">From a file</string>
+    <string name="backup_from_qr">Scan a QR code</string>
+    <string name="backup_copy">Daily copy, %1$s</string>
+    <string name="backup_auto">Daily backup</string>
+    <string name="backup_auto_body">Keeps the last 7 days on this phone</string>
+    <string name="backup_folder">Also save to a folder</string>
+    <string name="backup_folder_none">Not set</string>
+    <string name="backup_confirm_title">Replace your rules?</string>
+    <string name="backup_confirm_body">Your current rules are replaced by the ones in this backup.</string>
+    <string name="backup_confirm">Replace</string>
+    <string name="backup_saved">Saved.</string>
+    <string name="backup_failed">Could not save there. Try another place.</string>
+    <string name="backup_unreadable">Could not read that file.</string>
+    <string name="backup_restored">Rules restored.</string>
+    <string name="backup_bad">That is not a NetSentry backup, or it is damaged.</string>
+    <string name="backup_qr_making">Making the code…</string>
+    <string name="backup_qr_desc">QR code with your rules</string>
+    <string name="backup_qr_hint">Rules only, no settings. Anyone who scans it gets your rules.</string>
+    <string name="backup_qr_too_big">Too many rules for one QR code. Save to a file instead.</string>
+    <string name="backup_done">Done</string>
+
+    <!-- Advanced page -->
+    <string name="adv_title">Advanced</string>
+    <string name="adv_row_body">Rules for every app, packet capture</string>
+    <string name="adv_body">Tools that apply to every app at once.</string>
+    <string name="adv_schedules">Offline times for every app</string>
+    <string name="adv_schedules_note">Calls and Android\'s own services keep working.</string>
+    <string name="adv_cap">Data limit for the phone</string>
+    <string name="adv_cap_note">All apps together.</string>
+    <string name="adv_ip">IP rules for every app</string>
+    <string name="adv_ip_note">Rules on an app\'s own page win over these.</string>
+    <string name="adv_capture">Packet capture</string>
+    <string name="adv_capture_note">Headers only (addresses and ports), never content. Saved as a .pcap file for Wireshark.</string>
+    <string name="adv_capture_on">Capturing…</string>
+    <string name="adv_capture_off">Not capturing.</string>
+    <string name="adv_capture_needs_vpn">Turn protection on to capture.</string>
+    <string name="adv_capture_start">Start capture</string>
+    <string name="adv_capture_stop">Stop capture</string>
+    <string name="adv_capture_save">Save last capture</string>
+    <string name="adv_capture_discard">Delete capture</string>
+    <string name="adv_capture_saved">Saved %1$d packets.</string>
+    <string name="adv_capture_empty">Nothing captured yet.</string>
+    <string name="adv_capture_unsupported">This version of the engine can\'t capture.</string>
+
+    <!-- Help -->
+    <string name="help_title">Help and support</string>
+    <string name="help_row_body">Answers, questions, ideas and problems</string>
+    <string name="help_body">Most answers are right here. If not, write to us.</string>
+    <string name="help_faq">Common questions</string>
+    <string name="help_search">Search answers</string>
+    <string name="help_no_match">No answer matches. Ask us below.</string>
+    <string name="help_expanded">Expanded</string>
+    <string name="help_collapsed">Collapsed</string>
+    <string name="help_contact">Write to us</string>
+    <string name="help_contact_note">Opens your email app with the app version and phone model filled in. No logs or connection data are sent.</string>
+    <string name="help_ask">Ask a question</string>
+    <string name="help_feature">Request a feature</string>
+    <string name="help_problem">Report a problem</string>
+    <string name="help_attach_crash">Add the crash report</string>
+    <string name="help_attach_crash_body">Only what NetSentry recorded when it crashed. You can read it in the email first.</string>
+    <string name="help_like">Like NetSentry?</string>
+    <string name="help_rate">Rate NetSentry</string>
+    <string name="help_share">Share NetSentry</string>
+    <string name="help_share_text">NetSentry shows which apps talk to which servers and blocks trackers, all on the phone: %1$s</string>
+    <string name="help_links">Links</string>
+    <string name="help_delete_data">Delete your data</string>
+    <string name="help_web">Support website</string>
+    <string name="help_no_mail">No email app found. %1$s is copied; the support page is opening.</string>
+    <string name="help_subject_question">NetSentry: Question</string>
+    <string name="help_subject_feature">NetSentry: Feature request</string>
+    <string name="help_subject_problem">NetSentry: Problem</string>
+    <string name="help_mail_body">Hi,\n\n(Write here. For a problem: what you did, what you expected, what happened.)\n</string>
+    <string name="help_mail_details">App: %1$s (%2$s)\nAndroid: %3$s (API %4$d)\nPhone: %5$s\nPlan: %6$s\nLanguage: %7$s</string>
+
+    <string name="faq_q_vpn">Why does NetSentry need a VPN?</string>
+    <string name="faq_a_vpn">Android only lets an app see and filter other apps\' traffic through a local VPN. Nothing leaves your phone through it: there is no server, and traffic goes straight to the internet as before.</string>
+    <string name="faq_q_other_vpn">Can I use another VPN at the same time?</string>
+    <string name="faq_a_other_vpn">Android allows one VPN at a time, so starting another VPN app turns NetSentry off. Use Your VPN on Home to send traffic through your own WireGuard server instead.</string>
+    <string name="faq_q_battery">Does it drain the battery?</string>
+    <string name="faq_a_battery">Very little. Battery guard slows apps that keep retrying blocked servers, and Lite mode on Settings cuts work further on slower phones.</string>
+    <string name="faq_q_stops">NetSentry keeps turning off. Why?</string>
+    <string name="faq_a_stops">Some phone makers close background apps. Turn on Always-on VPN and Start at boot in Settings, and set NetSentry\'s battery use to Unrestricted in Android settings.</string>
+    <string name="faq_q_breaks">An app stopped working. What now?</string>
+    <string name="faq_a_breaks">Open the app\'s page and tap App not working. It lists what was blocked in the last 10 minutes; allow what it needs, or allow everything for 30 minutes.</string>
+    <string name="faq_q_pdns">Blocking doesn\'t work. Why?</string>
+    <string name="faq_a_pdns">If Private DNS in Android is set to a hostname, lookups skip NetSentry. Set it to Automatic or Off. Run the Leak check on Home to find this and other leaks.</string>
+    <string name="faq_q_nothing_blocked">Why is nothing blocked?</string>
+    <string name="faq_a_nothing_blocked">Blocking starts once a blocklist is on. Open Blocklists from Home and turn one on.</string>
+    <string name="faq_q_data">Does my data leave the phone?</string>
+    <string name="faq_a_data">No. The log, rules and reports stay on your phone. NetSentry has no account and no analytics, and it never decrypts your traffic.</string>
+    <string name="faq_q_tls">Can NetSentry see my passwords or messages?</string>
+    <string name="faq_a_tls">No. It sees which server an app connects to, never what is inside the encrypted connection.</string>
+    <string name="faq_q_pro">What does Pro add?</string>
+    <string name="faq_a_pro">Lockdown, schedules, data limits, profiles, the world map, past days, your own lists, IP rules, the PIN lock and more. Blocking, the live log, DNS and today\'s numbers are free for everyone.</string>
+    <string name="faq_q_ads">Why do I see ads, or why not?</string>
+    <string name="faq_a_ads">In some countries every feature is free with a small banner. Elsewhere there are no ads and the extras need a plan. Google Play decides the country from your account.</string>
+    <string name="faq_q_restore">I bought Pro but it is locked.</string>
+    <string name="faq_a_restore">Open NetSentry Pro in Settings and tap Restore purchases. Use the same Google account you bought with.</string>
+    <string name="faq_q_cancel">How do I cancel my subscription?</string>
+    <string name="faq_a_cancel">In Google Play: your profile, Payments and subscriptions, Subscriptions, NetSentry, Cancel. Pro stays until the paid time ends. Cancel a trial before it ends and you pay nothing.</string>
+    <string name="faq_q_export">How do I move my rules to a new phone?</string>
+    <string name="faq_a_export">Settings, Backup and restore: save to a file or show a QR code, then restore it on the new phone.</string>
+    <string name="faq_q_location">Why does it ask for location?</string>
+    <string name="faq_a_location">Only for profiles that switch by Wi-Fi name: Android shows Wi-Fi names only with location access. NetSentry never reads or stores where you are.</string>
+    <string name="faq_q_usage">What is usage access for?</string>
+    <string name="faq_a_usage">It lets NetSentry read Android\'s own data counters and see which app is open, for Only while open and Data saver. It is optional.</string>
+    <string name="faq_q_notifications">Why so few notifications?</string>
+    <string name="faq_a_notifications">They are limited on purpose. Choose each kind in Settings, Notifications.</string>
+    <string name="faq_q_delete">How do I delete my data?</string>
+    <string name="faq_a_delete">Clear history in Settings deletes the log. Uninstalling removes everything, because nothing is stored anywhere else.</string>
 </resources>

@@ -1,5 +1,9 @@
 package com.netsentry.app.apps
 
+import com.netsentry.app.rules.Features
+import com.netsentry.app.rules.FirstMinute
+import com.netsentry.app.rules.Purpose
+import com.netsentry.app.rules.Purposes
 import com.netsentry.app.design.RollingCounter
 import com.netsentry.app.design.Grotesk
 import com.netsentry.app.design.BackBar
@@ -111,12 +115,17 @@ internal fun AppDetail(
     val blocked = mine.count { it.blocked }
     val time = remember { DateFormat.getTimeInstance(DateFormat.MEDIUM) }
     val name = appLabel(uid)
+    val context = LocalContext.current
+    val packageName = remember(uid) { runCatching { context.packageManager.getPackagesForUid(uid)?.firstOrNull() }.getOrNull() }
+    val expert by Features.settings.collectAsState()
+    val firstMinute by FirstMinute.reports.collectAsState()
 
     LazyColumn(Modifier.fillMaxSize().contentWidth()) {
         item { BackBar(stringResource(R.string.apps_title), onBack, Modifier.padding(horizontal = Spacing.l)) }
         // Header: who, when, and the grade. The grade opens the report card.
         item {
             var showReport by remember { mutableStateOf(false) }
+            var showHelper by remember { mutableStateOf(false) }
             val report = rememberReport(uid)
             // The list row's surface grows into this panel (container transform), icon and name riding along.
             val panel = RoundedCornerShape(Radii.large)
@@ -162,8 +171,15 @@ internal fun AppDetail(
                         lead = { IconBadge(DesignR.drawable.ph_globe_hemisphere_west, c.palette[4]) },
                     ) { onShowOnMap(uid) }
                 }
+                ActionTile(
+                    stringResource(R.string.helper_title),
+                    stringResource(R.string.helper_tile_body),
+                    Modifier.fillMaxWidth(),
+                    lead = { IconBadge(DesignR.drawable.ph_wrench, c.warning) },
+                ) { showHelper = true }
             }
             if (showReport) ReportCardSheet(report, name, appIcon(uid)) { showReport = false }
+            if (showHelper) HelperSheet(uid, packageName, name) { showHelper = false }
         }
         // Each part of the page is its own labelled card, with room between them.
         item {
@@ -175,6 +191,7 @@ internal fun AppDetail(
                         val blockedInk = if (blocked > 0) c.blocked else c.text
                         Number(blocked, stringResource(R.string.apps_sq_blocked), blockedInk, Modifier.weight(1f))
                     }
+                    LiveRateLine(uid)
                     HorizontalDivider(color = c.outline)
                     Text(stringResource(R.string.apps_activity).uppercase(), style = NetSentry.type.caption, color = c.muted)
                     val activity = remember(mine) { mine.activity() }
@@ -188,6 +205,17 @@ internal fun AppDetail(
         }
         item { Section(stringResource(R.string.apps_section_data)) { DataUsedCard(uid) } }
         item { Section(stringResource(R.string.apps_access_label)) { AccessCard(uid, name) } }
+        item { Section(stringResource(R.string.temp_title)) { TempAllowCard(uid) } }
+        item { Section(stringResource(R.string.cond_title)) { ConditionsCard(uid, name) } }
+        item { Section(stringResource(R.string.sched_title)) { Tile(Modifier.fillMaxWidth()) { SchedulesEditor(uid) } } }
+        item { Section(stringResource(R.string.cap_title)) { Tile(Modifier.fillMaxWidth()) { DataCapEditor(uid) } } }
+        if (expert.expertMode) {
+            item { Section(stringResource(R.string.ip_title)) { Tile(Modifier.fillMaxWidth()) { IpRulesEditor(uid) } } }
+            item { Section(stringResource(R.string.sim_title)) { SimCard(uid) } }
+        }
+        if (firstMinute.any { it.packageName == packageName }) {
+            item { Section(stringResource(R.string.first_minute_title)) { FirstMinuteCard(packageName) } }
+        }
         item {
             val trackers = remember(domains) { summarizeTrackers(domains.map { it.name }) }
             Section(stringResource(R.string.apps_trackers)) { TrackersCard(trackers) }
@@ -267,6 +295,7 @@ private fun DomainRow(uid: Int, d: DomainGroup, most: Int, time: DateFormat, fir
             )
         }
         if (open) {
+            PurposeLine(d.name)
             DomainRuleChips(uid, d.name)
             d.events.take(MAX_EXPANDED).forEach { e ->
                 Text(
@@ -476,4 +505,35 @@ private fun Number(value: Int, label: String, color: androidx.compose.ui.graphic
         RollingCounter(value.toLong(), NetSentry.type.headline.copy(fontFamily = Grotesk), color = color)
         Text(label.uppercase(), style = NetSentry.type.caption, color = NetSentry.colors.muted)
     }
+}
+
+/** What this domain is for, from NetSentry's own dictionary. Nothing when unknown. */
+@Composable
+private fun PurposeLine(domain: String) {
+    val p = remember(domain) { Purposes.explain(domain) }
+    if (p.purpose == Purpose.Unknown && p.company == null) return
+    val what = stringResource(purposeName(p.purpose))
+    Text(
+        p.company?.let { stringResource(R.string.purpose_company, it, what) } ?: what,
+        style = NetSentry.type.label,
+        color = NetSentry.colors.accentInk,
+    )
+}
+
+internal fun purposeName(p: Purpose) = when (p) {
+    Purpose.Advertising -> R.string.purpose_ads
+    Purpose.Analytics -> R.string.purpose_analytics
+    Purpose.Attribution -> R.string.purpose_attribution
+    Purpose.CrashReporting -> R.string.purpose_crash
+    Purpose.Fingerprinting -> R.string.purpose_fingerprinting
+    Purpose.Social -> R.string.purpose_social
+    Purpose.Messaging -> R.string.purpose_messaging
+    Purpose.Push -> R.string.purpose_push
+    Purpose.Cdn -> R.string.purpose_cdn
+    Purpose.AppStore -> R.string.purpose_app_store
+    Purpose.Maps -> R.string.purpose_maps
+    Purpose.Payments -> R.string.purpose_payments
+    Purpose.Cloud -> R.string.purpose_cloud
+    Purpose.OsServices -> R.string.purpose_os
+    Purpose.Unknown -> R.string.purpose_unknown
 }

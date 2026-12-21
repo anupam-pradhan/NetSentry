@@ -120,6 +120,10 @@ import com.netsentry.app.premium.LockedScreen
 import com.netsentry.app.premium.MapLockedBody
 import com.netsentry.app.premium.ProBanner
 import com.netsentry.app.premium.ProOverlays
+import com.netsentry.app.premium.AppNav
+import com.netsentry.app.premium.Growth
+import com.netsentry.app.premium.PlayUpdatesEffect
+import com.netsentry.app.premium.UpdateBanner
 import com.netsentry.app.premium.rememberProOpen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
@@ -166,6 +170,16 @@ internal fun Shell(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onRep
     }
 
     val running by Engine.running.collectAsState()
+    // "Help & support" from anywhere (the "App not working?" helper) lands on Settings, which opens it.
+    val helpWanted by AppNav.helpRequested.collectAsState()
+    LaunchedEffect(helpWanted) { if (helpWanted) tab = Tab.Settings }
+    // A good moment to ask for a review: protection on after a week of use (Growth applies every limit).
+    LaunchedEffect(running) {
+        if (running && Growth.daysOfUse() >= REVIEW_AFTER_DAYS) {
+            delay(REVIEW_DELAY_MS)
+            (context as? Activity)?.let(Growth::maybeReview)
+        }
+    }
     // Saved history, so lists survive restarts; the engine feeds it in 1.5s batches.
     val events by remember { History.recent() }.collectAsState(emptyList())
     val lists by Blocklists.states.collectAsState()
@@ -258,6 +272,7 @@ internal fun Shell(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onRep
         }
         // The ad banner (ad countries only, main tabs only) sits just above the tab bar; both count as the bar's inset.
         Column(Modifier.align(Alignment.BottomCenter).onSizeChanged { barHeight = with(density) { it.height.toDp() } }) {
+            UpdateBanner()
             ProBanner(Modifier.padding(horizontal = Spacing.l))
             BottomBar(tab, haze, Modifier) {
                 if (it == Tab.Apps && tab == Tab.Apps) openApp = null // re-tap the tab to get back to the list
@@ -268,6 +283,10 @@ internal fun Shell(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onRep
         }
         // Unlock dialog, Pro screen and the ad consent form; the shell only shows after onboarding.
         ProOverlays()
+        // Notifications are asked here, in context, the first time protection comes on.
+        NotificationPrimer(running)
+        // Google Play in-app updates (Play builds from Play only) and the once-only start offers.
+        PlayUpdatesEffect()
     }
 }
 
@@ -459,3 +478,5 @@ internal class AppInfo(private val pm: PackageManager, context: Context) {
 }
 
 private const val CONNECT_TIMEOUT_MS = 10_000L
+private const val REVIEW_AFTER_DAYS = 7
+private const val REVIEW_DELAY_MS = 4_000L

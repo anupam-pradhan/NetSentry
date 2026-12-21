@@ -1,5 +1,9 @@
 package com.netsentry.app.settings
 
+import com.netsentry.app.premium.AppNav
+import androidx.compose.runtime.LaunchedEffect
+import com.netsentry.app.rules.Features
+import com.netsentry.app.design.NavRow
 import com.netsentry.app.design.Grotesk
 import com.netsentry.app.design.RollingCounter
 import com.netsentry.app.design.ScreenHeader
@@ -108,14 +112,22 @@ fun SettingsScreen(
     appIcon: (Int) -> ImageBitmap?,
     modifier: Modifier = Modifier,
 ) {
-    var showRules by rememberSaveable { mutableStateOf(false) }
-    val back = PredictiveBack(enabled = showRules) { showRules = false }
+    var page by rememberSaveable { mutableStateOf(Page.Home) }
+    val back = PredictiveBack(enabled = page != Page.Home) { page = Page.Home }
+    // "Help & support" asked for from elsewhere (the "App not working?" helper).
+    val helpWanted by AppNav.helpRequested.collectAsState()
+    LaunchedEffect(helpWanted) {
+        if (helpWanted) {
+            page = Page.Help
+            AppNav.helpShown()
+        }
+    }
     val reduceMotion = NetSentry.reduceMotion
     AnimatedContent(
-        showRules,
+        page,
         modifier.fillMaxSize(),
         transitionSpec = {
-            val dir = if (targetState) 1 else -1
+            val dir = if (targetState != Page.Home) 1 else -1
             if (reduceMotion) {
                 fadeIn(Motion.emphasized(0)) togetherWith fadeOut(Motion.emphasized(0))
             } else {
@@ -127,16 +139,29 @@ fun SettingsScreen(
             }
         },
         label = "settings",
-    ) { rules ->
-        if (rules) {
-            Box(Modifier.fillMaxSize().backPreview(back)) {
-                RulesScreen(appLabel, appIcon, onBack = { showRules = false })
-            }
+    ) { shown ->
+        val close = { page = Page.Home }
+        if (shown == Page.Home) {
+            SettingsHome(version, themeMode, onThemeMode, onReplayIntro, appLabel, appIcon, onOpen = { page = it })
         } else {
-            SettingsHome(version, themeMode, onThemeMode, onReplayIntro, onOpenRules = { showRules = true })
+            Box(Modifier.fillMaxSize().backPreview(back)) {
+                when (shown) {
+                    Page.Rules -> RulesScreen(appLabel, appIcon, onBack = close)
+                    Page.Profiles -> ProfilesScreen(onBack = close)
+                    Page.Lock -> LockPage(onBack = close)
+                    Page.Notifications -> NotificationsPage(onBack = close)
+                    Page.Backup -> BackupPage(onBack = close)
+                    Page.Advanced -> AdvancedPage(onBack = close)
+                    Page.Help -> HelpPage(onBack = close)
+                    Page.Home -> Unit
+                }
+            }
         }
     }
 }
+
+/** Settings' own drill-down pages. */
+internal enum class Page { Home, Rules, Profiles, Lock, Notifications, Backup, Advanced, Help }
 
 @Composable
 private fun SettingsHome(
@@ -144,8 +169,12 @@ private fun SettingsHome(
     themeMode: ThemeMode,
     onThemeMode: (ThemeMode) -> Unit,
     onReplayIntro: () -> Unit,
-    onOpenRules: () -> Unit,
+    appLabel: (Int) -> String,
+    appIcon: (Int) -> ImageBitmap?,
+    onOpen: (Page) -> Unit,
 ) {
+    val onOpenRules = { onOpen(Page.Rules) }
+    val features by Features.settings.collectAsState()
     val c = NetSentry.colors
     val appRules by AppRules.rules.collectAsState()
     val excluded by AppRules.excluded.collectAsState()
@@ -159,6 +188,17 @@ private fun SettingsHome(
         ScreenHeader(stringResource(R.string.settings_title_sans))
 
         ProEntry()
+
+        Tile(Modifier.fillMaxWidth()) {
+            NavRow(
+                stringResource(R.string.help_title),
+                { onOpen(Page.Help) },
+                subtitle = stringResource(R.string.help_row_body),
+                icon = DesignR.drawable.ph_bell_simple_light,
+            )
+        }
+
+        ModeSection(features.expertMode)
 
         // Rules overview first: it's what people come here for.
         Tile(Modifier.fillMaxWidth(), onClick = onOpenRules) {
@@ -186,6 +226,23 @@ private fun SettingsHome(
 
         Section(stringResource(R.string.protection_title), note = stringResource(R.string.protection_note)) {
             LockdownRow() // Your VPN has its own screen, from Home's tools
+            ProtectionExtras(features)
+        }
+
+        Section(stringResource(R.string.newapps_title), note = stringResource(R.string.newapps_note)) {
+            NewAppRows(features)
+        }
+
+        Section(stringResource(R.string.safety_title)) {
+            SafetyRows(features, onOpen)
+        }
+
+        Section(stringResource(R.string.data_title), note = stringResource(R.string.data_note)) {
+            DataRows(features, appLabel, appIcon)
+        }
+
+        Section(stringResource(R.string.history_title)) {
+            HistoryRows(features)
         }
 
         Section(stringResource(R.string.dns_title), note = stringResource(R.string.dns_note)) {
@@ -209,6 +266,14 @@ private fun SettingsHome(
         }
 
         Section(stringResource(R.string.settings_general)) {
+            NavRow(stringResource(R.string.notif_title), { onOpen(Page.Notifications) }, icon = DesignR.drawable.ph_bell_simple_light)
+            HorizontalDivider(color = c.outline)
+            NavRow(stringResource(R.string.backup_title), { onOpen(Page.Backup) }, subtitle = stringResource(R.string.backup_row_body), icon = DesignR.drawable.ph_export)
+            HorizontalDivider(color = c.outline)
+            if (features.expertMode) {
+                NavRow(stringResource(R.string.adv_title), { onOpen(Page.Advanced) }, subtitle = stringResource(R.string.adv_row_body), icon = DesignR.drawable.ph_wrench)
+                HorizontalDivider(color = c.outline)
+            }
             AddTileRow()
             HorizontalDivider(color = c.outline)
             LinkRow(DesignR.drawable.ph_device_mobile_light, stringResource(R.string.settings_replay_intro), onReplayIntro)

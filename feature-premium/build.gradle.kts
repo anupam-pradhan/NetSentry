@@ -20,5 +20,7 @@ dependencies {
     implementation(libs.billing.ktx)
     implementation(libs.play.services.ads)
     implementation(libs.ump)
+    implementation(libs.play.app.update.ktx)
+    implementation(libs.play.review.ktx)
     testImplementation(libs.junit)
 }

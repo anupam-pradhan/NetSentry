@@ -45,4 +45,6 @@
     <string name="map_scope_month">30 days</string>
     <string name="map_blocked_only">Blocked</string>
     <string name="map_trackers_only">Trackers</string>
+    <string name="map_block_country">Block %1$s</string>
+    <string name="map_block_country_body">No app may connect to servers in this country. New connections only.</string>
 </resources>

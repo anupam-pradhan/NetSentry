@@ -141,4 +141,113 @@
     <string name="tor_failed">Tor couldn\'t start, so %1$s is offline. Try again, or set it to Direct.</string>
     <string name="tor_retry">Try again</string>
     <string name="apps_index">A to Z index</string>
+
+    <!-- Rule editors -->
+    <string name="rules_save">Save</string>
+    <string name="rules_cancel">Cancel</string>
+    <string name="sched_title">Schedule</string>
+    <string name="sched_none">No schedule. Add times when this should be offline, like bedtime.</string>
+    <string name="sched_toggle">Schedule on</string>
+    <string name="sched_delete">Delete schedule</string>
+    <string name="sched_add">Add offline time</string>
+    <string name="cap_title">Data limit</string>
+    <string name="cap_none">No limit. Set one and NetSentry warns at 80% and can block at 100%.</string>
+    <string name="cap_line">%1$s, %2$s</string>
+    <string name="cap_used">%1$s of %2$s used</string>
+    <string name="cap_delete">Delete limit</string>
+    <string name="cap_auto_block">Block when reached</string>
+    <string name="cap_auto_block_body">Until the day or month ends</string>
+    <string name="cap_add">Add data limit</string>
+    <string name="cap_amount">Amount</string>
+    <string name="cap_amount_bad">Enter an amount above zero.</string>
+    <string name="net_mobile_data">Mobile data</string>
+    <string name="net_wifi_only">Wi-Fi</string>
+    <string name="period_per_day">per day</string>
+    <string name="period_per_month">per month</string>
+    <string name="ip_title">IP and port rules</string>
+    <string name="ip_none">No rules. Block or allow an address, a range like 10.0.0.0/8, or a port.</string>
+    <string name="ip_block">Block</string>
+    <string name="ip_allow">Allow</string>
+    <string name="ip_ports">port %1$s</string>
+    <string name="ip_delete">Delete rule</string>
+    <string name="ip_add">Add IP rule</string>
+    <string name="ip_address_hint">IP or range, e.g. 203.0.113.0/24</string>
+    <string name="ip_ports_hint">Port or range (optional), e.g. 443</string>
+    <string name="ip_bad">That address or port does not look right.</string>
+
+    <!-- App controls -->
+    <string name="temp_title">Allow for a while</string>
+    <string name="temp_body">Let this app through every block for a few minutes, then the rules come back by themselves.</string>
+    <string name="temp_minutes">%1$d min</string>
+    <string name="temp_active">Allowed for %1$s more</string>
+    <string name="temp_end">End now</string>
+    <string name="cond_title">When it may connect</string>
+    <string name="cond_screen_off">Block with screen off</string>
+    <string name="cond_screen_off_body">%1$s stays offline while the phone is locked</string>
+    <string name="cond_roaming">Block while roaming</string>
+    <string name="cond_roaming_body">Mobile data abroad can be costly</string>
+    <string name="cond_foreground">Only while open</string>
+    <string name="cond_foreground_body">Offline whenever it is not on screen</string>
+    <string name="cond_foreground_needs">Needs usage access to see which app is open</string>
+    <string name="cond_grant_access">Allow usage access</string>
+    <string name="sim_title">Per SIM</string>
+    <string name="sim_body">Block this app on one SIM only. NetSentry knows SIMs by number, not by name.</string>
+    <string name="sim_none">No mobile data SIM right now.</string>
+    <string name="sim_block">Block on SIM #%1$d</string>
+    <string name="sim_active">Carries mobile data now</string>
+    <string name="first_minute_title">First minute</string>
+    <plurals name="first_minute_line">
+        <item quantity="one">Reached %1$d server in its first minute, %2$d blocked</item>
+        <item quantity="other">Reached %1$d servers in its first minute, %2$d blocked</item>
+    </plurals>
+    <string name="first_minute_running">Still watching…</string>
+    <string name="live_rate">Now %1$s/s</string>
+    <string name="helper_title">App not working?</string>
+    <string name="helper_tile_body">See what was blocked and fix it</string>
+    <string name="helper_body">This is what NetSentry blocked for %1$s in the last 10 minutes. Allow what it needs.</string>
+    <string name="helper_nothing">Nothing was blocked in the last 10 minutes. Open the app again and come back here.</string>
+    <plurals name="helper_times">
+        <item quantity="one">Blocked once</item>
+        <item quantity="other">Blocked %1$d times</item>
+    </plurals>
+    <string name="helper_allow">Allow</string>
+    <string name="helper_allow_for">Allow %1$d min</string>
+    <string name="helper_allowed">Allowed. Try the app again.</string>
+    <string name="helper_known">Usually needed</string>
+    <string name="helper_more">Still stuck?</string>
+    <string name="helper_allow_all">Allow everything for %1$d min</string>
+    <string name="helper_exclude">Skip NetSentry for this app</string>
+    <string name="helper_exclude_note">The app then bypasses NetSentry completely: nothing is blocked or logged for it.</string>
+
+    <!-- Purposes -->
+    <string name="purpose_company">%1$s · %2$s</string>
+    <string name="purpose_ads">Advertising</string>
+    <string name="purpose_analytics">Analytics</string>
+    <string name="purpose_attribution">Install tracking</string>
+    <string name="purpose_crash">Crash reports</string>
+    <string name="purpose_fingerprinting">Device fingerprinting</string>
+    <string name="purpose_social">Social network</string>
+    <string name="purpose_messaging">Messaging</string>
+    <string name="purpose_push">Notifications</string>
+    <string name="purpose_cdn">Content delivery</string>
+    <string name="purpose_app_store">App store</string>
+    <string name="purpose_maps">Maps</string>
+    <string name="purpose_payments">Payments</string>
+    <string name="purpose_cloud">Cloud service</string>
+    <string name="purpose_os">Phone system</string>
+    <string name="purpose_unknown">Purpose unknown</string>
+
+    <!-- Prepaid pack -->
+    <string name="pack_title">Prepaid data pack</string>
+    <string name="pack_body">Enter your pack and NetSentry counts down what is left. It starts today.</string>
+    <string name="pack_daily">Per day</string>
+    <string name="pack_total">Total for the pack</string>
+    <string name="pack_days">Lasts (days)</string>
+    <string name="pack_price">Price paid</string>
+    <string name="pack_optional">Optional</string>
+    <string name="pack_auto">Save the last of it</string>
+    <string name="pack_auto_body">At 95% the three heaviest apps lose mobile data</string>
+    <string name="pack_need">Enter a per-day or total size, and the days.</string>
+    <string name="pack_remove">Remove pack</string>
+    <string name="helper_support">Still not working? Ask us</string>
 </resources>

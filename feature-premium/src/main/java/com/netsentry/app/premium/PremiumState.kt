@@ -13,6 +13,8 @@ data class PremiumState(
     /** Ads watched towards the day pass on [adPassDay]. */
     val adPassCount: Int = 0,
     val adPassDay: Long = 0L,
+    /** Google Play has told us the account's country at least once (until then nothing is offered). */
+    val countryKnown: Boolean = false,
 ) {
     /** Ads exist for this user at all: only in ad countries, and never for Pro owners. */
     val showAds: Boolean get() = adRegion && !pro
