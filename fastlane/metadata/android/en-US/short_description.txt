@@ -1,1 +1,1 @@
-Block trackers and see where every app connects. Private, on-device, no root.
+Block internet per app, stop trackers and save mobile data. No root needed.
