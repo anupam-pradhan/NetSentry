@@ -21,7 +21,7 @@ object Helper {
 
     fun onBlocked(uid: Int, domain: String?, now: Long = System.currentTimeMillis()) {
         val d = domain?.takeIf { it.isNotEmpty() } ?: return
-        if (recent.size > MAX_APPS && uid !in recent) recent.clear()
+        if (recent.size > MAX_APPS && !recent.containsKey(uid)) recent.clear()
         recent.compute(uid) { _, old ->
             val m = old.orEmpty()
             val hit = m[d]?.let { it.copy(count = it.count + 1, lastTime = now) } ?: BlockedHit(d, 1, now)
