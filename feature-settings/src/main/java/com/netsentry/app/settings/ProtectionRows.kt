@@ -67,7 +67,7 @@ internal fun LockdownRow() {
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         IconBadge(DesignR.drawable.ph_lock_simple, if (on) c.blocked else c.palette[3])
-        // Turning lockdown off is always allowed; turning it on needs Pro or a 24-hour unlock.
+        // Turning lockdown off is always allowed; turning it on needs Pro (free in ad countries).
         val allowed = rememberProOpen(Feature.Lockdown)
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.lockdown), style = NetSentry.type.body)

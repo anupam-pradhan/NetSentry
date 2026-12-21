@@ -48,7 +48,7 @@ internal fun RouteRow(uid: Int, name: String) {
             tint = if (route == Route.Direct) c.text else c.accentInk,
         )
         Text(stringResource(R.string.route_title), Modifier.weight(1f).padding(start = Spacing.m), style = NetSentry.type.body)
-        // Tor and Your VPN are Pro (or a 24-hour unlock). An app already on one keeps it until moved back to Direct.
+        // Tor and Your VPN are Pro (free in ad countries). An app already on one keeps it until moved back to Direct.
         val torOpen = rememberProOpen(Feature.Tor)
         val vpnOpen = rememberProOpen(Feature.VpnRouting)
         if (route == Route.Direct && !(torOpen && vpnOpen)) ProBadge()

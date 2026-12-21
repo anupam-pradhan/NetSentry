@@ -47,15 +47,14 @@ Nothing else is sent anywhere. There is no telemetry and no automatic crash repo
   Google Play whether a plan is active and which country your Play account is in; it never sees your
   payment details.
 - **Ads** are shown only when your Google Play country is one where the app is ad-supported, and never
-  when you have a plan. They are small banners on the main tabs and optional rewarded ads you choose to
-  watch to open a Pro feature for 24 hours. Ads are served by Google AdMob, which may use your advertising
+  when you have a plan. They are small banners on the main tabs and optional rewarded ads you can choose to
+  watch for an ad-free day. In those countries every feature is free; a plan only removes the ads. Ads are served by Google AdMob, which may use your advertising
   ID and IP address. Where the law requires it (for example in the EEA and UK) Google's consent form asks
   first, and you can change your choice later on the Pro screen → Ad privacy choices. You can also reset
   or delete your advertising ID in Android settings.
 - Ads and billing use NetSentry's own connection, which skips its VPN. The ad SDK never sees your other
   apps' traffic, NetSentry's history or your rules.
-- What NetSentry keeps on the phone for this: whether a plan is active, your Play country type, which
-  features you opened with an ad and until when, and today's ad-free-day count.
+- What NetSentry keeps on the phone for this: whether a plan is active, your Play country type, and today's ad-free-day count.
 
 ## Permissions
 

@@ -269,7 +269,7 @@ internal fun ToolScreen(
                         Modifier.weight(1f),
                     )
                     if (days) {
-                        // Days before today are Pro (or a 24-hour unlock); today stays free above.
+                        // Days before today are Pro (free in ad countries); today stays free above.
                         val pastOpen = rememberProOpen(Feature.History)
                         CalendarButton(active = calendarOpen || day != null, locked = !pastOpen) {
                             if (pastOpen || calendarOpen) calendarOpen = !calendarOpen else Pro.ask(Feature.History)

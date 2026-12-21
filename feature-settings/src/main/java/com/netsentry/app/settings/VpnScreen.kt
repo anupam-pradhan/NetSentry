@@ -122,7 +122,7 @@ fun VpnScreen(
                     uids.isEmpty() -> Text(stringResource(R.string.vpn_apps_none), style = NetSentry.type.body, color = c.muted)
                     else -> AppStack(uids, appIcon) { picking = route }
                 }
-                // Apps already on a route stay there (and can be taken off); adding apps needs Pro or a 24-hour unlock.
+                // Apps already on a route stay there (and can be taken off); adding apps needs Pro (free in ad countries).
                 val feature = proFeature(route)
                 val allowed = rememberProOpen(feature)
                 NetSentryButton(

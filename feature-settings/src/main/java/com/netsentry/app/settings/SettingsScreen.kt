@@ -316,7 +316,7 @@ internal fun AddListButton() {
     val context = LocalContext.current
     val c = NetSentry.colors
     var open by rememberSaveable { mutableStateOf(false) }
-    // Lists already added keep working; only adding a new one needs Pro (or a 24-hour unlock).
+    // Lists already added keep working; only adding a new one needs Pro (free in ad countries).
     val allowed = rememberProOpen(Feature.CustomLists)
     NetSentryButton(
         stringResource(R.string.settings_bl_add),

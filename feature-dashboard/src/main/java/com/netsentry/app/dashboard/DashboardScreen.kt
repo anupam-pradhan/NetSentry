@@ -367,7 +367,7 @@ private fun LockdownButton(modifier: Modifier = Modifier) {
     val running by Engine.running.collectAsState()
     val context = LocalContext.current
     val shape = RoundedCornerShape(Radii.medium)
-    // Turning lockdown off is always allowed; turning it on needs Pro or a 24-hour unlock.
+    // Turning lockdown off is always allowed; turning it on needs Pro (free in ad countries).
     val allowed = rememberProOpen(Feature.Lockdown)
     Box(
         modifier
