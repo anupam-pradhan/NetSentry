@@ -11,7 +11,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -83,7 +82,6 @@ fun UpdateBanner(modifier: Modifier = Modifier) {
                 .padding(horizontal = Spacing.l, vertical = Spacing.xs)
                 .clip(shape)
                 .background(c.surface)
-                .border(1.dp, c.accentInk.copy(alpha = 0.45f), shape)
                 .heightIn(min = 52.dp)
                 .padding(start = Spacing.l, end = Spacing.xs)
                 .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },

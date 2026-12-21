@@ -271,7 +271,6 @@ private fun Overview(
                         .fillMaxWidth()
                         .clip(card)
                         .background(c.surface)
-                        .border(1.dp, countryHue(d.country.iso, c.palette).copy(alpha = 0.5f), card)
                         .pressClick { onOpen(d.country.iso) }
                         .padding(Spacing.l),
                     verticalAlignment = Alignment.CenterVertically,

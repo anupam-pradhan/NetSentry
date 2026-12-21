@@ -9,7 +9,6 @@ import com.netsentry.app.design.figure
 import com.netsentry.app.design.BackBar
 import com.netsentry.app.design.contentWidth
 import com.netsentry.app.design.pressClick
-import androidx.compose.foundation.border
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.netsentry.app.design.Radii
@@ -137,7 +136,6 @@ internal fun AppDetail(
                     .then(shared.container(uid))
                     .clip(panel)
                     .background(c.surface)
-                    .border(1.dp, c.outline, panel)
                     .padding(Spacing.l),
                 verticalArrangement = Arrangement.spacedBy(Spacing.l),
             ) {
@@ -488,7 +486,6 @@ private fun ActionTile(title: String, body: String, modifier: Modifier, lead: @C
         modifier
             .clip(shape)
             .background(c.surface)
-            .border(1.dp, c.outline, shape)
             .pressClick(onClick = onClick)
             .heightIn(min = 64.dp)
             .padding(Spacing.m),

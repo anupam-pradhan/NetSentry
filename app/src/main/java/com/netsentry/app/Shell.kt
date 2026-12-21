@@ -25,7 +25,6 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -285,7 +284,7 @@ internal fun Shell(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onRep
         // The ad banner (ad countries only, main tabs only) sits just above the tab bar; both count as the bar's inset.
         Column(Modifier.align(Alignment.BottomCenter).onSizeChanged { barHeight = with(density) { it.height.toDp() } }) {
             UpdateBanner()
-            ProBanner(Modifier.padding(horizontal = Spacing.l))
+            ProBanner()
             BottomBar(tab, haze, Modifier) {
                 if (it == Tab.Apps && tab == Tab.Apps) openApp = null // re-tap the tab to get back to the list
                 returnTo = null

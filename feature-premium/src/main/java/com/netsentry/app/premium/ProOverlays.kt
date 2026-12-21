@@ -5,6 +5,7 @@ package com.netsentry.app.premium
 import com.netsentry.app.design.pressClick
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -70,12 +71,20 @@ fun ProBanner(modifier: Modifier = Modifier) {
     val now = rememberMinute()
     if (!(adsReady && !plans && state.bannerOn(now))) return
     val c = NetSentry.colors
-    androidx.compose.foundation.layout.Column(modifier, horizontalAlignment = androidx.compose.ui.Alignment.End) {
+    // A solid strip with rounded top corners, so page content never shows through around the ad.
+    androidx.compose.foundation.layout.Column(
+        modifier
+            .fillMaxWidth()
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
+            .background(c.background)
+            .padding(top = 8.dp, bottom = 4.dp),
+        horizontalAlignment = androidx.compose.ui.Alignment.End,
+    ) {
         // The way out of ads sits right where the ad is: three short ads clear the day, or a plan clears them for good.
         androidx.compose.material3.Text(
             androidx.compose.ui.res.stringResource(R.string.adfree_remove),
             Modifier
-                .padding(bottom = 6.dp)
+                .padding(bottom = 6.dp, end = 16.dp)
                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(percent = 50))
                 .background(c.surfaceVariant)
                 .pressClick { Pro.openPlans() }
@@ -83,6 +92,6 @@ fun ProBanner(modifier: Modifier = Modifier) {
             style = NetSentry.type.caption.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
             color = c.text,
         )
-        AdBanner(Pro.config.bannerId, Modifier)
+        AdBanner(Pro.config.bannerId, Modifier.align(androidx.compose.ui.Alignment.CenterHorizontally))
     }
 }

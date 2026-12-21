@@ -159,7 +159,6 @@ private fun ProHero(intro: String) {
             .clip(shape)
             .background(c.surface)
             .background(Brush.radialGradient(listOf(c.primary.copy(alpha = 0.18f), c.primary.copy(alpha = 0f))))
-            .border(1.dp, c.accentInk.copy(alpha = 0.4f), shape)
             .padding(Spacing.xl),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.m),
