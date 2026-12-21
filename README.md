@@ -148,9 +148,10 @@ are mature, capable tools, and NetSentry stands on Rethink's engine. NetSentry's
 Requirements: JDK 17, Android SDK with platform 37.2 (built-in Tor needs it).
 
 ```bash
-./gradlew assembleDebug        # debug APK
-./gradlew assembleRelease      # optimized APK (debug-signed unless release signing env vars are set)
-./gradlew detekt testDebugUnitTest
+./gradlew assembleGithubDebug     # debug APK, every blocklist
+./gradlew assembleGithubRelease   # GitHub release APKs (debug-signed unless release signing env vars are set)
+./gradlew bundlePlayRelease       # Google Play bundle: same app, no ad-blocking lists
+./gradlew detekt testGithubDebugUnitTest
 ```
 
 Release signing uses `NETSENTRY_KEYSTORE`, `NETSENTRY_KEYSTORE_PASSWORD`, `NETSENTRY_KEY_ALIAS` and

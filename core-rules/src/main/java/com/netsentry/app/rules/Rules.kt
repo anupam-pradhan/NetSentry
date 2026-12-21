@@ -49,6 +49,8 @@ object Rules {
     private lateinit var prefs: SharedPreferences
 
     fun init(context: Context) {
+        Store.init(context)
+        loadFeatureState(context)
         Blocklists.init(context)
         AppRules.init(context)
         Trackers.init(context)
@@ -59,13 +61,37 @@ object Rules {
         _domains.value = prefs.all.mapNotNull { (k, v) -> (v as? String)?.let { k to Verdict.valueOf(it) } }.toMap()
     }
 
-    /** Should a flow or query from [uid] to any of [names] be blocked? Safe from any thread. */
+    /**
+     * Should a flow or query from [uid] to any of [names] be blocked? Safe from any thread.
+     * Boot shield > temporary allow > per-app domain rule > per-app network rule > conditions
+     * (panic, focus, screen-off, foreground-only, roaming, data saver, schedules, caps, SIM)
+     * > global domain rule > blocklists > allow. IP/port/country rules are checked by the engine per flow.
+     */
     fun blocks(uid: Int, names: List<String>, cellular: Boolean): Boolean {
+        if (Shield.holds(uid)) return true
+        if (TempAllow.allows(uid, names)) return false
         val rules = _domains.value
         names.firstNotNullOfOrNull { lookup(rules, "$uid:", it) }?.let { return it == Verdict.Block }
         if (AppRules.blocks(uid, cellular)) return true
+        if (Policy.blocks(uid, cellular)) return true
         names.firstNotNullOfOrNull { lookup(rules, GLOBAL, it) }?.let { return it == Verdict.Block }
         return names.any(Blocklists::isBlocked)
+    }
+
+    /**
+     * One connection: like [blocks], with IP/CIDR/port and country rules checked right after the
+     * temporary allows (an explicit IP rule outranks domain rules and lists).
+     */
+    fun blocksConnection(uid: Int, names: List<String>, cellular: Boolean, ip: String, port: Int): Boolean {
+        if (Shield.holds(uid)) return true
+        if (!AppRules.isCore(uid) && !TempAllow.allows(uid, names)) {
+            when (Policy.ipVerdict(uid, ip, port)) {
+                Verdict.Block -> return true
+                Verdict.Allow -> return false
+                null -> Unit
+            }
+        }
+        return blocks(uid, names, cellular)
     }
 
     fun choice(uid: Int, domain: String): DomainChoice {
@@ -114,6 +140,13 @@ object Rules {
         reset("") // touches every app
     }
 
+    /** Backup/profile restore: replaces every domain rule. */
+    internal fun restore(rules: Map<String, Verdict>) {
+        prefs.edit().clear().apply { rules.forEach { (k, v) -> putString(k, v.name) } }.apply()
+        _domains.value = rules
+        reset("")
+    }
+
     fun everywhere(domain: String): Verdict? = _domains.value[GLOBAL + domain]
 
     /** Delete one stored rule by its key ("<uid>:<domain>" or "*:<domain>"). */
@@ -134,4 +167,13 @@ object Rules {
     }
 
     private const val GLOBAL = "*:"
+}
+
+/** Loads every new feature's saved state (idempotent). */
+private fun loadFeatureState(context: Context) {
+    listOf(
+        Features.store, TempAllow.store, Schedules.store, Policy.conditions, Policy.focusStore, Policy.panicStore,
+        Policy.saverStore, Policy.simStore, IpRules.store, CountryRules.store, DataCaps.capsStore, DataCaps.usageStore,
+        DataCaps.packStore, Profiles.store, Profiles.activeStore, PinLock.store,
+    ).forEach { it.load(context) }
 }

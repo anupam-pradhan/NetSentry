@@ -115,6 +115,12 @@ interface ConnectionDao {
     @Query("SELECT * FROM connections WHERE id > :after ORDER BY id LIMIT :limit")
     suspend fun page(after: Long, limit: Int): List<ConnectionRow>
 
+    @Query("SELECT COUNT(*) FROM connections WHERE blocked = 1 AND time >= :since")
+    suspend fun blockedSince(since: Long): Int
+
+    @Query("SELECT DISTINCT domain FROM connections WHERE time >= :since AND domain IS NOT NULL")
+    suspend fun domainsSince(since: Long): List<String>
+
     @Query("DELETE FROM connections WHERE time < :before")
     suspend fun deleteBefore(before: Long)
 

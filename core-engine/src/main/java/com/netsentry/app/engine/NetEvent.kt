@@ -71,8 +71,12 @@ object Engine {
         synchronized(pendingClosed) { pendingClosed.clear() }
     }
 
+    /** False in Lite mode: counts still go up, but events aren't queued for history. */
+    @Volatile internal var logging = true
+
     internal fun record(e: NetEvent) {
         if (e.blocked) blocked.incrementAndGet()
+        if (!logging) return
         synchronized(pendingNew) { if (pendingNew.size < MAX_PENDING) pendingNew.add(e) }
     }
 

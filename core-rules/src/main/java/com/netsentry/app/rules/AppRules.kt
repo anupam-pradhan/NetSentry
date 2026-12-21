@@ -85,6 +85,24 @@ object AppRules {
         Rules.reset(uid.toString())
     }
 
+    /** Backup/profile restore: replaces every per-app rule, exclusion and the lockdown state. */
+    internal fun restore(rules: Map<Int, AppRule>, excluded: Set<String>, lockdown: Boolean, allowed: Set<Int>) {
+        val e = prefs.edit()
+        _rules.value.keys.forEach { e.remove(it.toString()) }
+        rules.forEach { (uid, r) ->
+            val bits = (if (r.blockWifi) WIFI else 0) or (if (r.blockCellular) CELLULAR else 0)
+            if (bits != 0) e.putInt(uid.toString(), bits)
+        }
+        e.putStringSet(EXCLUDED, excluded).putBoolean(LOCKDOWN, lockdown)
+            .putStringSet(ALLOWED, allowed.map { it.toString() }.toSet()).apply()
+        _rules.value = rules.filterValues { it.blockWifi || it.blockCellular }
+        _lockdown.value = lockdown
+        _allowed.value = allowed
+        val restart = _excluded.value != excluded
+        _excluded.value = excluded
+        if (restart) Rules.restart() else Rules.reset("")
+    }
+
     /**
      * Android itself (UIDs below 10000 in any user profile) and unknown owners stay online in lockdown:
      * blocking them breaks network checks, time sync and DNS for everyone.

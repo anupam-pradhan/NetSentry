@@ -30,7 +30,19 @@ import com.celzero.firestack.intra.Mark
 import com.celzero.firestack.intra.PreMark
 import com.celzero.firestack.intra.Tunnel
 import com.celzero.firestack.settings.Settings
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
 import com.netsentry.app.rules.AppRules
+import com.netsentry.app.rules.BatteryGuard
+import com.netsentry.app.rules.Blocklists
+import com.netsentry.app.rules.DataCaps
+import com.netsentry.app.rules.Features
+import com.netsentry.app.rules.FirstMinute
+import com.netsentry.app.rules.Helper
+import com.netsentry.app.rules.PinLock
+import com.netsentry.app.rules.Policy
+import com.netsentry.app.rules.Profiles
+import com.netsentry.app.rules.Shield
 import com.netsentry.app.rules.Dns
 import com.netsentry.app.rules.Route
 import com.netsentry.app.rules.Routing
@@ -42,6 +54,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.net.Inet6Address
 import java.net.InetAddress
@@ -61,6 +74,22 @@ class NetSentryVpnService : VpnService(), Bridge {
     private var restarts: Job? = null
     private var tor: Job? = null
     private var detours: Job? = null
+    private var features: Job? = null
+    private var shieldJob: Job? = null
+    private var packages: PackageWatcher? = null
+
+    @Volatile private var roaming = false
+
+    @Volatile private var metered = false
+
+    @Volatile private var realCellular = false
+
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            val on = intent.action == Intent.ACTION_SCREEN_ON
+            Policy.setContext(Policy.context.copy(screenOn = on, foreground = if (on) Policy.context.foreground else null))
+        }
+    }
 
     @Volatile private var dnsTransport = Backend.Default
 
@@ -96,6 +125,7 @@ class NetSentryVpnService : VpnService(), Bridge {
             // Some devices report our own tunnel here; its DNS is us, so taking it would loop.
             if (cm.getNetworkCapabilities(network)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true) return
             useSystemDns(lp)
+            LeakProbe.underlyingIpv6 = hasIpv6(lp)
             // Moving between an IPv4-only and a dual-stack network: rebuild so v6 is routed (or dropped) to match.
             val has6 = hasIpv6(lp)
             underlying6 = has6
@@ -107,7 +137,12 @@ class NetSentryVpnService : VpnService(), Bridge {
 
         override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
             if (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return
-            val nowCellular = caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
+            realCellular = caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
+            metered = !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+            roaming = Build.VERSION.SDK_INT >= 28 && !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_ROAMING)
+            updateNetContext()
+            // Hotspot / metered Wi-Fi can count as mobile data (setting), so mobile-data rules apply there too.
+            val nowCellular = realCellular || (metered && Features.value.meteredAsMobile)
             if (nowCellular != cellular) {
                 cellular = nowCellular
                 // Wi-Fi vs mobile rules flip with the network: re-check apps that have one.
@@ -124,10 +159,14 @@ class NetSentryVpnService : VpnService(), Bridge {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {
+            Guard.setWanted(this, false)
             shutdown()
             return START_NOT_STICKY
         }
+        Guard.setWanted(this, true)
         if (tunnel == null) {
+            // Boot shield: nothing goes out until the blocklists are loaded (or a timeout passes).
+            if (Features.value.bootShield && (intent?.getBooleanExtra(EXTRA_SHIELD, false) == true || !Blocklists.ready.value)) holdShield()
             // Foreground first: if connect() fails we can still stop cleanly instead of
             // tripping ForegroundServiceDidNotStartInTimeException.
             goForeground()
@@ -143,13 +182,30 @@ class NetSentryVpnService : VpnService(), Bridge {
         return START_STICKY
     }
 
+    private fun holdShield() {
+        Shield.hold()
+        shieldJob?.cancel()
+        shieldJob = CoroutineScope(Dispatchers.Default).launch {
+            kotlinx.coroutines.withTimeoutOrNull(SHIELD_TIMEOUT_MS) { Blocklists.ready.first { it } }
+            Shield.release()
+        }
+    }
+
+    private fun updateNetContext() {
+        val ctx = Policy.context
+        Policy.setContext(ctx.copy(roaming = roaming, dataSubId = runCatching { Sims.activeDataSubId() }.getOrDefault(-1), ssid = if (realCellular) null else Ssid.current(this)))
+    }
+
     private fun connect() {
         val lp = cm.getLinkProperties(cm.activeNetwork)
         // Only claim IPv6 when the real network has it; then route all global unicast v6 so none leaks.
         // On a rebuild the active network can briefly be our own VPN, so prefer what the callback last saw.
         cellular = cm.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true
+        realCellular = cellular
         val has6 = underlying6 ?: hasIpv6(lp)
         tunnelHas6 = has6
+        LeakProbe.tunnelIpv6 = has6
+        LeakProbe.underlyingIpv6 = has6
 
         val builder = Builder()
             .setSession(getString(R.string.engine_session))
@@ -198,6 +254,46 @@ class NetSentryVpnService : VpnService(), Bridge {
             BuiltInTor.state.collect { useTor(it) }
         }
         counter = watchNotification()
+        startFeatures()
+    }
+
+    /** Receivers, capture hook and the slow loop behind the new features (all stopped in [teardown]). */
+    private fun startFeatures() {
+        val t = tunnel ?: return
+        Capture.attach(Capture.firestackSetter(t))
+        Engine.logging = !Features.value.liteMode
+        if (Build.VERSION.SDK_INT >= 29) Guard.setAlwaysOn(AlwaysOnState(true, isAlwaysOn, isLockdownEnabled))
+        registerSystemReceiver(this, screenReceiver, IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF) })
+        packages = PackageWatcher(this).also { it.register() }
+        Policy.setContext(Policy.context.copy(screenOn = getSystemService(PowerManager::class.java).isInteractive))
+        updateNetContext()
+        features = CoroutineScope(Dispatchers.Default).launch {
+            launch { DataCaps.alerts.collect { Notifier.cap(this@NetSentryVpnService, it) } }
+            launch { Policy.focus.collect { if (it.active(System.currentTimeMillis())) Notifier.focus(this@NetSentryVpnService, it) else Notifier.cancelFocus(this@NetSentryVpnService) } }
+            launch { Features.settings.collect { Engine.logging = !it.liteMode } }
+            var ticks = 0L
+            while (true) {
+                delay(TICK_MS)
+                ticks++
+                featureTick(ticks)
+            }
+        }
+    }
+
+    private fun featureTick(ticks: Long) {
+        val now = System.currentTimeMillis()
+        val lite = Features.value.liteMode
+        if (!lite) Bandwidth.tick(now)
+        FirstMinute.finishDue(now).forEach { Notifier.firstMinute(this, it) }
+        val ctx = Policy.context
+        val needForeground = Policy.dataSaver.value.on || Policy.appConditions.value.values.any { it.foregroundOnly }
+        if (needForeground && ctx.screenOn) Policy.setContext(ctx.copy(foreground = ForegroundApps.current(this, now)))
+        if (ticks % FLUSH_TICKS == 0L) DataCaps.flush()
+        if (ticks % MINUTE_TICKS == 0L) {
+            updateNetContext()
+            Profiles.autoSwitch(this, Policy.context, now)
+            DataCaps.packStatus()?.let { Notifier.pack(this, it) }
+        }
     }
 
     /**
@@ -336,7 +432,15 @@ class NetSentryVpnService : VpnService(), Bridge {
     }
 
     private fun teardown() {
-        listOfNotNull(counter, resets, restarts, tor, detours).forEach { it.cancel() }
+        listOfNotNull(counter, resets, restarts, tor, detours, features, shieldJob).forEach { it.cancel() }
+        features = null
+        shieldJob = null
+        Shield.release()
+        runCatching { unregisterReceiver(screenReceiver) }
+        packages?.unregister()
+        packages = null
+        Capture.detach()
+        DataCaps.flush()
         counter = null
         resets = null
         restarts = null
@@ -361,7 +465,12 @@ class NetSentryVpnService : VpnService(), Bridge {
         stopSelf()
     }
 
-    override fun onRevoke() = shutdown() // another VPN took over, or the user revoked consent
+    override fun onRevoke() { // another VPN took over, or the user revoked consent
+        PinLock.markTampered("revoked")
+        if (PinLock.state.value.tampered) Notifier.tampered(this) else Notifier.stopped(this)
+        Guard.setWanted(this, false)
+        shutdown()
+    }
 
     override fun onDestroy() {
         if (tunnel != null) shutdown()
@@ -375,11 +484,14 @@ class NetSentryVpnService : VpnService(), Bridge {
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL, getString(R.string.engine_channel), NotificationManager.IMPORTANCE_LOW),
         )
-        val stop = PendingIntent.getService(
-            this, 0, Intent(this, javaClass).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE,
-        )
         val open = packageManager.getLaunchIntentForPackage(packageName)?.let {
             PendingIntent.getActivity(this, 0, it, PendingIntent.FLAG_IMMUTABLE)
+        }
+        // With a PIN set, Stop opens the app (which asks for the PIN) instead of stopping straight away.
+        val stop = if (PinLock.state.value.enabled && open != null) {
+            open
+        } else {
+            PendingIntent.getService(this, 0, Intent(this, javaClass).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE)
         }
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_shield_check)
@@ -441,13 +553,29 @@ class NetSentryVpnService : VpnService(), Bridge {
         // An app talking to its own encrypted resolver would skip every rule below, so that's refused too.
         val bypass = !toOurDns && uid != Process.myUid() && Dns.config.value.stopBypass &&
             Dns.isBypass(names, host(dst), port(dst))
+        if (bypass) LeakProbe.dohAttempt(uid)
         val route = if (toOurDns) Route.Direct else Routing.route(uid)
+        // Domain rules plus IP/CIDR/port and country rules (Pro) for this connection.
+        val ruled = !toOurDns && Rules.blocksConnection(uid, names, cellular, host(dst), port(dst))
         // Tor carries TCP only, so a Tor app's UDP (QUIC, mostly) is refused; it retries over TCP.
-        val blocked = !toOurDns && (bypass || Rules.blocks(uid, names, cellular) || (route == Route.Tor && protocol == UDP))
+        val blocked = !toOurDns && (bypass || ruled || (route == Route.Tor && protocol == UDP))
         if (!toOurDns) {
-            Engine.record(
-                NetEvent(cid, System.currentTimeMillis(), uid, protocolName(protocol), names.firstOrNull(), dst, blocked),
-            )
+            val now = System.currentTimeMillis()
+            val domain = names.firstOrNull()
+            FirstMinute.onEvent(uid, domain ?: host(dst), blocked, now)
+            if (blocked) {
+                Helper.onBlocked(uid, domain, now)
+                // Battery guard: a noisy app's refused attempts are only sampled into the log.
+                val quiet = BatteryGuard.onBlocked(uid, now)
+                if (!quiet || ids.get() % QUIET_SAMPLE == 0L) {
+                    Engine.record(NetEvent(cid, now, uid, protocolName(protocol), domain, dst, true))
+                } else {
+                    Engine.blocked.incrementAndGet()
+                }
+            } else {
+                Bandwidth.opened(cid, uid)
+                Engine.record(NetEvent(cid, now, uid, protocolName(protocol), domain, dst, false))
+            }
         }
         return Mark().apply {
             pidcsv = route(toOurDns, blocked, route)
@@ -478,6 +606,7 @@ class NetSentryVpnService : VpnService(), Bridge {
 
     override fun postflow(s: FlowSummary?) {
         if (s == null) return
+        Bandwidth.closed(s.id, s.tx + s.rx)?.let { owner -> DataCaps.record(owner, cellular, s.tx + s.rx) }
         // rtt is in ms; a non-empty msg means the connection ended with an error.
         Engine.closed(Closed(s.id, up = s.tx, down = s.rx, rttMs = s.rtt.toInt().takeIf { it > 0 }, failed = s.msg.isNotBlank()))
     }
@@ -509,15 +638,27 @@ class NetSentryVpnService : VpnService(), Bridge {
     override fun onResponse(s: DNSSummary?) {
         val name = normalize(s?.qName ?: return)
         if (name.isEmpty()) return
+        val uid = s.uid.toIntOrNull() ?: UNKNOWN_UID
+        val now = System.currentTimeMillis()
+        val blocked = queryBlocked(s.uid, name)
+        FirstMinute.onEvent(uid, name, blocked, now)
+        if (blocked) {
+            Helper.onBlocked(uid, name, now)
+            if (Features.value.malwareAlerts && Blocklists.isMalware(name)) Notifier.malware(this, uid, name)
+            if (BatteryGuard.onBlocked(uid, now) && ids.get() % QUIET_SAMPLE != 0L) {
+                Engine.blocked.incrementAndGet()
+                return
+            }
+        }
         Engine.record(
             NetEvent(
                 id = "d" + ids.incrementAndGet(),
-                time = System.currentTimeMillis(),
-                uid = s.uid.toIntOrNull() ?: UNKNOWN_UID,
+                time = now,
+                uid = uid,
                 kind = "dns",
                 domain = name,
                 target = s.rData.ifEmpty { "no answer" },
-                blocked = queryBlocked(s.uid, name),
+                blocked = blocked,
                 latencyMs = (s.latency * MS_PER_S).toInt().takeIf { it > 0 },
                 failed = s.rData.isEmpty(),
             ),
@@ -541,8 +682,9 @@ class NetSentryVpnService : VpnService(), Bridge {
     override fun onProxyUpdated(id: String, handle: String) = Unit
 
     companion object {
-        fun start(context: Context) {
-            context.startForegroundService(Intent(context, NetSentryVpnService::class.java))
+        /** [shield] = block everything until the rules are loaded (boot start). */
+        fun start(context: Context, shield: Boolean = false) {
+            context.startForegroundService(Intent(context, NetSentryVpnService::class.java).putExtra(EXTRA_SHIELD, shield))
         }
 
         fun stop(context: Context) {
@@ -551,6 +693,12 @@ class NetSentryVpnService : VpnService(), Bridge {
 
         private const val TAG = "NetSentryVpn"
         private const val ACTION_STOP = "com.netsentry.app.engine.STOP"
+        private const val EXTRA_SHIELD = "shield"
+        private const val SHIELD_TIMEOUT_MS = 20_000L
+        private const val TICK_MS = 2_000L
+        private const val FLUSH_TICKS = 15L // 30 s
+        private const val MINUTE_TICKS = 30L
+        private const val QUIET_SAMPLE = 20L
         private const val CHANNEL = "status"
         private const val NOTIFICATION_ID = 1
         private const val MTU = 1500

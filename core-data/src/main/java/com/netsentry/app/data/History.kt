@@ -10,6 +10,10 @@ import android.os.PowerManager
 import androidx.room.Room
 import com.netsentry.app.engine.Engine
 import com.netsentry.app.engine.NetEvent
+import com.netsentry.app.rules.Features
+import com.netsentry.app.rules.Rules
+import com.netsentry.app.rules.retentionCutoff
+import com.netsentry.app.rules.summarizeTrackers
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -44,6 +48,8 @@ object History {
     fun init(context: Context) {
         if (!started.compareAndSet(false, true)) return
         val app = context.applicationContext
+        Rules.init(app) // loads Features (retention, digest)
+        DigestJob.schedule(app)
         dao = Room.databaseBuilder(app, NetSentryDb::class.java, "netsentry.db").fallbackToDestructiveMigration(true).build().connections()
         val power = app.getSystemService(PowerManager::class.java)
         scope.launch {
@@ -65,7 +71,7 @@ object History {
                 sincePrune += FLUSH_MS
                 if (sincePrune > PRUNE_EVERY_MS) {
                     sincePrune = 0
-                    dao.deleteBefore(System.currentTimeMillis() - TimeUnit.DAYS.toMillis(KEEP_DAYS))
+                    dao.deleteBefore(retentionCutoff(Features.value.logRetentionDays, System.currentTimeMillis()))
                     dao.keepNewest(KEEP_ROWS)
                 }
             }
@@ -100,6 +106,18 @@ object History {
 
     /** When this process started: the "this session" range. */
     val sessionStart = System.currentTimeMillis()
+
+    /** Prune now with the current retention setting (call after the user changes it). */
+    fun applyRetention() {
+        scope.launch { dao.deleteBefore(retentionCutoff(Features.value.logRetentionDays, System.currentTimeMillis())) }
+    }
+
+    /** Weekly digest numbers: blocked connections, trackers and tracker companies over the last 7 days. */
+    suspend fun weekSummary(now: Long = System.currentTimeMillis()): Triple<Int, Int, Int> = withContext(Dispatchers.IO) {
+        val since = now - TimeUnit.DAYS.toMillis(WEEK_DAYS)
+        val t = summarizeTrackers(dao.domainsSince(since))
+        Triple(dao.blockedSince(since), t.trackers, t.companies)
+    }
 
     /** Delete all saved history (and the engine's in-memory list). */
     fun clear() {
@@ -222,7 +240,6 @@ object History {
     private const val FLUSH_SCREEN_OFF_MS = 30_000L
     private const val FLUSH_IDLE_MS = 10_000L
     private const val PRUNE_EVERY_MS = 3_600_000L
-    private const val KEEP_DAYS = 30L
     private const val WEEK_DAYS = 7L
     private const val KEEP_ROWS = 200_000
     private const val RECENT_ROWS = 1_000

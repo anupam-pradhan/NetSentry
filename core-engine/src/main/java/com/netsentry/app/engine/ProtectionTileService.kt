@@ -36,7 +36,8 @@ class ProtectionTileService : TileService() {
 
     private fun toggle() {
         when {
-            Engine.running.value -> NetSentryVpnService.stop(this)
+            // With a PIN set, stopping goes through the app (which asks for it).
+            Engine.running.value -> if (com.netsentry.app.rules.PinLock.state.value.enabled) openApp() else NetSentryVpnService.stop(this)
             // Android's VPN consent needs an activity, so the first start goes through the app.
             VpnService.prepare(this) != null -> openApp()
             // Android can refuse a background start; the app can always start it.

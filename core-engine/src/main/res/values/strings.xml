@@ -12,4 +12,52 @@
     <string name="engine_tile">Protection</string>
     <string name="engine_tile_on">On</string>
     <string name="engine_tile_off">Off</string>
+    <!-- New features: notification channels and texts -->
+    <string name="ch_new_apps">New apps</string>
+    <string name="ch_alerts">Security alerts</string>
+    <string name="ch_digest">Weekly privacy digest</string>
+    <string name="ch_caps">Data limits</string>
+    <string name="ch_focus">Focus mode</string>
+    <string name="n_new_app_title">%1$s was installed</string>
+    <string name="n_new_app_text">It can use the internet. Choose what it may do.</string>
+    <string name="n_new_app_blocked_text">Blocked by your default for new apps.</string>
+    <string name="n_new_app_wifi_text">Wi-Fi only, by your default for new apps.</string>
+    <string name="n_update_internet_title">%1$s can now use the internet</string>
+    <string name="n_update_internet_text">Its latest update added internet access.</string>
+    <string name="a_block">Block</string>
+    <string name="a_allow">Allow</string>
+    <string name="a_wifi_only">Wi-Fi only</string>
+    <string name="a_allow_30">Allow 30 min</string>
+    <string name="a_end_early">End now</string>
+    <string name="a_turn_on">Turn on</string>
+    <string name="n_malware_title">Dangerous site blocked</string>
+    <string name="n_malware_text">%1$s tried to reach %2$s, a known malware or phishing site.</string>
+    <string name="n_stopped_title">Protection is off</string>
+    <string name="n_stopped_text">NetSentry stopped. Tap to turn it back on.</string>
+    <string name="n_tamper_title">Protection was turned off</string>
+    <string name="n_tamper_text">NetSentry was stopped while your PIN lock was on.</string>
+    <string name="n_cap_warn_title">%1$s used 80%% of its data limit</string>
+    <string name="n_cap_full_title">%1$s reached its data limit</string>
+    <string name="n_cap_text">%1$s used on %2$s this %3$s.</string>
+    <string name="n_cap_blocked">Blocked until the limit resets.</string>
+    <string name="n_pack_warn_title">80%% of your mobile pack used</string>
+    <string name="n_pack_full_title">Mobile pack used up</string>
+    <string name="n_pack_text">%1$s left today.</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">mobile data</string>
+    <string name="period_day">day</string>
+    <string name="period_month">month</string>
+    <string name="n_digest_title">Your week in privacy</string>
+    <string name="n_digest_text">%1$d connections blocked. %2$d trackers from %3$d companies.</string>
+    <string name="n_focus_title">Focus mode</string>
+    <plurals name="n_focus_text">
+        <item quantity="one">%d app is offline until the timer ends.</item>
+        <item quantity="other">%d apps are offline until the timer ends.</item>
+    </plurals>
+    <string name="n_first_minute_title">%1$s\'s first minute</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="one">Contacted %d server.</item>
+        <item quantity="other">Contacted %d servers.</item>
+    </plurals>
+    <string name="panic_tile">Block all</string>
 </resources>

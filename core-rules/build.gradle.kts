@@ -12,5 +12,6 @@ android {
 
 dependencies {
     api(libs.coroutines.core)
+    implementation(libs.serialization.json)
     testImplementation(libs.junit)
 }

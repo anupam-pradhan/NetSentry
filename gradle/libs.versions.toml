@@ -11,6 +11,8 @@ coroutines = "1.11.0"
 # Pinned commit build from Maven Central; same pin Rethink ships (rethink-app/gradle.properties).
 firestack = "d3d530ea3e"
 junit = "4.13.2"
+# JSON for rules backup/export (element API only, no compiler plugin). Apache-2.0.
+serialization = "1.9.0"
 room = "2.8.5"
 # KSP2, decoupled from the Kotlin version; needed for Room's compiler.
 ksp = "2.3.12"
@@ -37,6 +39,7 @@ activity-compose = { module = "androidx.activity:activity-compose", version.ref 
 coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 firestack = { module = "com.celzero:firestack", version.ref = "firestack" }
 junit = { module = "junit:junit", version.ref = "junit" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }

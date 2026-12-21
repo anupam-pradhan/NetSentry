@@ -2,13 +2,13 @@
 
 ## Automated
 ```bash
-./gradlew detekt testDebugUnitTest
+./gradlew detekt testGithubDebugUnitTest
 ```
 Covers colour contrast, GeoIP lookups against the bundled data, blocklist parsing and matching,
 and rule precedence.
 
 ## On a device (VPN behaviour is unreliable on emulators)
-1. Install: `./gradlew assembleRelease` then `adb install -r app/build/outputs/apk/release/app-release.apk`.
+1. Install: `./gradlew assembleGithubRelease` then `adb install -r app/build/outputs/apk/github/release/app-github-universal-release.apk`.
 2. Turn protection on. Browse; the Live log fills and apps appear with icons.
 3. Settings → enable a blocklist. Visit a listed tracker (for example `doubleclick.net`): it fails, and
    the log shows it as Blocked.

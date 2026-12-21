@@ -23,7 +23,17 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** A downloadable list. Nothing is bundled: lists come from their publishers when switched on. */
-data class BlocklistSource(val id: String, val name: String, val url: String, val license: String, val custom: Boolean = false)
+/** What a list blocks. Ads lists are left out of the Play build ([Store.isPlay]). */
+enum class ListCategory { Ads, Trackers, Malware, Adult, Gambling, Social, Gaming, Custom }
+
+data class BlocklistSource(
+    val id: String,
+    val name: String,
+    val url: String,
+    val license: String,
+    val custom: Boolean = false,
+    val category: ListCategory = if (custom) ListCategory.Custom else ListCategory.Ads,
+)
 
 data class BlocklistState(
     val enabled: Boolean = false,
@@ -38,7 +48,8 @@ data class BlocklistState(
  * (switches). Both live in one process, so this is a plain object; [init] is idempotent.
  */
 object Blocklists {
-    val catalog = listOf(
+    /** Every built-in list. Licences checked 2026-12: GPL-3.0 (HaGeZi, OISD), MIT (StevenBlack), Unlicense (Block List Project). */
+    val fullCatalog = listOf(
         BlocklistSource(
             "hagezi-light", "HaGeZi Light",
             "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/light-onlydomains.txt", "GPL-3.0",
@@ -49,14 +60,68 @@ object Blocklists {
         ),
         BlocklistSource("stevenblack", "StevenBlack Unified", "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts", "MIT"),
         BlocklistSource("oisd-small", "OISD Small", "https://small.oisd.nl/domainswild", "GPL-3.0"),
+        BlocklistSource(
+            "blp-tracking", "Block List Project Tracking",
+            "https://blocklistproject.github.io/Lists/alt-version/tracking-nl.txt", "Unlicense", category = ListCategory.Trackers,
+        ),
+        BlocklistSource(
+            "hagezi-tif-medium", "HaGeZi Threat Intelligence (medium)",
+            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.medium-onlydomains.txt", "GPL-3.0",
+            category = ListCategory.Malware,
+        ),
+        BlocklistSource(
+            "blp-malware", "Block List Project Malware",
+            "https://blocklistproject.github.io/Lists/alt-version/malware-nl.txt", "Unlicense", category = ListCategory.Malware,
+        ),
+        BlocklistSource(
+            "blp-phishing", "Block List Project Phishing",
+            "https://blocklistproject.github.io/Lists/alt-version/phishing-nl.txt", "Unlicense", category = ListCategory.Malware,
+        ),
+        BlocklistSource(
+            "blp-scam", "Block List Project Scam",
+            "https://blocklistproject.github.io/Lists/alt-version/scam-nl.txt", "Unlicense", category = ListCategory.Malware,
+        ),
+        BlocklistSource(
+            "hagezi-nsfw", "HaGeZi NSFW",
+            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/nsfw-onlydomains.txt", "GPL-3.0", category = ListCategory.Adult,
+        ),
+        BlocklistSource(
+            "hagezi-gambling", "HaGeZi Gambling",
+            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling-onlydomains.txt", "GPL-3.0",
+            category = ListCategory.Gambling,
+        ),
+        BlocklistSource(
+            "hagezi-social", "HaGeZi Social Networks",
+            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/social-onlydomains.txt", "GPL-3.0",
+            category = ListCategory.Social,
+        ),
+        BlocklistSource(
+            "blp-fortnite", "Block List Project Fortnite",
+            "https://blocklistproject.github.io/Lists/alt-version/fortnite-nl.txt", "Unlicense", category = ListCategory.Gaming,
+        ),
     )
 
-    private val _sources = MutableStateFlow(catalog)
+    /** The lists this build offers: the Play build has no ad-blocking lists. */
+    val catalog: List<BlocklistSource> get() = catalogFor(Store.isPlay)
+
+    fun catalogFor(play: Boolean) = if (play) fullCatalog.filterNot { it.category == ListCategory.Ads } else fullCatalog
+
+    private val _ready = MutableStateFlow(false)
+
+    /** True once the enabled lists are loaded into the matcher (the boot shield waits for this). */
+    val ready: StateFlow<Boolean> = _ready.asStateFlow()
+
+    @Volatile private var malware = DomainSet(emptySet())
+
+    /** True when [domain] is on an enabled malware/phishing list (for the alert notification). */
+    fun isMalware(domain: String): Boolean = malware.matches(domain)
+
+    private val _sources = MutableStateFlow(fullCatalog)
 
     /** The built-in lists, then any the user added by URL. */
     val sources: StateFlow<List<BlocklistSource>> = _sources.asStateFlow()
 
-    private val _states = MutableStateFlow(catalog.associate { it.id to BlocklistState() })
+    private val _states = MutableStateFlow(fullCatalog.associate { it.id to BlocklistState() })
     val states: StateFlow<Map<String, BlocklistState>> = _states.asStateFlow()
 
     @Volatile private var matcher = DomainSet(emptySet())
@@ -184,10 +249,15 @@ object Blocklists {
     /** Re-reads every enabled list into one matcher; swapped in atomically when ready. */
     private suspend fun rebuild() = lock.withLock {
         val all = HashSet<String>()
+        val bad = HashSet<String>()
+        val malwareIds = _sources.value.filter { it.category == ListCategory.Malware }.map { it.id }.toSet()
         _states.value.filterValues { it.enabled }.keys.forEach { id ->
             file(id).takeIf { it.exists() }?.useLines { BlocklistParser.parse(it, all) }
+            if (id in malwareIds) file(id).takeIf { it.exists() }?.useLines { BlocklistParser.parse(it, bad) }
         }
         matcher = DomainSet(all)
+        malware = DomainSet(bad)
+        _ready.value = true
         Rules.reset("") // lists affect every app
     }
 

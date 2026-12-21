@@ -43,3 +43,9 @@ Exodus Privacy tracker data, Disconnect list, StevenBlack / HaGeZi / OISD blockl
 - Manrope and Space Grotesk come from https://github.com/google/fonts (`ofl/manrope`, `ofl/spacegrotesk`),
   SIL Open Font License 1.1. The OFL allows bundling in an app; the fonts may not be sold on their own.
   Their OFL texts ship in `core-design/src/main/assets/licenses/`.
+
+## Added 2026-12 (engine features)
+
+- kotlinx-serialization-json (Apache-2.0): rules backup JSON.
+- Block List Project lists (Unlicense), downloaded at runtime only: tracking, malware, phishing, scam, fortnite.
+- HaGeZi TIF medium, NSFW, gambling, social (GPL-3.0), downloaded at runtime only.

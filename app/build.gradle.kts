@@ -74,8 +74,26 @@ android {
         }
     }
 
+    // Two store builds, same applicationId. "play" ships no ad-blocking lists (Google Play policy on
+    // interfering with other apps' ads); "github" keeps every list. Library code reads the store from the
+    // netsentry_store string (core-rules Store), the app from BuildConfig.STORE.
+    flavorDimensions += "store"
+    productFlavors {
+        create("play") {
+            dimension = "store"
+            buildConfigField("String", "STORE", "\"play\"")
+            resValue("string", "netsentry_store", "play")
+        }
+        create("github") {
+            dimension = "store"
+            buildConfigField("String", "STORE", "\"github\"")
+            resValue("string", "netsentry_store", "github")
+        }
+    }
+
     buildFeatures.compose = true
     buildFeatures.buildConfig = true
+    buildFeatures.resValues = true
 }
 
 dependencies {
