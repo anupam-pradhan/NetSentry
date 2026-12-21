@@ -55,7 +55,7 @@
     <string name="settings_privacy">Kebijakan privasi</string>
     <string name="settings_terms">Ketentuan penggunaan</string>
     <string name="settings_credits_title">Kredit open source</string>
-    <string name="settings_credits">NetSentry adalah perangkat lunak bebas di bawah GNU GPL v3. Berbasis Warden karya sammyZi (GPL-3.0), dengan perubahan. Mesin: firestack (MPL-2.0). Geolokasi IP oleh DB-IP.com (CC BY 4.0). Peta: Natural Earth. Font: Manrope, Space Grotesk (OFL). Ikon: Lucide (ISC).</string>
+    <string name="settings_credits">NetSentry adalah perangkat lunak bebas di bawah GNU GPL v3. Berbasis Warden karya sammyZi (GPL-3.0), dengan perubahan. Mesin: firestack (MPL-2.0). Geolokasi IP oleh DB-IP.com (CC BY 4.0). Peta: Natural Earth. Font: Manrope, Barlow Condensed (OFL). Ikon: Lucide (ISC).</string>
     <string name="settings_source">Kode sumber (GPL-3.0)</string>
     <string name="settings_version">Versi %1$s</string>
     <string name="dns_title">DNS</string>

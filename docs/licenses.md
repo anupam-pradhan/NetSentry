@@ -21,7 +21,7 @@ Every dependency, dataset and asset is checked before use. "Checked" = date the 
 | [Haze](https://github.com/chrisbanes/haze) (`haze`, `haze-blur` 2.0.1) | Frosted tab bar (backdrop blur) | Apache-2.0 | Yes | Last push 2026-10-29, ~2.6k stars. GPU RenderEffect on API 31+, translucent fallback below. | 2026-10-30 |
 | kotlinx.coroutines | Flows, concurrency | Apache-2.0 | Yes | JetBrains | 2026-10-29 |
 | [Manrope](https://github.com/googlefonts/manrope) | UI font (variable TTF `res/font/manrope.ttf`) | SIL OFL 1.1 | Yes (+ `assets/licenses/OFL-Manrope.txt`) | From google/fonts | 2026-12-21 |
-| [Space Grotesk](https://github.com/floriankarsten/space-grotesk) | Display face: screen titles, big numbers, highlighted words (variable TTF `res/font/space_grotesk.ttf`) | SIL OFL 1.1 | Yes (+ `assets/licenses/OFL-SpaceGrotesk.txt`) | From google/fonts | 2026-12-21 |
+| [Barlow Condensed](https://github.com/jpt/barlow) | Numeral face: every big number (static TTFs `res/font/barlow_condensed_medium.ttf`, `barlow_condensed_semibold.ttf`) | SIL OFL 1.1 | Yes (+ `assets/licenses/OFL-BarlowCondensed.txt`) | From google/fonts | 2026-12-21 |
 | DB-IP IP to Country Lite | Offline IP-to-country (`assets/geo`) | CC BY 4.0 | Yes, credited in Settings → About | Monthly releases | 2026-10-29 |
 | Natural Earth (land, admin-0) | Globe land dots, country centroids | Public domain | Yes | | 2026-10-29 |
 | Cloudflare / Google / CloudFront / Fastly IP ranges | Anycast edge detection (`assets/geo/cdn.tsv`) | Published facts by each network | Yes | Rebuild with tools/geo/build_cdn.py | 2026-10-30 |
@@ -40,7 +40,7 @@ Exodus Privacy tracker data, Disconnect list, StevenBlack / HaGeZi / OISD blockl
 
 ## Fonts
 
-- Manrope and Space Grotesk come from https://github.com/google/fonts (`ofl/manrope`, `ofl/spacegrotesk`),
+- Manrope and Barlow Condensed come from https://github.com/google/fonts (`ofl/manrope`, `ofl/barlowcondensed`),
   SIL Open Font License 1.1. The OFL allows bundling in an app; the fonts may not be sold on their own.
   Their OFL texts ship in `core-design/src/main/assets/licenses/`.
 

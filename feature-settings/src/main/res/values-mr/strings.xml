@@ -55,7 +55,7 @@
     <string name="settings_privacy">प्रायव्हसी धोरण</string>
     <string name="settings_terms">वापराच्या अटी</string>
     <string name="settings_credits_title">ओपन-सोर्स श्रेय</string>
-    <string name="settings_credits">NetSentry हे GNU GPL v3 अंतर्गत मुक्त सॉफ्टवेअर आहे. हे sammyZi यांच्या Warden (GPL-3.0) वर आधारित आहे, बदलांसह. इंजिन: firestack (MPL-2.0). IP जिओलोकेशन: DB-IP.com (CC BY 4.0). नकाशा: Natural Earth. फॉन्ट: Manrope, Space Grotesk (OFL). आयकॉन: Lucide (ISC).</string>
+    <string name="settings_credits">NetSentry हे GNU GPL v3 अंतर्गत मुक्त सॉफ्टवेअर आहे. हे sammyZi यांच्या Warden (GPL-3.0) वर आधारित आहे, बदलांसह. इंजिन: firestack (MPL-2.0). IP जिओलोकेशन: DB-IP.com (CC BY 4.0). नकाशा: Natural Earth. फॉन्ट: Manrope, Barlow Condensed (OFL). आयकॉन: Lucide (ISC).</string>
     <string name="settings_source">सोर्स कोड (GPL-3.0)</string>
     <string name="settings_version">आवृत्ती %1$s</string>
     <string name="dns_title">DNS</string>

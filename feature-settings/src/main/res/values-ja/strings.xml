@@ -55,7 +55,7 @@
     <string name="settings_privacy">プライバシーポリシー</string>
     <string name="settings_terms">利用規約</string>
     <string name="settings_credits_title">オープンソースのクレジット</string>
-    <string name="settings_credits">NetSentry は GNU GPL v3 のフリーソフトウェアです。sammyZi による Warden (GPL-3.0) を元に変更を加えています。エンジン: firestack (MPL-2.0)。IP 位置情報: DB-IP.com (CC BY 4.0)。地図: Natural Earth。フォント: Manrope, Space Grotesk (OFL)。アイコン: Lucide (ISC)。</string>
+    <string name="settings_credits">NetSentry は GNU GPL v3 のフリーソフトウェアです。sammyZi による Warden (GPL-3.0) を元に変更を加えています。エンジン: firestack (MPL-2.0)。IP 位置情報: DB-IP.com (CC BY 4.0)。地図: Natural Earth。フォント: Manrope, Barlow Condensed (OFL)。アイコン: Lucide (ISC)。</string>
     <string name="settings_source">ソースコード (GPL-3.0)</string>
     <string name="settings_version">バージョン %1$s</string>
     <string name="dns_title">DNS</string>

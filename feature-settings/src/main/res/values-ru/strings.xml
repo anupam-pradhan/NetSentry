@@ -55,7 +55,7 @@
     <string name="settings_privacy">Политика конфиденциальности</string>
     <string name="settings_terms">Условия использования</string>
     <string name="settings_credits_title">Открытый исходный код</string>
-    <string name="settings_credits">NetSentry — свободное ПО под лицензией GNU GPL v3. Основан на Warden от sammyZi (GPL-3.0) с изменениями. Движок: firestack (MPL-2.0). Геолокация IP: DB-IP.com (CC BY 4.0). Карта: Natural Earth. Шрифт: Manrope, Space Grotesk (OFL). Иконки: Lucide (ISC).</string>
+    <string name="settings_credits">NetSentry — свободное ПО под лицензией GNU GPL v3. Основан на Warden от sammyZi (GPL-3.0) с изменениями. Движок: firestack (MPL-2.0). Геолокация IP: DB-IP.com (CC BY 4.0). Карта: Natural Earth. Шрифт: Manrope, Barlow Condensed (OFL). Иконки: Lucide (ISC).</string>
     <string name="settings_source">Исходный код (GPL-3.0)</string>
     <string name="settings_version">Версия %1$s</string>
     <string name="dns_title">DNS</string>

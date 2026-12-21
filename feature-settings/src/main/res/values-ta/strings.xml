@@ -55,7 +55,7 @@
     <string name="settings_privacy">தனியுரிமைக் கொள்கை</string>
     <string name="settings_terms">பயன்பாட்டு விதிமுறைகள்</string>
     <string name="settings_credits_title">ஓப்பன் சோர்ஸ் நன்றிகள்</string>
-    <string name="settings_credits">NetSentry, GNU GPL v3 இன் கீழ் இலவச மென்பொருள். இது sammyZi உருவாக்கிய Warden (GPL-3.0) ஐ அடிப்படையாகக் கொண்டது, மாற்றங்களுடன். இன்ஜின்: firestack (MPL-2.0). IP இருப்பிடம்: DB-IP.com (CC BY 4.0). வரைபடம்: Natural Earth. எழுத்துரு: Manrope, Space Grotesk (OFL). ஐகான்கள்: Lucide (ISC).</string>
+    <string name="settings_credits">NetSentry, GNU GPL v3 இன் கீழ் இலவச மென்பொருள். இது sammyZi உருவாக்கிய Warden (GPL-3.0) ஐ அடிப்படையாகக் கொண்டது, மாற்றங்களுடன். இன்ஜின்: firestack (MPL-2.0). IP இருப்பிடம்: DB-IP.com (CC BY 4.0). வரைபடம்: Natural Earth. எழுத்துரு: Manrope, Barlow Condensed (OFL). ஐகான்கள்: Lucide (ISC).</string>
     <string name="settings_source">மூலக் குறியீடு (GPL-3.0)</string>
     <string name="settings_version">பதிப்பு %1$s</string>
     <string name="dns_title">DNS</string>

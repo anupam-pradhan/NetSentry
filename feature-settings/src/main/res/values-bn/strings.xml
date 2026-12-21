@@ -55,7 +55,7 @@
     <string name="settings_privacy">প্রাইভেসি পলিসি</string>
     <string name="settings_terms">ব্যবহারের শর্তাবলি</string>
     <string name="settings_credits_title">ওপেন-সোর্স কৃতজ্ঞতা</string>
-    <string name="settings_credits">NetSentry, GNU GPL v3-এর অধীনে ফ্রি সফটওয়্যার। এটি sammyZi-এর Warden (GPL-3.0)-এর উপর ভিত্তি করে তৈরি, পরিবর্তনসহ। ইঞ্জিন: firestack (MPL-2.0)। IP জিওলোকেশন: DB-IP.com (CC BY 4.0)। ম্যাপ: Natural Earth। ফন্ট: Manrope, Space Grotesk (OFL)। আইকন: Lucide (ISC)।</string>
+    <string name="settings_credits">NetSentry, GNU GPL v3-এর অধীনে ফ্রি সফটওয়্যার। এটি sammyZi-এর Warden (GPL-3.0)-এর উপর ভিত্তি করে তৈরি, পরিবর্তনসহ। ইঞ্জিন: firestack (MPL-2.0)। IP জিওলোকেশন: DB-IP.com (CC BY 4.0)। ম্যাপ: Natural Earth। ফন্ট: Manrope, Barlow Condensed (OFL)। আইকন: Lucide (ISC)।</string>
     <string name="settings_source">সোর্স কোড (GPL-3.0)</string>
     <string name="settings_version">ভার্সন %1$s</string>
     <string name="dns_title">DNS</string>

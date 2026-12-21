@@ -55,7 +55,7 @@
     <string name="settings_privacy">隐私政策</string>
     <string name="settings_terms">使用条款</string>
     <string name="settings_credits_title">开源致谢</string>
-    <string name="settings_credits">NetSentry 是基于 GNU GPL v3 的自由软件，基于 sammyZi 的 Warden (GPL-3.0) 修改而来。引擎：firestack (MPL-2.0)。IP 地理位置：DB-IP.com (CC BY 4.0)。地图：Natural Earth。字体：Manrope, Space Grotesk (OFL)。图标：Lucide (ISC)。</string>
+    <string name="settings_credits">NetSentry 是基于 GNU GPL v3 的自由软件，基于 sammyZi 的 Warden (GPL-3.0) 修改而来。引擎：firestack (MPL-2.0)。IP 地理位置：DB-IP.com (CC BY 4.0)。地图：Natural Earth。字体：Manrope, Barlow Condensed (OFL)。图标：Lucide (ISC)。</string>
     <string name="settings_source">源代码 (GPL-3.0)</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="dns_title">DNS</string>

@@ -55,7 +55,7 @@
     <string name="settings_privacy">سياسة الخصوصية</string>
     <string name="settings_terms">شروط الاستخدام</string>
     <string name="settings_credits_title">شكر للمصادر المفتوحة</string>
-    <string name="settings_credits">NetSentry برنامج حر بموجب GNU GPL v3. وهو مبني على Warden من sammyZi ‏(GPL-3.0) مع تعديلات. المحرك: firestack ‏(MPL-2.0). تحديد الموقع عبر IP من DB-IP.com ‏(CC BY 4.0). الخريطة: Natural Earth. الخط: Manrope, Space Grotesk ‏(OFL). الأيقونات: Lucide ‏(MIT).</string>
+    <string name="settings_credits">NetSentry برنامج حر بموجب GNU GPL v3. وهو مبني على Warden من sammyZi ‏(GPL-3.0) مع تعديلات. المحرك: firestack ‏(MPL-2.0). تحديد الموقع عبر IP من DB-IP.com ‏(CC BY 4.0). الخريطة: Natural Earth. الخط: Manrope, Barlow Condensed ‏(OFL). الأيقونات: Lucide ‏(MIT).</string>
     <string name="settings_source">الشيفرة المصدرية (GPL-3.0)</string>
     <string name="settings_version">الإصدار %1$s</string>
     <string name="dns_title">DNS</string>
