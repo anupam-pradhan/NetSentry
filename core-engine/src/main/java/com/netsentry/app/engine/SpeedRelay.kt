@@ -102,7 +102,7 @@ class SpeedRelay(
         val server = ServerSocketChannel.open()
         try {
             server.configureBlocking(false)
-            server.bind(InetSocketAddress(InetAddress.getLoopbackAddress(), 0), BACKLOG)
+            server.bind(InetSocketAddress(LOOPBACK_V4, 0), BACKLOG) // IPv4: firestack dials 127.0.0.1
         } catch (e: IOException) {
             server.close()
             throw e
@@ -482,6 +482,7 @@ class SpeedRelay(
 
     private companion object {
         const val TAG = "SpeedRelay"
+        val LOOPBACK_V4: InetAddress = InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))
         const val USER = "netsentry"
         const val SECRET_BYTES = 16
         const val RESOLVER_THREADS = 2

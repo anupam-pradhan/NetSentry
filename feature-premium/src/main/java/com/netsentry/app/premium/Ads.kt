@@ -24,6 +24,7 @@ import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.google.android.ump.ConsentInformation
@@ -143,6 +144,8 @@ class Ads(private val app: Application, private val store: PremiumStore, private
     private fun onConsent(consent: ConsentInformation) {
         choices.value = consent.privacyOptionsRequirementStatus == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
         if (!consent.canRequestAds() || started.value) return
+        // The owner's own phones always get test ads, so a release build can't earn invalid clicks.
+        MobileAds.setRequestConfiguration(RequestConfiguration.Builder().setTestDeviceIds(OWNER_TEST_DEVICES).build())
         MobileAds.initialize(app) {
             started.value = true
             loadRewarded()
@@ -150,6 +153,8 @@ class Ads(private val app: Application, private val store: PremiumStore, private
     }
 
     private companion object {
+        /** Hashed AdMob device ids (from logcat) of the owner's test phones. */
+        val OWNER_TEST_DEVICES = listOf("319141DCA4494FE90984B0A763D182FF")
         const val TAG = "NetSentryAds"
 
         /** How long to wait for an ad before giving the reward anyway. */

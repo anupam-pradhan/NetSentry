@@ -31,9 +31,9 @@ val Pixel = FontFamily(
 @Composable
 fun displayGradient(): Brush {
     val colors = if (NetSentry.colors.isDark) {
-        listOf(Color(0xFF3FE0C5), Color(0xFF5CC8F2), Color(0xFF9AA8FF))
+        listOf(Color(0xFF3FE0C5), Color(0xFF7FEBD8))
     } else {
-        listOf(Color(0xFF00695A), Color(0xFF0A6A93), Color(0xFF3F4FBF))
+        listOf(Color(0xFF00695A), Color(0xFF00574B))
     }
     return remember(colors) { Brush.linearGradient(colors) }
 }
