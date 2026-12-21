@@ -1,5 +1,9 @@
 package com.netsentry.app.settings
 
+import com.netsentry.app.design.pressClick
+import com.netsentry.app.design.BackBar
+import com.netsentry.app.design.ScreenHeader
+import com.netsentry.app.design.contentWidth
 import androidx.compose.runtime.key
 import com.netsentry.app.rules.Verdict
 import com.netsentry.app.design.ChoiceChips
@@ -59,24 +63,16 @@ import com.netsentry.app.design.R as DesignR
 /** Blocklists on their own screen, opened from Home's tools: built-in lists, then ones you added. */
 @Composable
 fun BlocklistsScreen(backLabel: String, onBack: () -> Unit) {
-    BackHandler(onBack = onBack)
+    // Back (with its predictive preview) is handled by the screen that opened this one.
     val c = NetSentry.colors
     val sources by Blocklists.sources.collectAsState()
     val states by Blocklists.states.collectAsState()
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.xl),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).contentWidth().padding(horizontal = Spacing.xl),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onBack),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-        ) {
-            Icon(painterResource(DesignR.drawable.ph_arrow_left), stringResource(R.string.vpn_back), Modifier.size(20.dp), tint = c.text)
-            SectionLabel(backLabel)
-        }
-        Text(stringResource(R.string.settings_blocklists), style = NetSentry.type.headline)
-        Text(stringResource(R.string.settings_blocklists_note), style = NetSentry.type.body, color = c.muted)
+        BackBar(backLabel, onBack)
+        ScreenHeader(stringResource(R.string.settings_blocklists), subtitle = stringResource(R.string.settings_blocklists_note))
         Tile(Modifier.fillMaxWidth().padding(top = Spacing.s)) {
             sources.forEachIndexed { i, source ->
                 if (i > 0) HorizontalDivider(color = c.outline)
@@ -126,7 +122,7 @@ private fun BlockedDomains() {
             // Tap to open the same rule chips as the live log; a domain here spans apps, so they're global.
             var open by rememberSaveable { mutableStateOf(false) }
             Column(
-                Modifier.fillMaxWidth().animateContentSize().clickable { open = !open }.padding(vertical = Spacing.xs),
+                Modifier.fillMaxWidth().animateContentSize().pressClick { open = !open }.padding(vertical = Spacing.xs),
                 verticalArrangement = Arrangement.spacedBy(Spacing.xs),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {

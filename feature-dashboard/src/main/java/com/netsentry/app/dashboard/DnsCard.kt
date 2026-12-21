@@ -1,5 +1,7 @@
 package com.netsentry.app.dashboard
 
+import com.netsentry.app.design.pressClick
+import com.netsentry.app.design.rememberHaptics
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -67,7 +69,8 @@ internal fun DnsCard(active: Boolean, onOpenSettings: () -> Unit, modifier: Modi
         modifier
             .clip(shape)
             .background(c.surface)
-            .clickable(role = Role.Button) { picking = true }
+            .border(1.dp, c.outline, shape)
+            .pressClick { picking = true }
             .padding(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
@@ -124,6 +127,7 @@ private fun DnsSheet(current: Upstream, onDismiss: () -> Unit, onPick: (Upstream
 private fun Option(option: Upstream, selected: Boolean, onClick: () -> Unit) {
     val c = NetSentry.colors
     val hue = upstreamHue(option, option != Upstream.Phone)
+    val haptics = rememberHaptics()
     val shape = RoundedCornerShape(Radii.medium)
     Row(
         Modifier
@@ -131,7 +135,11 @@ private fun Option(option: Upstream, selected: Boolean, onClick: () -> Unit) {
             .heightIn(min = 72.dp)
             .clip(shape)
             .background(if (selected) hue.copy(alpha = if (c.isDark) 0.18f else 0.10f) else c.surface)
-            .clickable(role = Role.RadioButton, onClick = onClick)
+            .border(1.dp, if (selected) hue.copy(alpha = 0.5f) else c.outline, shape)
+            .pressClick(role = Role.RadioButton, haptic = null) {
+                haptics.tick()
+                onClick()
+            }
             .padding(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),

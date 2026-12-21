@@ -140,4 +140,5 @@
     <string name="tor_when_on">Tor starts when protection is on.</string>
     <string name="tor_failed">Tor couldn\'t start, so %1$s is offline. Try again, or set it to Direct.</string>
     <string name="tor_retry">Try again</string>
+    <string name="apps_index">A to Z index</string>
 </resources>

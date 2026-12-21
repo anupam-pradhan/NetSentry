@@ -3,4 +3,7 @@
     <string name="power_state_off">Off</string>
     <string name="power_state_connecting">Starting</string>
     <string name="power_state_on">On</string>
+    <string name="state_retry">Try again</string>
+    <string name="state_loading">Loading</string>
+    <string name="nav_back">Back</string>
 </resources>

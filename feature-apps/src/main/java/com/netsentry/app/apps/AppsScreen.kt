@@ -1,5 +1,8 @@
 package com.netsentry.app.apps
 
+import com.netsentry.app.premium.PredictiveBack
+import com.netsentry.app.design.backPreview
+import androidx.compose.foundation.layout.Box
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibilityScope
@@ -56,7 +59,8 @@ fun AppsScreen(
     onShowOnMap: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    BackHandler(enabled = openUid != null) { onOpen(null) }
+    // Back follows the finger: the detail shrinks toward the list before letting go.
+    val back = PredictiveBack(enabled = openUid != null) { onOpen(null) }
     // Owned here, not by the list, so opening an app and coming back keeps the scroll position
     // and doesn't replay the entrance stagger.
     val listState = rememberLazyListState()
@@ -87,7 +91,9 @@ fun AppsScreen(
             if (uid == null) {
                 AppList(events, appLabel, appIcon, shared, listState, firstAppearance, onOpen = { onOpen(it) })
             } else {
-                AppDetail(uid, events, appLabel, appIcon, shared, onBack = { onOpen(null) }, onShowOnMap = onShowOnMap)
+                Box(Modifier.fillMaxSize().backPreview(back)) {
+                    AppDetail(uid, events, appLabel, appIcon, shared, onBack = { onOpen(null) }, onShowOnMap = onShowOnMap)
+                }
             }
         }
     }
@@ -97,10 +103,17 @@ fun AppsScreen(
 @OptIn(ExperimentalSharedTransitionApi::class)
 internal class Shared(private val layout: SharedTransitionScope, private val visibility: AnimatedVisibilityScope) {
     @Composable
-    fun icon(uid: Int): Modifier = with(layout) { Modifier.sharedElement(rememberSharedContentState("icon-$uid"), visibility) }
+    fun icon(uid: Int): Modifier =
+        if (NetSentry.reduceMotion) Modifier else with(layout) { Modifier.sharedElement(rememberSharedContentState("icon-$uid"), visibility) }
 
     @Composable
-    fun name(uid: Int): Modifier = with(layout) { Modifier.sharedBounds(rememberSharedContentState("name-$uid"), visibility) }
+    fun name(uid: Int): Modifier =
+        if (NetSentry.reduceMotion) Modifier else with(layout) { Modifier.sharedBounds(rememberSharedContentState("name-$uid"), visibility) }
+
+    /** Container transform: the list row's surface grows into the detail's header panel and back. */
+    @Composable
+    fun container(uid: Int): Modifier =
+        if (NetSentry.reduceMotion) Modifier else with(layout) { Modifier.sharedBounds(rememberSharedContentState("card-$uid"), visibility) }
 }
 
 @Composable

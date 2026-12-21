@@ -1,5 +1,17 @@
 package com.netsentry.app.map
 
+import com.netsentry.app.design.Art
+import com.netsentry.app.design.BackBar
+import com.netsentry.app.design.EmptyState
+import com.netsentry.app.design.ScreenHeader
+import com.netsentry.app.design.backPreview
+import com.netsentry.app.design.contentWidth
+import com.netsentry.app.design.pressClick
+import com.netsentry.app.design.Radii
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.Box
 import com.netsentry.app.design.ScreenTitle
 import android.content.Context
 import android.telephony.TelephonyManager
@@ -11,16 +23,13 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.border
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
-import com.netsentry.app.design.Radii
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import com.netsentry.app.data.History
@@ -29,10 +38,8 @@ import com.netsentry.app.rules.Trackers
 import androidx.compose.runtime.collectAsState
 import com.netsentry.app.design.NetSentryButton
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -154,7 +161,7 @@ fun MapScreen(
     var picking by rememberSaveable { mutableStateOf(false) }
     // Lives outside the detail transition so coming back from a country keeps the scroll position.
     val listState = rememberLazyListState()
-    BackHandler(enabled = detail != null) { detail = null }
+    val back = rememberPredictiveBack(enabled = detail != null) { detail = null }
     val reduceMotion = NetSentry.reduceMotion
 
     AnimatedContent(
@@ -190,7 +197,9 @@ fun MapScreen(
                 },
             )
         } else {
-            CountryDetail(d, appLabel, appIcon, onBack = { detail = null }, onOpenApp = onOpenApp)
+            Box(Modifier.fillMaxSize().backPreview(back)) {
+                CountryDetail(d, appLabel, appIcon, onBack = { detail = null }, onOpenApp = onOpenApp)
+            }
         }
     }
 }
@@ -218,11 +227,13 @@ private fun Overview(
     val reveal = remember(revealKey) { Animatable(if (reduceMotion) 1f else 0f) }
     LaunchedEffect(reveal) { reveal.animateTo(1f, Motion.emphasized(REVEAL_MS)) }
 
-    LazyColumn(Modifier.fillMaxSize(), state = listState) {
+    LazyColumn(Modifier.fillMaxSize().contentWidth(), state = listState) {
         item {
-            Column(Modifier.padding(horizontal = Spacing.xl).padding(top = Spacing.s)) {
-                ScreenTitle(stringResource(R.string.map_title_sans))
-            }
+            ScreenHeader(
+                stringResource(R.string.map_title_sans),
+                Modifier.padding(horizontal = Spacing.xl),
+                eyebrow = pluralStringResource(R.plurals.map_globe_description, destinations.size, destinations.size),
+            )
         }
         item { filter() }
         item {
@@ -241,18 +252,28 @@ private fun Overview(
         }
         item {
             val d = destinations.firstOrNull { it.country.iso == selected }
-            if (d == null) {
+            if (d == null && destinations.isEmpty()) {
+                EmptyState(Art.Globe, stringResource(R.string.map_title_sans), stringResource(R.string.map_empty), Modifier.fillMaxWidth())
+            } else if (d == null) {
                 Text(
-                    stringResource(if (destinations.isEmpty()) R.string.map_empty else R.string.map_hint),
+                    stringResource(R.string.map_hint),
                     Modifier.fillMaxWidth().padding(horizontal = Spacing.xl, vertical = Spacing.s),
                     style = NetSentry.type.label,
                     color = c.muted,
                     textAlign = TextAlign.Center,
                 )
             } else {
-                // Tapped on the globe: a one-line summary that opens the full traffic view.
+                // A floating summary card for the tapped country, one tap from its full traffic view.
+                val card = RoundedCornerShape(Radii.medium)
                 Row(
-                    Modifier.fillMaxWidth().clickable { onOpen(d.country.iso) }.padding(horizontal = Spacing.xl, vertical = Spacing.l),
+                    Modifier
+                        .padding(horizontal = Spacing.l, vertical = Spacing.s)
+                        .fillMaxWidth()
+                        .clip(card)
+                        .background(c.surface)
+                        .border(1.dp, countryHue(d.country.iso, c.palette).copy(alpha = 0.5f), card)
+                        .pressClick { onOpen(d.country.iso) }
+                        .padding(Spacing.l),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(Spacing.m),
                 ) {
@@ -305,7 +326,7 @@ private fun CountryRow(d: Destination, total: Int, first: Boolean, last: Boolean
                 .fillMaxWidth()
                 .clip(shape)
                 .background(c.surface)
-                .clickable(onClick = onClick)
+                .pressClick(onClick = onClick)
                 .heightIn(min = 64.dp)
                 .padding(horizontal = Spacing.l, vertical = Spacing.m),
             verticalAlignment = Alignment.CenterVertically,
@@ -388,22 +409,8 @@ private fun CountryDetail(
     val time = remember { DateFormat.getTimeInstance(DateFormat.MEDIUM) }
     val byApp = remember(d) { d.events.groupingBy { it.uid }.eachCount().entries.sortedByDescending { it.value } }
 
-    LazyColumn(Modifier.fillMaxSize()) {
-        item {
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onBack).padding(horizontal = Spacing.l),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-            ) {
-                Icon(
-                    painterResource(DesignR.drawable.ph_arrow_left),
-                    stringResource(R.string.map_back),
-                    Modifier.size(20.dp),
-                    tint = c.text,
-                )
-                SectionLabel(stringResource(R.string.map_title_sans))
-            }
-        }
+    LazyColumn(Modifier.fillMaxSize().contentWidth()) {
+        item { BackBar(stringResource(R.string.map_title_sans), onBack, Modifier.padding(horizontal = Spacing.l)) }
         item {
             Row(
                 Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.s),
@@ -442,7 +449,7 @@ private fun CountryDetail(
         item { SectionLabel(stringResource(R.string.map_apps), Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.s)) }
         items(byApp, key = { "app" + it.key }) { (uid, count) ->
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable { onOpenApp(uid) }.padding(horizontal = Spacing.xl),
+                Modifier.fillMaxWidth().heightIn(min = 56.dp).pressClick { onOpenApp(uid) }.padding(horizontal = Spacing.xl),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
@@ -581,7 +588,7 @@ private fun AppFilter(
                 .clip(RoundedCornerShape(50))
                 .background(if (any) c.primary else c.surface)
                 .border(1.dp, if (any) c.primary else c.outline, RoundedCornerShape(50))
-                .clickable(enabled = apps.isNotEmpty(), role = Role.Button) { onOpen(true) }
+                .pressClick(enabled = apps.isNotEmpty()) { onOpen(true) }
                 .padding(start = if (any) Spacing.s else Spacing.l, end = Spacing.m, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.s),
@@ -765,7 +772,7 @@ private fun TimeFilter(
                 .clip(RoundedCornerShape(50))
                 .background(if (active) c.primary else c.surface)
                 .border(1.dp, if (active) c.primary else c.outline, RoundedCornerShape(50))
-                .clickable(role = Role.Button) { open = true }
+                .pressClick { open = true }
                 .padding(start = Spacing.l, end = Spacing.m, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.s),

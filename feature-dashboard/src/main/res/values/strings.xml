@@ -1,5 +1,7 @@
 <resources>
     <string name="dashboard_title">NetSentry</string>
+    <string name="dashboard_eyebrow_on">Guarding now</string>
+    <string name="dashboard_eyebrow_off">Standing by</string>
     <string name="dashboard_lockdown_off">Lockdown off. Tap to block every app you haven\'t allowed</string>
     <string name="dashboard_lockdown_on">Lockdown on. Tap to turn it off</string>
     <string name="dashboard_lockdown_needs_protection">Lockdown on, but protection is off</string>

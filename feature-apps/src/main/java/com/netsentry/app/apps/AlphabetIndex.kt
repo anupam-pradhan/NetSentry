@@ -1,5 +1,8 @@
 package com.netsentry.app.apps
 
+import com.netsentry.app.design.rememberHaptics
+import com.netsentry.app.design.Radii
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -53,7 +56,8 @@ import kotlinx.coroutines.launch
 internal fun AlphabetIndex(names: List<String>, listState: LazyListState, firstRow: Int, modifier: Modifier = Modifier) {
     val c = NetSentry.colors
     val scope = rememberCoroutineScope()
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
+    val indexLabel = stringResource(R.string.apps_index)
     // First row for each letter; anything not A–Z (digits, symbols, other scripts) files under #.
     val firstIndex = remember(names) {
         val out = LinkedHashMap<Char, Int>()
@@ -71,7 +75,7 @@ internal fun AlphabetIndex(names: List<String>, listState: LazyListState, firstR
         val letter = LETTERS[(y / height * LETTERS.size).toInt().coerceIn(0, LETTERS.lastIndex)]
         if (letter == touched) return
         touched = letter
-        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        haptics.tick()
         // Nearest letter at or after this one that has names, so empty letters still land somewhere sensible.
         val target = LETTERS.drop(LETTERS.indexOf(letter)).firstNotNullOfOrNull { firstIndex[it] }
             ?: firstIndex.values.lastOrNull() ?: return
@@ -85,8 +89,8 @@ internal fun AlphabetIndex(names: List<String>, listState: LazyListState, firstR
                 Modifier
                     .padding(end = Spacing.s)
                     .size(64.dp)
-                    .background(c.surface, RoundedCornerShape(20.dp))
-                    .border(1.dp, c.outline, RoundedCornerShape(20.dp)),
+                    .background(c.surface, RoundedCornerShape(Radii.large))
+                    .border(1.dp, c.accentInk.copy(alpha = 0.6f), RoundedCornerShape(Radii.large)),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -102,7 +106,7 @@ internal fun AlphabetIndex(names: List<String>, listState: LazyListState, firstR
                 .background(if (touched != null) c.surfaceVariant else c.surface.copy(alpha = 0.85f), RoundedCornerShape(11.dp))
                 .padding(vertical = Spacing.s)
                 .onSizeChanged { height = it.height.coerceAtLeast(1) }
-                .semantics { contentDescription = "A to Z index" }
+                .semantics { contentDescription = indexLabel }
                 .pointerInput(firstIndex) {
                     // One handler for tap and slide: the first touch jumps, every move after it follows.
                     awaitEachGesture {

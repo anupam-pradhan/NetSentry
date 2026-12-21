@@ -18,8 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -39,7 +38,7 @@ fun NetSentrySwitch(
     enabled: Boolean = true,
 ) {
     val c = NetSentry.colors
-    val haptic = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     val t by animateFloatAsState(
         targetValue = if (checked) 1f else 0f,
         animationSpec = if (NetSentry.reduceMotion) snap() else Motion.press(),
@@ -56,7 +55,7 @@ fun NetSentrySwitch(
             .graphicsLayer { alpha = if (enabled) 1f else DISABLED_ALPHA }
             .semantics { this.contentDescription = contentDescription }
             .toggleable(checked, enabled = enabled, role = Role.Switch, interactionSource = null, indication = null) {
-                haptic.performHapticFeedback(if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
+                haptics.toggle(it)
                 onCheckedChange(it)
             },
         contentAlignment = Alignment.Center,
@@ -78,7 +77,9 @@ fun NetSentrySwitch(
             // Thumb: 20dp rounded square; t (not fraction) drives position so the spring overshoot shows.
             val inset = 4.dp.toPx()
             val thumb = size.height - 2 * inset
-            val x = inset + (size.width - 2 * inset - thumb) * t
+            val ltrX = inset + (size.width - 2 * inset - thumb) * t
+            // Mirrored in right-to-left layouts, where "on" sits at the start (left).
+            val x = if (layoutDirection == LayoutDirection.Rtl) size.width - ltrX - thumb else ltrX
             val ink = lerp(c.muted, c.onPrimary, fraction)
             drawRoundRect(ink, topLeft = Offset(x, inset), size = Size(thumb, thumb), cornerRadius = CornerRadius(5.dp.toPx()))
             // Notch: a short vertical groove in the track colour, so the thumb reads as a physical slider.

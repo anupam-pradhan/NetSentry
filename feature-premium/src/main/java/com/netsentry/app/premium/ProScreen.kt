@@ -2,6 +2,19 @@
 
 package com.netsentry.app.premium
 
+import com.netsentry.app.design.BackBar
+import com.netsentry.app.design.Grotesk
+import com.netsentry.app.design.HexMark
+import com.netsentry.app.design.ScreenTitle
+import com.netsentry.app.design.SkeletonBlock
+import com.netsentry.app.design.backPreview
+import com.netsentry.app.design.contentWidth
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import android.app.Activity
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -55,7 +68,7 @@ import com.netsentry.app.design.R as DesignR
 /** NetSentry Pro: what it opens, the plans with Google Play's own prices, the ad-free day, restore. */
 @Composable
 internal fun ProScreen(onBack: () -> Unit) {
-    BackHandler(onBack = onBack)
+    val back = PredictiveBack(onBack = onBack)
     val c = NetSentry.colors
     val context = LocalContext.current
     val activity = context.findActivity()
@@ -72,24 +85,22 @@ internal fun ProScreen(onBack: () -> Unit) {
     }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.xl).navigationBarsPadding(),
+        Modifier
+            .fillMaxSize()
+            .backPreview(back)
+            .verticalScroll(rememberScrollState())
+            .contentWidth()
+            .padding(horizontal = Spacing.xl)
+            .navigationBarsPadding(),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onBack),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-        ) {
-            Icon(painterResource(DesignR.drawable.ph_arrow_left), stringResource(R.string.pro_back), Modifier.size(20.dp), tint = c.text)
-            SectionLabel(stringResource(R.string.pro_back))
-        }
-        Text(stringResource(R.string.pro_title), style = NetSentry.type.headline)
+        BackBar(stringResource(R.string.pro_back), onBack)
         val intro = when {
             state.pro -> R.string.pro_active
             state.adRegion -> R.string.pro_ad_region
             else -> R.string.pro_other
         }
-        Text(stringResource(intro), style = NetSentry.type.body, color = c.muted)
+        ProHero(stringResource(intro))
 
         if (!state.pro) {
             SectionLabel(stringResource(R.string.pro_plans), Modifier.padding(top = Spacing.l))
@@ -116,6 +127,28 @@ internal fun ProScreen(onBack: () -> Unit) {
     }
 }
 
+/** The Pro hero: the mark on a soft teal glow, the name in the display face, and one line on what this means here. */
+@Composable
+private fun ProHero(intro: String) {
+    val c = NetSentry.colors
+    val shape = RoundedCornerShape(Radii.large)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(c.surface)
+            .background(Brush.radialGradient(listOf(c.primary.copy(alpha = 0.18f), c.primary.copy(alpha = 0f))))
+            .border(1.dp, c.accentInk.copy(alpha = 0.4f), shape)
+            .padding(Spacing.xl),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        HexMark(Modifier.size(64.dp))
+        ScreenTitle(stringResource(R.string.pro_title), Modifier.semantics { heading() })
+        Text(intro, style = NetSentry.type.body, color = c.muted, textAlign = TextAlign.Center)
+    }
+}
+
 @Composable
 private fun Plans(billing: Billing.State, activity: Activity?) {
     val c = NetSentry.colors
@@ -126,9 +159,13 @@ private fun Plans(billing: Billing.State, activity: Activity?) {
         billing.loaded -> Tile(Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.pro_unavailable), style = NetSentry.type.body, color = c.muted)
         }
-        else -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            CircularProgressIndicator(Modifier.size(18.dp), color = c.accentInk, strokeWidth = 2.dp)
-            Text(stringResource(R.string.pro_loading), style = NetSentry.type.body, color = c.muted)
+        else -> Column(
+            Modifier.semantics(mergeDescendants = true) {},
+            verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        ) {
+            // Plan-shaped placeholders while Google Play answers with prices.
+            repeat(2) { SkeletonBlock(Modifier.fillMaxWidth().height(76.dp)) }
+            Text(stringResource(R.string.pro_loading), style = NetSentry.type.label, color = c.muted)
         }
     }
 }
@@ -145,12 +182,19 @@ private fun PlanRow(plan: Billing.Plan, best: Boolean, onBuy: () -> Unit) {
         onClick = onBuy,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                if (best) {
+                    Text(
+                        stringResource(R.string.plan_best).uppercase(),
+                        Modifier.background(c.primary, RoundedCornerShape(Radii.small)).padding(horizontal = Spacing.s, vertical = 2.dp),
+                        style = NetSentry.type.caption,
+                        color = c.onPrimary,
+                    )
+                }
                 Text(stringResource(plan.nameRes), style = NetSentry.type.title)
                 Text(stringResource(plan.noteRes), style = NetSentry.type.label, color = c.muted)
-                if (best) Text(stringResource(R.string.plan_best), style = NetSentry.type.caption, color = c.accentInk)
             }
-            Text(plan.price, style = NetSentry.type.title.tabular(), color = c.accentInk)
+            Text(plan.price, style = NetSentry.type.headline.copy(fontFamily = Grotesk).tabular(), color = c.accentInk)
         }
     }
 }

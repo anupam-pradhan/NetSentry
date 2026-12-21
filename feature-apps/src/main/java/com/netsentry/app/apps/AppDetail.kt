@@ -1,9 +1,17 @@
 package com.netsentry.app.apps
 
+import com.netsentry.app.design.RollingCounter
+import com.netsentry.app.design.Grotesk
+import com.netsentry.app.design.BackBar
+import com.netsentry.app.design.contentWidth
+import com.netsentry.app.design.pressClick
+import androidx.compose.foundation.border
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import com.netsentry.app.design.Radii
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -46,7 +54,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.netsentry.app.design.IconBadge
 import com.netsentry.app.design.Motion
-import com.netsentry.app.design.Radii
 import com.netsentry.app.design.SectionLabel
 import com.netsentry.app.design.BarSpacer
 import com.netsentry.app.design.Spacing
@@ -105,57 +112,56 @@ internal fun AppDetail(
     val time = remember { DateFormat.getTimeInstance(DateFormat.MEDIUM) }
     val name = appLabel(uid)
 
-    LazyColumn(Modifier.fillMaxSize()) {
-        item {
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onBack).padding(horizontal = Spacing.l),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-            ) {
-                Icon(
-                    painterResource(DesignR.drawable.ph_arrow_left),
-                    stringResource(R.string.apps_back),
-                    Modifier.size(20.dp),
-                    tint = c.text,
-                )
-                SectionLabel(stringResource(R.string.apps_title))
-            }
-        }
+    LazyColumn(Modifier.fillMaxSize().contentWidth()) {
+        item { BackBar(stringResource(R.string.apps_title), onBack, Modifier.padding(horizontal = Spacing.l)) }
         // Header: who, when, and the grade. The grade opens the report card.
         item {
             var showReport by remember { mutableStateOf(false) }
             val report = rememberReport(uid)
-            Row(
-                Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.m),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.l),
+            // The list row's surface grows into this panel (container transform), icon and name riding along.
+            val panel = RoundedCornerShape(Radii.large)
+            Column(
+                Modifier
+                    .padding(horizontal = Spacing.l, vertical = Spacing.s)
+                    .fillMaxWidth()
+                    .then(shared.container(uid))
+                    .clip(panel)
+                    .background(c.surface)
+                    .border(1.dp, c.outline, panel)
+                    .padding(Spacing.l),
+                verticalArrangement = Arrangement.spacedBy(Spacing.l),
             ) {
-                AppIcon(uid, appIcon, 56.dp, shared.icon(uid))
-                Column(Modifier.weight(1f)) {
-                    Text(name, shared.name(uid), style = NetSentry.type.headline, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    if (mine.isNotEmpty()) {
-                        SectionLabel(stringResource(R.string.apps_last_seen, time.format(Date(mine.maxOf { it.time }))))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.l),
+                ) {
+                    AppIcon(uid, appIcon, 56.dp, shared.icon(uid))
+                    Column(Modifier.weight(1f)) {
+                        Text(name, shared.name(uid), style = NetSentry.type.headline, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        if (mine.isNotEmpty()) {
+                            SectionLabel(stringResource(R.string.apps_last_seen, time.format(Date(mine.maxOf { it.time }))))
+                        }
                     }
                 }
-            }
-            // Two quick ways out of the header: the report card, and this app's traffic on the globe.
-            Row(Modifier.padding(horizontal = Spacing.xl), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                ActionTile(
-                    if (report.hasData) {
-                        stringResource(R.string.report_tile_title, report.grade.letter)
-                    } else {
-                        stringResource(R.string.report_tile_none)
-                    },
-                    stringResource(if (report.hasData) R.string.report_row_short else R.string.report_tile_none_body),
-                    Modifier.weight(1f),
-                    lead = { GradeBadge(if (report.hasData) report.grade.letter else NO_GRADE, 36.dp) },
-                ) { if (report.hasData) showReport = true }
-                ActionTile(
-                    stringResource(R.string.apps_see_on_map),
-                    stringResource(R.string.apps_see_on_map_body),
-                    Modifier.weight(1f),
-                    lead = { IconBadge(DesignR.drawable.ph_globe_hemisphere_west, c.palette[4]) },
-                ) { onShowOnMap(uid) }
+                // Two quick ways out of the header: the report card, and this app's traffic on the globe.
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    ActionTile(
+                        if (report.hasData) {
+                            stringResource(R.string.report_tile_title, report.grade.letter)
+                        } else {
+                            stringResource(R.string.report_tile_none)
+                        },
+                        stringResource(if (report.hasData) R.string.report_row_short else R.string.report_tile_none_body),
+                        Modifier.weight(1f),
+                        lead = { GradeBadge(if (report.hasData) report.grade.letter else NO_GRADE, 36.dp) },
+                    ) { if (report.hasData) showReport = true }
+                    ActionTile(
+                        stringResource(R.string.apps_see_on_map),
+                        stringResource(R.string.apps_see_on_map_body),
+                        Modifier.weight(1f),
+                        lead = { IconBadge(DesignR.drawable.ph_globe_hemisphere_west, c.palette[4]) },
+                    ) { onShowOnMap(uid) }
+                }
             }
             if (showReport) ReportCardSheet(report, name, appIcon(uid)) { showReport = false }
         }
@@ -206,6 +212,7 @@ private fun DomainRow(uid: Int, d: DomainGroup, most: Int, time: DateFormat, fir
     var open by rememberSaveable(d.name) { mutableStateOf(false) }
     val turn by animateFloatAsState(if (open) 90f else 0f, Motion.emphasized(Motion.MEDIUM), label = "caret")
     val stateText = stringResource(if (open) R.string.apps_expanded else R.string.apps_collapsed)
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val r = Radii.medium
     val shape =
         RoundedCornerShape(if (first) r else 0.dp, if (first) r else 0.dp, if (last) r else 0.dp, if (last) r else 0.dp)
@@ -216,7 +223,7 @@ private fun DomainRow(uid: Int, d: DomainGroup, most: Int, time: DateFormat, fir
             .clip(shape)
             .background(c.surface)
             .animateContentSize(Motion.emphasized(Motion.LONG))
-            .clickable(role = Role.Button) { open = !open }
+            .pressClick(haptic = null) { open = !open }
             .semantics { stateDescription = stateText }
             .padding(horizontal = Spacing.l, vertical = Spacing.m),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
@@ -246,7 +253,8 @@ private fun DomainRow(uid: Int, d: DomainGroup, most: Int, time: DateFormat, fir
             Icon(
                 painterResource(DesignR.drawable.ph_caret_right),
                 null,
-                Modifier.size(16.dp).graphicsLayer { rotationZ = turn },
+                // The caret is mirrored in right-to-left layouts, so it turns the other way to point down.
+                Modifier.size(16.dp).graphicsLayer { rotationZ = if (rtl) -turn else turn },
                 tint = c.muted,
             )
         }
@@ -448,7 +456,7 @@ private fun ActionTile(title: String, body: String, modifier: Modifier, lead: @C
             .clip(shape)
             .background(c.surface)
             .border(1.dp, c.outline, shape)
-            .clickable(role = Role.Button, onClick = onClick)
+            .pressClick(onClick = onClick)
             .heightIn(min = 64.dp)
             .padding(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
@@ -456,8 +464,8 @@ private fun ActionTile(title: String, body: String, modifier: Modifier, lead: @C
     ) {
         lead()
         Column(Modifier.weight(1f)) {
-            Text(title, style = NetSentry.type.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(body, style = NetSentry.type.label, color = c.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, style = NetSentry.type.body.copy(fontWeight = FontWeight.SemiBold), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(body, style = NetSentry.type.label, color = c.muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -465,7 +473,7 @@ private fun ActionTile(title: String, body: String, modifier: Modifier, lead: @C
 @Composable
 private fun Number(value: Int, label: String, color: androidx.compose.ui.graphics.Color, modifier: Modifier) {
     Column(modifier) {
-        CountUpText(value, NetSentry.type.headline, color = color)
+        RollingCounter(value.toLong(), NetSentry.type.headline.copy(fontFamily = Grotesk), color = color)
         Text(label.uppercase(), style = NetSentry.type.caption, color = NetSentry.colors.muted)
     }
 }

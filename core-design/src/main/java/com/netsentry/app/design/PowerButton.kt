@@ -59,7 +59,7 @@ enum class PowerState { Off, Connecting, On }
 @Composable
 fun PowerButton(state: PowerState, onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 168.dp) {
     val c = NetSentry.colors
-    val haptic = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed && !NetSentry.reduceMotion) 0.95f else 1f, Motion.press(), label = "press")
@@ -102,7 +102,8 @@ fun PowerButton(state: PowerState, onClick: () -> Unit, modifier: Modifier = Mod
                     indication = remember(state, c) { glow(if (state == PowerState.On) c.onPrimary else c.accentInk) },
                     role = Role.Button,
                 ) {
-                    haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
+                    // Turning protection on confirms; turning it off (or cancelling a start) rejects.
+                    if (state == PowerState.Off) haptics.confirm() else haptics.reject()
                     onClick()
                 }
                 .semantics {

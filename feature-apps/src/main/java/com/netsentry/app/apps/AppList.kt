@@ -1,5 +1,13 @@
 package com.netsentry.app.apps
 
+import androidx.activity.compose.BackHandler
+import com.netsentry.app.design.Art
+import com.netsentry.app.design.ScreenHeader
+import com.netsentry.app.design.SegmentedControl
+import com.netsentry.app.design.SkeletonList
+import com.netsentry.app.design.contentWidth
+import com.netsentry.app.design.pressClick
+import androidx.compose.foundation.border
 import com.netsentry.app.design.ScreenTitle
 import android.Manifest
 import android.content.pm.PackageManager
@@ -85,16 +93,20 @@ internal fun AppList(
 ) {
     val c = NetSentry.colors
     val context = LocalContext.current
-    val installed by produceState(emptyMap<Int, List<String>>()) {
+    // Null until the package scan finishes: the list shows skeleton rows meanwhile.
+    val scanned by produceState<Map<Int, List<String>>?>(null) {
         value = withContext(Dispatchers.IO) {
             // Names are looked up here, off the main thread, so the first scroll through All apps doesn't stutter.
             internetApps(context.packageManager).also { apps -> apps.keys.forEach { appLabel(it) } }
         }
     }
+    val installed = scanned.orEmpty()
     val rules by AppRules.rules.collectAsState()
     val excluded by AppRules.excluded.collectAsState()
     var query by rememberSaveable { mutableStateOf("") }
     var filter by rememberSaveable { mutableStateOf(AppsFilter.Active) }
+    // Back clears a search before it leaves the tab.
+    BackHandler(enabled = query.isNotEmpty()) { query = "" }
 
     val all = remember(events, installed) {
         val seen = events.groupBy { it.uid }
@@ -133,50 +145,42 @@ internal fun AppList(
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
-            Modifier.fillMaxSize(),
+            Modifier.fillMaxSize().contentWidth(),
             state = listState,
             contentPadding = PaddingValues(top = Spacing.s, bottom = Spacing.l, end = if (alphabetical) INDEX_WIDTH else 0.dp),
         ) {
             item {
-                Column(Modifier.padding(horizontal = Spacing.xl).padding(bottom = Spacing.m)) {
-                    ScreenTitle(stringResource(R.string.apps_title))
-                    Text(
-                        pluralStringResource(R.plurals.apps_summary_all, all.size, all.size),
-                        style = NetSentry.type.body.tabular(),
-                        color = c.muted,
-                    )
-                }
+                ScreenHeader(
+                    stringResource(R.string.apps_title),
+                    Modifier.padding(horizontal = Spacing.xl),
+                    eyebrow = pluralStringResource(R.plurals.apps_summary_all, all.size, all.size),
+                )
             }
             item { SearchField(query) { query = it } }
             item {
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = Spacing.xl),
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                    modifier = Modifier.padding(vertical = Spacing.m),
-                ) {
-                    AppsFilter.entries.forEach { f ->
-                        item {
-                            FilterChip(
-                                stringResource(
-                                    when (f) {
-                                        AppsFilter.Active -> R.string.apps_filter_active
-                                        AppsFilter.All -> R.string.apps_filter_all
-                                        AppsFilter.Ruled -> R.string.apps_filter_ruled
-                                    },
-                                ),
-                                filter == f,
-                                { filter = f },
-                            )
-                        }
-                    }
-                }
+                SegmentedControl(
+                    AppsFilter.entries.map {
+                        stringResource(
+                            when (it) {
+                                AppsFilter.Active -> R.string.apps_filter_active
+                                AppsFilter.All -> R.string.apps_filter_all
+                                AppsFilter.Ruled -> R.string.apps_filter_ruled
+                            },
+                        )
+                    },
+                    filter.ordinal,
+                    { filter = AppsFilter.entries[it] },
+                    Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.m),
+                )
             }
-            if (shown.isEmpty()) {
+            if (shown.isEmpty() && scanned == null) {
+                item { SkeletonList(Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.m)) }
+            } else if (shown.isEmpty()) {
                 item {
                     // Nothing active yet reads as "turn NetSentry on"; a search or filter with no hits says so instead.
                     val idle = filter == AppsFilter.Active && query.isBlank()
                     EmptyState(
-                        DesignR.drawable.ph_squares_four_light,
+                        if (idle) Art.Grid else Art.Search,
                         stringResource(if (idle) R.string.apps_empty_title else R.string.apps_none_match),
                         stringResource(if (idle) R.string.apps_empty_body else R.string.apps_none_match_body),
                         Modifier.fillMaxWidth().padding(top = Spacing.xl),
@@ -217,8 +221,10 @@ private fun SearchField(query: String, onQuery: (String) -> Unit) {
         Modifier
             .padding(horizontal = Spacing.xl)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(Radii.small))
-            .background(c.surfaceVariant)
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(Radii.medium))
+            .background(c.surface)
+            .border(1.dp, if (query.isEmpty()) c.outline else c.accentInk, RoundedCornerShape(Radii.medium))
             .padding(horizontal = Spacing.l, vertical = Spacing.m),
         singleLine = true,
         textStyle = NetSentry.type.body.copy(color = c.text),
@@ -226,7 +232,7 @@ private fun SearchField(query: String, onQuery: (String) -> Unit) {
         decorationBox = { field ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Icon(painterResource(DesignR.drawable.ph_magnifying_glass), null, Modifier.size(18.dp), tint = c.muted)
-                Box {
+                Box(Modifier.weight(1f)) {
                     if (query.isEmpty()) Text(stringResource(R.string.apps_search), style = NetSentry.type.body, color = c.muted)
                     field()
                 }
@@ -258,9 +264,10 @@ private fun AppListRow(
         Column(
             Modifier
                 .fillMaxWidth()
+                .then(shared.container(a.uid))
                 .clip(shape)
                 .background(c.surface)
-                .clickable(onClick = onClick)
+                .pressClick(onClick = onClick)
                 .heightIn(min = 64.dp)
                 .padding(horizontal = Spacing.l, vertical = Spacing.m),
             verticalArrangement = Arrangement.spacedBy(Spacing.s),
@@ -293,7 +300,14 @@ private fun AppListRow(
                 Icon(painterResource(DesignR.drawable.ph_caret_right), null, Modifier.size(16.dp), tint = c.muted)
             }
             if (share != null) {
-                Box(Modifier.fillMaxWidth().height(3.dp).background(c.surfaceVariant, RoundedCornerShape(2.dp))) {
+                // Indented under the name, so the bar reads as part of this app's line.
+                Box(
+                    Modifier
+                        .padding(start = 40.dp + Spacing.m)
+                        .fillMaxWidth()
+                        .height(3.dp)
+                        .background(c.surfaceVariant, RoundedCornerShape(2.dp)),
+                ) {
                     Box(Modifier.fillMaxWidth(share.coerceIn(0f, 1f)).fillMaxHeight().background(hue, RoundedCornerShape(2.dp)))
                 }
             }

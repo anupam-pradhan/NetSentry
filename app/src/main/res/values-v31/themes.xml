@@ -1,0 +1,10 @@
+<resources>
+    <!-- Android 12+ system splash: the NetSentry mark on the brand's deep navy, whatever the theme.
+         MainActivity removes it at once and a short Compose intro (SplashIntro.kt) carries on from it. -->
+    <style name="Theme.NetSentry" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/netsentry_background</item>
+        <item name="android:windowSplashScreenBackground">@color/netsentry_splash</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+    <color name="netsentry_splash">#0B0F14</color>
+</resources>

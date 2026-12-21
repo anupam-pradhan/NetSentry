@@ -2,6 +2,10 @@
 
 package com.netsentry.app.premium
 
+import com.netsentry.app.design.Art
+import com.netsentry.app.design.Illustration
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.unit.dp
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -30,7 +34,7 @@ internal fun UnlockDialog(feature: Feature, onDismiss: () -> Unit, onShowPlans: 
     val name = stringResource(feature.title)
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(painterResource(LockIcon), null, tint = c.accentInk) },
+        icon = { Illustration(Art.Lock, Modifier.size(88.dp)) },
         title = { Text(stringResource(R.string.unlock_title, name), style = NetSentry.type.title) },
         text = { Text(stringResource(R.string.unlock_body_plans, name), style = NetSentry.type.body, color = c.muted) },
         confirmButton = {

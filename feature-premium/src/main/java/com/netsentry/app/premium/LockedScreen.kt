@@ -2,6 +2,9 @@
 
 package com.netsentry.app.premium
 
+import com.netsentry.app.design.Art
+import com.netsentry.app.design.Illustration
+import com.netsentry.app.design.contentWidth
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,11 +31,11 @@ fun LockedScreen(feature: Feature, @StringRes body: Int, modifier: Modifier = Mo
     val c = NetSentry.colors
     val name = stringResource(feature.title)
     Column(
-        modifier.fillMaxSize().padding(Spacing.xl),
+        modifier.fillMaxSize().contentWidth(MaxLockedWidth).padding(Spacing.xl),
         verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(painterResource(LockIcon), null, Modifier.size(40.dp), tint = c.accentInk)
+        Illustration(Art.Lock, Modifier.size(150.dp), floating = true)
         Text(stringResource(R.string.locked_title, name), style = NetSentry.type.headline, textAlign = TextAlign.Center)
         Text(stringResource(body), style = NetSentry.type.body, color = c.muted, textAlign = TextAlign.Center)
         NetSentryButton(stringResource(R.string.locked_open), { Pro.ask(feature) }, Modifier.fillMaxWidth().padding(top = Spacing.s))
@@ -41,3 +44,5 @@ fun LockedScreen(feature: Feature, @StringRes body: Int, modifier: Modifier = Mo
 
 /** Map-tab body text, kept here so the app module needs no Pro strings of its own. */
 val MapLockedBody: Int = R.string.locked_map_body
+
+private val MaxLockedWidth = 480.dp

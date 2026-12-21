@@ -1,5 +1,23 @@
 package com.netsentry.app.settings
 
+import com.netsentry.app.design.Grotesk
+import com.netsentry.app.design.RollingCounter
+import com.netsentry.app.design.ScreenHeader
+import com.netsentry.app.design.backPreview
+import com.netsentry.app.design.contentWidth
+import com.netsentry.app.design.pressClick
+import com.netsentry.app.design.Radii
+import com.netsentry.app.premium.PredictiveBack
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.LocalContext
 import android.net.Uri
 import android.content.Intent
@@ -21,9 +39,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -93,7 +109,7 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     var showRules by rememberSaveable { mutableStateOf(false) }
-    BackHandler(enabled = showRules) { showRules = false }
+    val back = PredictiveBack(enabled = showRules) { showRules = false }
     val reduceMotion = NetSentry.reduceMotion
     AnimatedContent(
         showRules,
@@ -113,7 +129,9 @@ fun SettingsScreen(
         label = "settings",
     ) { rules ->
         if (rules) {
-            RulesScreen(appLabel, appIcon, onBack = { showRules = false })
+            Box(Modifier.fillMaxSize().backPreview(back)) {
+                RulesScreen(appLabel, appIcon, onBack = { showRules = false })
+            }
         } else {
             SettingsHome(version, themeMode, onThemeMode, onReplayIntro, onOpenRules = { showRules = true })
         }
@@ -135,10 +153,10 @@ private fun SettingsHome(
     val lists by Blocklists.states.collectAsState()
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.xl),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).contentWidth().padding(horizontal = Spacing.xl),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        ScreenTitle(stringResource(R.string.settings_title_sans), Modifier.padding(top = Spacing.s, bottom = Spacing.m))
+        ScreenHeader(stringResource(R.string.settings_title_sans))
 
         ProEntry()
 
@@ -151,35 +169,16 @@ private fun SettingsHome(
                 }
                 Icon(painterResource(DesignR.drawable.ph_caret_right), null, Modifier.size(18.dp), tint = c.muted)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                StatSquare(
-                    DesignR.drawable.ph_prohibit,
-                    c.blocked,
-                    appRules.size,
-                    stringResource(R.string.settings_sq_apps),
-                    Modifier.weight(1f),
-                )
-                StatSquare(
-                    DesignR.drawable.ph_globe_hemisphere_west,
-                    c.palette[4],
-                    domains.size,
-                    stringResource(R.string.settings_sq_domains),
-                    Modifier.weight(1f),
-                )
-                StatSquare(
-                    DesignR.drawable.ph_eye_slash_light,
-                    c.palette[2],
-                    excluded.size,
-                    stringResource(R.string.settings_sq_skipped),
-                    Modifier.weight(1f),
-                )
-                StatSquare(
-                    DesignR.drawable.ph_shield_check,
-                    c.palette[0],
-                    lists.values.count { it.enabled },
-                    stringResource(R.string.settings_sq_lists),
-                    Modifier.weight(1f),
-                )
+            // Four rule counts in one instrument strip, split by hairlines; numbers roll when they change.
+            HorizontalDivider(color = c.outline)
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                RuleCount(appRules.size, stringResource(R.string.settings_sq_apps), c.blocked, Modifier.weight(1f))
+                VerticalDivider(color = c.outline)
+                RuleCount(domains.size, stringResource(R.string.settings_sq_domains), c.palette[4], Modifier.weight(1f))
+                VerticalDivider(color = c.outline)
+                RuleCount(excluded.size, stringResource(R.string.settings_sq_skipped), c.palette[2], Modifier.weight(1f))
+                VerticalDivider(color = c.outline)
+                RuleCount(lists.values.count { it.enabled }, stringResource(R.string.settings_sq_lists), c.palette[0], Modifier.weight(1f))
             }
         }
 
@@ -236,6 +235,20 @@ private fun SettingsHome(
 }
 
 @Composable
+private fun RuleCount(value: Int, label: String, hue: androidx.compose.ui.graphics.Color, modifier: Modifier) {
+    Column(modifier.padding(vertical = Spacing.xs), horizontalAlignment = Alignment.CenterHorizontally) {
+        RollingCounter(value.toLong(), NetSentry.type.title.copy(fontFamily = Grotesk), color = hue, compact = true)
+        Text(
+            label.uppercase(),
+            style = NetSentry.type.caption.copy(letterSpacing = 0.4.sp),
+            color = NetSentry.colors.muted,
+            maxLines = 2,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+@Composable
 private fun Section(title: String, note: String? = null, content: @Composable ColumnScope.() -> Unit) {
     SectionLabel(title, Modifier.padding(top = Spacing.l))
     // One short line of context sits outside the card, so the card holds only controls.
@@ -247,7 +260,7 @@ private fun Section(title: String, note: String? = null, content: @Composable Co
 internal fun LinkRow(icon: Int, label: String, onClick: () -> Unit) {
     val c = NetSentry.colors
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(onClick = onClick),
+        Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(Radii.small)).pressClick(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
@@ -263,16 +276,17 @@ private fun Credits() {
     val c = NetSentry.colors
     var open by rememberSaveable { mutableStateOf(false) }
     val turn by animateFloatAsState(if (open) 90f else 0f, Motion.emphasized(Motion.MEDIUM), label = "credits")
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Column(Modifier.fillMaxWidth().animateContentSize(Motion.emphasized(Motion.LONG))) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { open = !open },
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).pressClick(haptic = null) { open = !open },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(stringResource(R.string.settings_credits_title), Modifier.weight(1f), style = NetSentry.type.body)
             Icon(
                 painterResource(DesignR.drawable.ph_caret_right),
                 null,
-                Modifier.size(16.dp).graphicsLayer { rotationZ = turn },
+                Modifier.size(16.dp).graphicsLayer { rotationZ = if (rtl) -turn else turn },
                 tint = c.muted,
             )
         }
@@ -361,7 +375,7 @@ private fun RefreshButton(listName: String, busy: Boolean, onClick: () -> Unit) 
         null
     }
     Box(
-        Modifier.size(48.dp).clip(CircleShape).clickable(enabled = !busy, role = Role.Button, onClick = onClick),
+        Modifier.size(48.dp).clip(CircleShape).pressClick(enabled = !busy, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -379,7 +393,7 @@ private fun ClearHistoryRow() {
     val c = NetSentry.colors
     var confirm by rememberSaveable { mutableStateOf(false) }
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable { confirm = true },
+        Modifier.fillMaxWidth().heightIn(min = 52.dp).pressClick { confirm = true },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
@@ -408,9 +422,9 @@ private fun openPage(context: Context, url: String) {
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
 }
 
-private const val PRIVACY_URL = "https://github.com/anupam-pradhan/NetSentry/blob/main/PRIVACY.md"
+private const val PRIVACY_URL = "https://quickmediasolution.pages.dev/products/netsentry/privacy"
 private const val SOURCE_URL = "https://github.com/anupam-pradhan/NetSentry"
-private const val TERMS_URL = "https://github.com/anupam-pradhan/NetSentry/blob/main/TERMS.md"
+private const val TERMS_URL = "https://quickmediasolution.pages.dev/products/netsentry/terms"
 
 /** NetSentry Pro at the top of Settings: opens the plans screen. */
 @Composable

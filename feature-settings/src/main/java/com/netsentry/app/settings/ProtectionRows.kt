@@ -1,5 +1,6 @@
 package com.netsentry.app.settings
 
+import com.netsentry.app.design.pressClick
 import android.net.Uri
 import androidx.compose.runtime.produceState
 import com.netsentry.app.rules.VpnServer
@@ -125,7 +126,7 @@ internal fun WireGuardRow(countryOf: suspend (ip: String) -> String?) {
         }
         // Scan a provider's WireGuard QR code; the camera is asked for only here.
         Box(
-            Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button) {
+            Modifier.size(48.dp).clip(CircleShape).pressClick {
                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
                     scanning = true
                 } else {
@@ -221,7 +222,7 @@ internal fun ItemMenu(name: String, onRename: (() -> Unit)?, onDelete: () -> Uni
     var open by remember { mutableStateOf(false) }
     Box {
         Box(
-            Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button) { open = true },
+            Modifier.size(48.dp).clip(CircleShape).pressClick { open = true },
             contentAlignment = Alignment.Center,
         ) {
             Icon(

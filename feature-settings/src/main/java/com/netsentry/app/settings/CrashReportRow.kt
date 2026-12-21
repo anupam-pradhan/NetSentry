@@ -1,5 +1,6 @@
 package com.netsentry.app.settings
 
+import com.netsentry.app.design.pressClick
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -51,7 +52,7 @@ internal fun CrashReportRow() {
 
     HorizontalDivider(color = c.outline)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable { open = true },
+        Modifier.fillMaxWidth().heightIn(min = 52.dp).pressClick { open = true },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {

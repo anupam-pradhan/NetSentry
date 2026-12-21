@@ -1,5 +1,18 @@
 package com.netsentry.app.settings
 
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import com.netsentry.app.design.BrandTeal
+import com.netsentry.app.design.Motion
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
@@ -87,25 +100,64 @@ internal fun QrScanDialog(onResult: (String) -> Unit, onDismiss: () -> Unit) {
         Box(Modifier.fillMaxSize().background(Color.Black)) {
             AndroidView({ preview }, Modifier.fillMaxSize())
             // A frame to aim at; the whole picture is searched anyway.
-            Box(
-                Modifier.align(Alignment.Center).size(240.dp)
-                    .border(2.dp, Color.White.copy(alpha = 0.8f), RoundedCornerShape(Radii.large)),
-            )
+            ScanFrame(Modifier.align(Alignment.Center).size(248.dp))
             Text(
                 stringResource(R.string.wg_scan_hint),
-                Modifier.align(Alignment.TopCenter).padding(top = 72.dp, start = Spacing.xl, end = Spacing.xl),
+                Modifier.align(Alignment.TopCenter).safeDrawingPadding().padding(top = Spacing.xxl, start = Spacing.xl, end = Spacing.xl),
                 style = NetSentry.type.body,
                 color = Color.White,
             )
             NetSentryButton(
                 stringResource(R.string.settings_cancel),
                 onDismiss,
-                Modifier.align(Alignment.BottomCenter).padding(Spacing.xl),
+                Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(Spacing.xl),
                 kind = ButtonKind.Tonal,
             )
         }
     }
 }
+
+/**
+ * The aim: four teal corner brackets and a soft scan line gliding top to bottom (still, mid-frame,
+ * with reduce motion). The line is read in the draw phase only.
+ */
+@Composable
+private fun ScanFrame(modifier: Modifier) {
+    val reduceMotion = NetSentry.reduceMotion
+    val sweep = if (reduceMotion) {
+        null
+    } else {
+        rememberInfiniteTransition("scan").animateFloat(
+            0.08f,
+            0.92f,
+            infiniteRepeatable(tween(SCAN_MS, easing = Motion.Emphasized), RepeatMode.Reverse),
+            "line",
+        )
+    }
+    Canvas(modifier) {
+        val arm = size.minDimension * 0.18f
+        val stroke = Stroke(3.dp.toPx(), cap = StrokeCap.Round)
+        val teal = BrandTeal
+        listOf(
+            Offset(0f, 0f) to Offset(1f, 1f),
+            Offset(size.width, 0f) to Offset(-1f, 1f),
+            Offset(0f, size.height) to Offset(1f, -1f),
+            Offset(size.width, size.height) to Offset(-1f, -1f),
+        ).forEach { (corner, dir) ->
+            drawLine(teal, corner, corner + Offset(arm * dir.x, 0f), stroke.width, StrokeCap.Round)
+            drawLine(teal, corner, corner + Offset(0f, arm * dir.y), stroke.width, StrokeCap.Round)
+        }
+        val y = size.height * (sweep?.value ?: 0.5f)
+        drawRect(
+            Brush.verticalGradient(listOf(Color.Transparent, teal.copy(alpha = 0.35f), Color.Transparent), y - 24.dp.toPx(), y + 24.dp.toPx()),
+            Offset(size.width * 0.06f, y - 24.dp.toPx()),
+            androidx.compose.ui.geometry.Size(size.width * 0.88f, 48.dp.toPx()),
+        )
+        drawLine(teal, Offset(size.width * 0.08f, y), Offset(size.width * 0.92f, y), 1.5.dp.toPx())
+    }
+}
+
+private const val SCAN_MS = 1600
 
 /** The QR text in one camera frame, or null. Uses only the brightness plane (Y of YUV), which is all ZXing needs. */
 private fun decode(reader: MultiFormatReader, image: ImageProxy): String? {

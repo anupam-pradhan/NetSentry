@@ -19,6 +19,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Modifier
 import com.netsentry.app.design.Motion
 import com.netsentry.app.design.ThemeMode
@@ -42,6 +44,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Android 12+: drop the system splash at once; SplashIntro continues from the same mark.
+        if (Build.VERSION.SDK_INT >= 31) splashScreen.setOnExitAnimationListener { it.remove() }
+        val coldStart = savedInstanceState == null
         enableEdgeToEdge()
         preferHighestRefreshRate()
         Rules.init(this)
@@ -68,27 +73,33 @@ class MainActivity : ComponentActivity() {
             }
             NetSentryTheme(darkTheme = dark) {
                 var onboarded by remember { mutableStateOf(prefs.getBoolean(KEY_ONBOARDED, false)) }
-                AnimatedContent(
-                    onboarded,
-                    Modifier.fillMaxSize().background(NetSentry.colors.background),
-                    transitionSpec = { fadeIn(Motion.emphasized(Motion.LONG)) togetherWith fadeOut(Motion.emphasized(Motion.SHORT)) },
-                    label = "screen",
-                ) { done ->
-                    if (done) {
-                        Shell(
-                            themeMode = themeMode,
-                            onThemeMode = {
-                                themeMode = it
-                                prefs.edit().putString(KEY_THEME, it.name).apply()
-                            },
-                            onReplayIntro = { onboarded = false },
-                        )
-                    } else {
-                        Onboarding(onDone = {
-                            prefs.edit().putBoolean(KEY_ONBOARDED, true).apply()
-                            onboarded = true
-                        })
+                // Intro on a cold start only (not after rotation), and never with "Remove animations" on.
+                val reduceMotion = NetSentry.reduceMotion
+                var intro by rememberSaveable { mutableStateOf(coldStart && !reduceMotion) }
+                Box(Modifier.fillMaxSize()) {
+                    AnimatedContent(
+                        onboarded,
+                        Modifier.fillMaxSize().background(NetSentry.colors.background),
+                        transitionSpec = { fadeIn(Motion.emphasized(Motion.LONG)) togetherWith fadeOut(Motion.emphasized(Motion.SHORT)) },
+                        label = "screen",
+                    ) { done ->
+                        if (done) {
+                            Shell(
+                                themeMode = themeMode,
+                                onThemeMode = {
+                                    themeMode = it
+                                    prefs.edit().putString(KEY_THEME, it.name).apply()
+                                },
+                                onReplayIntro = { onboarded = false },
+                            )
+                        } else {
+                            Onboarding(onDone = {
+                                prefs.edit().putBoolean(KEY_ONBOARDED, true).apply()
+                                onboarded = true
+                            })
+                        }
                     }
+                    if (intro) SplashIntro(startFilled = Build.VERSION.SDK_INT >= 31) { intro = false }
                 }
             }
         }

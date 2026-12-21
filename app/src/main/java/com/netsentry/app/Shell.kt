@@ -92,6 +92,19 @@ import com.netsentry.app.design.Spacing
 import com.netsentry.app.design.NetSentry
 import com.netsentry.app.design.ThemeMode
 import com.netsentry.app.design.glow
+import com.netsentry.app.design.backPreview
+import com.netsentry.app.design.rememberHaptics
+import com.netsentry.app.premium.PredictiveBack
+import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
 import com.netsentry.app.data.History
 import com.netsentry.app.engine.Engine
 import com.netsentry.app.rules.Blocklists
@@ -134,10 +147,6 @@ internal fun Shell(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onRep
     var mapFocus by rememberSaveable { mutableStateOf<Int?>(null) }
     // Set when the Map was opened from an app's detail, so Back goes back to that app.
     var mapFromApp by rememberSaveable { mutableStateOf(false) }
-    BackHandler(enabled = tab == Tab.Map && mapFromApp) {
-        mapFromApp = false
-        tab = Tab.Apps
-    }
     val openFrom: (Int) -> Unit = {
         openApp = it
         returnTo = tab
@@ -145,7 +154,16 @@ internal fun Shell(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onRep
     }
     // Each tab keeps its own saved state (open tool, country, scroll) while another tab is showing.
     val tabStates = rememberSaveableStateHolder()
-    BackHandler(enabled = tab != Tab.Home) { tab = Tab.Home }
+    // Back from any tab goes Home first (Home's Back leaves the app); from a Map opened by an app, back to that app.
+    // Screens with their own drill-downs (app detail, tools, sub-settings) register deeper handlers that win.
+    val back = PredictiveBack(enabled = tab != Tab.Home) {
+        if (tab == Tab.Map && mapFromApp) {
+            mapFromApp = false
+            tab = Tab.Apps
+        } else {
+            tab = Tab.Home
+        }
+    }
 
     val running by Engine.running.collectAsState()
     // Saved history, so lists survive restarts; the engine feeds it in 1.5s batches.
@@ -163,7 +181,7 @@ internal fun Shell(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onRep
         CompositionLocalProvider(LocalBarInset provides barHeight) {
             AnimatedContent(
                 tab,
-                Modifier.fillMaxSize().hazeSource(haze).statusBarsPadding(),
+                Modifier.fillMaxSize().hazeSource(haze).backPreview(back).statusBarsPadding(),
                 transitionSpec = {
                     if (reduceMotion) {
                         ContentTransform(EnterTransition.None, ExitTransition.None)
@@ -254,50 +272,68 @@ internal fun Shell(themeMode: ThemeMode, onThemeMode: (ThemeMode) -> Unit, onRep
 }
 
 /**
- * Floating liquid-glass tab bar: content refracts and blurs through it (Haze glass, GPU RenderEffect,
- * Balanced performance mode; a plain translucent fallback where the platform can't). One lime pill
- * springs to the selected tab.
+ * The floating dock: a frosted bar (Haze blur over the content scrolling beneath; plain tint where
+ * the platform can't blur) capped in width on tablets. One teal capsule sits behind the selected
+ * icon and travels with a stretch: its leading edge springs ahead and the trailing edge catches up,
+ * so a move reads as motion, not a jump. Drawn in the draw phase: switching tabs never relayouts the bar.
  */
 @Composable
 private fun BottomBar(current: Tab, haze: HazeState, modifier: Modifier, onSelect: (Tab) -> Unit) {
     val c = NetSentry.colors
     val shape = RoundedCornerShape(Radii.large)
-    // Frosted, not clear glass: enough blur and tint that text scrolling behind never fights the labels.
     val style = remember(c) {
         HazeBlurStyle {
             blurRadius(48.dp)
             backgroundColor(c.background)
-            colorEffects(listOf(HazeColorEffect.tint(c.background.copy(alpha = 0.5f))))
+            colorEffects(listOf(HazeColorEffect.tint(c.background.copy(alpha = 0.55f))))
             noiseFactor(0.04f)
         }
     }
-    Box(modifier.navigationBarsPadding().padding(horizontal = Spacing.l, vertical = Spacing.s)) {
-        BoxWithConstraints(
+    // Capsule edges in "tab units" (0 = first tab). Leading edge fast, trailing edge slow.
+    val start = remember { Animatable(current.ordinal.toFloat()) }
+    val end = remember { Animatable(current.ordinal.toFloat()) }
+    val reduceMotion = NetSentry.reduceMotion
+    LaunchedEffect(current) {
+        val target = current.ordinal.toFloat()
+        if (reduceMotion) {
+            start.snapTo(target)
+            end.snapTo(target)
+            return@LaunchedEffect
+        }
+        val forward = target > start.value
+        val fast = spring<Float>(dampingRatio = 0.8f, stiffness = 900f)
+        val slow = spring<Float>(dampingRatio = 0.85f, stiffness = 260f)
+        launch { (if (forward) end else start).animateTo(target, fast) }
+        launch { (if (forward) start else end).animateTo(target, slow) }
+    }
+    val count = Tab.entries.size
+    Box(modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = Spacing.l, vertical = Spacing.s), contentAlignment = Alignment.Center) {
+        Row(
             Modifier
+                .widthIn(max = BAR_MAX_WIDTH)
                 .fillMaxWidth()
-                .height(68.dp)
+                .heightIn(min = 64.dp)
                 .clip(shape)
                 .hazeBlur(HazeInput.Sources(haze), style, HazePerformanceMode.Balanced)
-                .border(1.dp, c.outline.copy(alpha = 0.6f), shape)
-                .padding(Spacing.s),
+                .border(1.dp, c.outline.copy(alpha = 0.7f), shape)
+                .padding(horizontal = Spacing.xs, vertical = Spacing.s)
+                .drawBehind {
+                    val slot = size.width / count
+                    val pill = minOf(CAPSULE_WIDTH.toPx(), slot - 8.dp.toPx())
+                    val inset = (slot - pill) / 2
+                    val l = start.value * slot + inset
+                    val r = end.value * slot + slot - inset
+                    val left = if (layoutDirection == LayoutDirection.Rtl) size.width - r else l
+                    drawRoundRect(
+                        c.primary,
+                        Offset(left, 0f),
+                        Size(r - l, CAPSULE_HEIGHT.toPx()),
+                        CornerRadius(CAPSULE_HEIGHT.toPx() / 2),
+                    )
+                }
+                .selectableGroup(),
         ) {
-            val itemWidth = maxWidth / Tab.entries.size
-            val x by animateDpAsState(
-                itemWidth * current.ordinal,
-                if (NetSentry.reduceMotion) spring(stiffness = 10_000f) else spring(dampingRatio = 0.72f, stiffness = 380f),
-                label = "pill",
-            )
-            Box(
-                Modifier
-                    .offset(x = x)
-                    .width(itemWidth)
-                    .fillMaxHeight()
-                    .padding(horizontal = Spacing.xs)
-                    .background(c.primary, RoundedCornerShape(Radii.medium)),
-            )
-            Row(Modifier.fillMaxSize().selectableGroup()) {
-                Tab.entries.forEach { t -> TabItem(t, t == current, Modifier.weight(1f)) { onSelect(t) } }
-            }
+            Tab.entries.forEach { t -> TabItem(t, t == current, Modifier.weight(1f)) { onSelect(t) } }
         }
     }
 }
@@ -305,25 +341,17 @@ private fun BottomBar(current: Tab, haze: HazeState, modifier: Modifier, onSelec
 @Composable
 private fun TabItem(tab: Tab, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val c = NetSentry.colors
-    val haptic = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
-    val press by animateFloatAsState(if (pressed) 0.9f else 1f, Motion.press(), label = "press")
-    // Icon pops a little when it becomes selected.
-    val pop by animateFloatAsState(
-        if (selected) 1.12f else 1f,
-        if (NetSentry.reduceMotion) spring(stiffness = 10_000f) else spring(dampingRatio = 0.45f, stiffness = 420f),
-        label = "pop",
-    )
+    val press by animateFloatAsState(if (pressed && !NetSentry.reduceMotion) 0.9f else 1f, Motion.press(), label = "press")
     val tint by animateColorAsState(if (selected) c.onPrimary else c.muted, Motion.emphasized(Motion.MEDIUM), label = "tint")
-    val label by animateColorAsState(if (selected) c.onPrimary else c.muted, Motion.emphasized(Motion.MEDIUM), label = "label")
+    val label by animateColorAsState(if (selected) c.text else c.muted, Motion.emphasized(Motion.MEDIUM), label = "label")
     Column(
         modifier
-            .fillMaxHeight()
-            .padding(horizontal = Spacing.xs)
             .clip(RoundedCornerShape(Radii.medium))
-            .selectable(selected, source, remember(c.accentInk) { glow(c.accentInk) }, role = Role.Tab) {
-                if (!selected) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+            .selectable(selected, source, indication = null, role = Role.Tab) {
+                if (!selected) haptics.tick()
                 onClick()
             }
             .graphicsLayer {
@@ -331,20 +359,25 @@ private fun TabItem(tab: Tab, selected: Boolean, modifier: Modifier, onClick: ()
                 scaleY = press
             },
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
-        Icon(
-            painterResource(tab.icon),
-            null,
-            Modifier.size(22.dp).graphicsLayer {
-                scaleX = pop
-                scaleY = pop
-            },
-            tint = tint,
+        // The icon sits in the capsule's box, so the capsule drawn by the bar lines up with it.
+        Box(Modifier.height(CAPSULE_HEIGHT).fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Icon(painterResource(tab.icon), null, Modifier.size(22.dp), tint = tint)
+        }
+        Text(
+            stringResource(tab.label),
+            style = NetSentry.type.label.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold),
+            color = label,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
-        Text(stringResource(tab.label), style = NetSentry.type.label, color = label)
     }
 }
+
+private val BAR_MAX_WIDTH = 560.dp
+private val CAPSULE_WIDTH = 56.dp
+private val CAPSULE_HEIGHT = 32.dp
 
 /** Power button state plus its click: asks for VPN consent when needed, shows Connecting until the engine reports in. */
 @Composable

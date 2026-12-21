@@ -1,5 +1,10 @@
 package com.netsentry.app.settings
 
+import com.netsentry.app.design.Art
+import com.netsentry.app.design.pressClick
+import com.netsentry.app.design.BackBar
+import com.netsentry.app.design.ScreenHeader
+import com.netsentry.app.design.contentWidth
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -57,30 +62,19 @@ internal fun RulesScreen(appLabel: (Int) -> String, appIcon: (Int) -> ImageBitma
     }
     val domainRules = remember(domains) { domains.entries.sortedBy { it.key.substringAfter(':') } }
 
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize().contentWidth()) {
         item {
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onBack).padding(horizontal = Spacing.l),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-            ) {
-                Icon(
-                    painterResource(DesignR.drawable.ph_arrow_left),
-                    stringResource(R.string.settings_back),
-                    Modifier.size(20.dp),
-                    tint = c.text,
-                )
-                SectionLabel(stringResource(R.string.settings_title_sans))
-            }
-            Column(Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.s)) {
-                Text(stringResource(R.string.settings_rules), style = NetSentry.type.headline)
-                Text(stringResource(R.string.settings_rules_hint), style = NetSentry.type.body, color = c.muted)
-            }
+            BackBar(stringResource(R.string.settings_title_sans), onBack, Modifier.padding(horizontal = Spacing.l))
+            ScreenHeader(
+                stringResource(R.string.settings_rules),
+                Modifier.padding(horizontal = Spacing.xl),
+                subtitle = stringResource(R.string.settings_rules_hint),
+            )
         }
         if (appRules.isEmpty() && skipped.isEmpty() && domainRules.isEmpty()) {
             item {
                 EmptyState(
-                    DesignR.drawable.ph_shield_check_light,
+                    Art.Lists,
                     stringResource(R.string.settings_rules_empty_title),
                     stringResource(R.string.settings_rules_empty_body),
                     Modifier.fillMaxWidth(),
@@ -188,7 +182,7 @@ private fun RuleRow(
             Text(caption, style = NetSentry.type.label, color = c.muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         Box(
-            Modifier.heightIn(min = 48.dp).clickable(onClick = onRemove).padding(horizontal = Spacing.s),
+            Modifier.heightIn(min = 48.dp).pressClick(onClick = onRemove).padding(horizontal = Spacing.s),
             contentAlignment = Alignment.Center,
         ) {
             Text(stringResource(R.string.settings_remove), style = NetSentry.type.label, color = c.accentInk)

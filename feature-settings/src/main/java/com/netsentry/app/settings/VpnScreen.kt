@@ -1,5 +1,9 @@
 package com.netsentry.app.settings
 
+import com.netsentry.app.design.pressClick
+import com.netsentry.app.design.BackBar
+import com.netsentry.app.design.ScreenHeader
+import com.netsentry.app.design.contentWidth
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Process
@@ -91,20 +95,13 @@ fun VpnScreen(
         AppPicker(route, apps, appLabel, appIcon) { picking = null }
         return
     }
-    BackHandler(onBack = onBack)
+    // Back (with its predictive preview) is handled by the screen that opened this one.
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.xl),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).contentWidth().padding(horizontal = Spacing.xl),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onBack),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-        ) {
-            Icon(painterResource(DesignR.drawable.ph_arrow_left), stringResource(R.string.vpn_back), Modifier.size(20.dp), tint = c.text)
-            SectionLabel(backLabel)
-        }
-        Text(stringResource(R.string.wg_title), style = NetSentry.type.headline)
+        BackBar(backLabel, onBack)
+        ScreenHeader(stringResource(R.string.wg_title))
         StatusCard(countryOf)
 
         val all by Routing.vpnForAll.collectAsState()
@@ -208,7 +205,7 @@ private fun StatusCard(countryOf: suspend (ip: String) -> String?) {
 private fun AppStack(uids: List<Int>, appIcon: (Int) -> ImageBitmap?, onClick: () -> Unit) {
     val c = NetSentry.colors
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(Radii.small)).clickable(onClick = onClick),
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(Radii.small)).pressClick(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
@@ -260,19 +257,7 @@ private fun AppPicker(route: Route, apps: List<Int>, appLabel: (Int) -> String, 
     }
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.padding(horizontal = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onDone),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-            ) {
-                Icon(
-                    painterResource(DesignR.drawable.ph_arrow_left),
-                    stringResource(R.string.vpn_back),
-                    Modifier.size(20.dp),
-                    tint = c.text,
-                )
-                SectionLabel(stringResource(R.string.wg_title))
-            }
+            BackBar(stringResource(R.string.wg_title), onDone)
             Text(
                 stringResource(if (route == Route.Vpn) R.string.vpn_apps_vpn else R.string.vpn_apps_tor),
                 style = NetSentry.type.headline,

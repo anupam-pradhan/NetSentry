@@ -1,5 +1,20 @@
 package com.netsentry.app.logs
 
+import com.netsentry.app.design.Art
+import com.netsentry.app.design.LiveDot
+import com.netsentry.app.design.ScreenHeader
+import com.netsentry.app.design.SegmentedControl
+import com.netsentry.app.design.contentWidth
+import com.netsentry.app.design.pressClick
+import com.netsentry.app.design.Radii
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.material3.CircularProgressIndicator
@@ -118,27 +133,19 @@ fun LogScreen(
     val time = remember { DateFormat.getTimeInstance(DateFormat.MEDIUM) }
 
     // Title, live line and filters stay put; only the stream below scrolls.
-    Column(modifier.fillMaxSize()) {
-        Column(Modifier.padding(horizontal = Spacing.xl).padding(top = Spacing.s)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                ScreenTitle(stringResource(R.string.log_title), Modifier.weight(1f))
-                ExportButton(appLabel)
-            }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                LiveDot(running)
-                Text(
-                    stringResource(if (running) R.string.log_live else R.string.log_paused, events.size, blocked).uppercase(),
-                    style = NetSentry.type.caption.tabular(),
-                    color = c.muted,
-                )
-            }
-        }
-        Row(
-            Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Spacing.xl, vertical = Spacing.s),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-        ) {
-            Filter.entries.forEach { FilterChip(stringResource(it.label), filter == it, { filter = it }) }
-        }
+    Column(modifier.fillMaxSize().contentWidth()) {
+        ScreenHeader(
+            stringResource(R.string.log_title),
+            Modifier.padding(horizontal = Spacing.xl),
+            eyebrow = stringResource(if (running) R.string.log_live else R.string.log_paused, events.size, blocked),
+            live = running,
+        ) { ExportButton(appLabel) }
+        SegmentedControl(
+            Filter.entries.map { stringResource(it.label) },
+            filter.ordinal,
+            { filter = Filter.entries[it] },
+            Modifier.padding(horizontal = Spacing.xl).padding(bottom = Spacing.m),
+        )
         HorizontalDivider(color = c.outline)
         LogList(shown, events.isEmpty(), firstAppearance, time, appLabel, appIcon)
     }
@@ -154,11 +161,12 @@ private fun ColumnScope.LogList(
     appIcon: (Int) -> ImageBitmap?,
 ) {
     val c = NetSentry.colors
+    val clock = time
     LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
         if (shown.isEmpty()) {
             item {
                 EmptyState(
-                    DesignR.drawable.ph_pulse_light,
+                    if (noEvents) Art.Radar else Art.Search,
                     stringResource(if (noEvents) R.string.log_empty_title else R.string.log_filtered_title),
                     stringResource(if (noEvents) R.string.log_empty_body else R.string.log_filtered_body),
                     Modifier.fillMaxWidth(),
@@ -167,16 +175,30 @@ private fun ColumnScope.LogList(
         }
         itemsIndexed(shown, key = { _, e -> e.id }) { index, e ->
             var open by rememberSaveable(e.id) { mutableStateOf(false) }
+            // A timeline: time on the start side, a rail with a node (vermilion when blocked), then the event.
             Row(
                 Modifier
                     .staggerIn(index, firstAppearance)
                     .fillMaxWidth()
-                    .clickable(enabled = e.domain != null) { open = !open }
-                    .heightIn(min = 64.dp)
-                    .padding(horizontal = Spacing.xl, vertical = Spacing.m),
+                    .height(IntrinsicSize.Min)
+                    .pressClick(enabled = e.domain != null, haptic = null) { open = !open }
+                    .padding(start = Spacing.l, end = Spacing.xl),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.m),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                Text(
+                    clock.format(Date(e.time)),
+                    Modifier.width(TIME_WIDTH),
+                    style = NetSentry.type.caption.tabular(),
+                    color = c.muted,
+                    maxLines = 2,
+                )
+                TimelineNode(e.blocked, first = index == 0, last = index == shown.lastIndex)
+                Row(
+                    Modifier.weight(1f).padding(vertical = Spacing.m + Spacing.xs / 2),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                 val icon = appIcon(e.uid)
                 if (icon != null) Image(icon, null, Modifier.size(36.dp)) else IconBadge(DesignR.drawable.ph_squares_four, c.muted)
                 Column(Modifier.weight(1f)) {
@@ -188,7 +210,7 @@ private fun ColumnScope.LogList(
                         color = if (e.blocked) c.blocked else c.text,
                     )
                     Text(
-                        listOf(appLabel(e.uid), e.kind, time.format(Date(e.time))).joinToString(" · ").uppercase(),
+                        listOf(appLabel(e.uid), e.kind).joinToString(" · ").uppercase(),
                         style = NetSentry.type.caption.tabular(),
                         color = c.muted,
                         maxLines = 1,
@@ -200,7 +222,7 @@ private fun ColumnScope.LogList(
                     e.blocked -> Text(
                         stringResource(R.string.log_blocked).uppercase(),
                         Modifier
-                            .background(c.blocked.copy(alpha = 0.16f), RoundedCornerShape(50))
+                            .border(1.dp, c.blocked.copy(alpha = 0.6f), RoundedCornerShape(Radii.small))
                             .padding(horizontal = Spacing.s, vertical = 3.dp),
                         style = NetSentry.type.caption,
                         color = c.blocked,
@@ -211,32 +233,42 @@ private fun ColumnScope.LogList(
                         color = c.muted,
                     )
                 }
+                }
             }
             val domain = e.domain
             if (open && domain != null) {
                 DomainRuleChips(
                     e.uid,
                     domain,
-                    Modifier.padding(start = Spacing.xl + 36.dp + Spacing.m, end = Spacing.xl, bottom = Spacing.m),
+                    Modifier.padding(start = Spacing.l + TIME_WIDTH + NODE_WIDTH + Spacing.m * 2, end = Spacing.xl, bottom = Spacing.m),
                 )
             }
-            HorizontalDivider(Modifier.padding(start = Spacing.xl + 36.dp + Spacing.m), color = c.outline)
         }
         item { BarSpacer() }
     }
 }
 
+/** The rail through every row, with this event's node: hollow teal when allowed, solid vermilion when blocked. */
 @Composable
-private fun LiveDot(running: Boolean) {
+private fun TimelineNode(blocked: Boolean, first: Boolean, last: Boolean) {
     val c = NetSentry.colors
-    if (running && !NetSentry.reduceMotion) {
-        // Alpha is read in the layer, not in composition: the pulse costs a redraw, not a recomposition.
-        val alpha = rememberInfiniteTransition("live").animateFloat(0.25f, 1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), "a")
-        Box(Modifier.size(7.dp).graphicsLayer { this.alpha = alpha.value }.background(c.accentInk, CircleShape))
-    } else {
-        Box(Modifier.size(7.dp).background(if (running) c.accentInk else c.muted, CircleShape))
+    Canvas(Modifier.width(NODE_WIDTH).fillMaxHeight()) {
+        val x = size.width / 2
+        val y = size.height / 2
+        val r = 4.dp.toPx()
+        val hair = 1.dp.toPx()
+        drawLine(c.outline, Offset(x, if (first) y else 0f), Offset(x, if (last) y else size.height), hair)
+        if (blocked) {
+            drawCircle(c.blocked, r, Offset(x, y))
+        } else {
+            drawCircle(c.background, r, Offset(x, y))
+            drawCircle(c.accentInk, r, Offset(x, y), style = Stroke(1.5.dp.toPx()))
+        }
     }
 }
+
+private val TIME_WIDTH = 64.dp
+private val NODE_WIDTH = 12.dp
 
 private const val FIRST_APPEARANCE_MS = 600L
 
@@ -291,7 +323,7 @@ private fun ExportButton(appLabel: (Int) -> String) {
     val allowed = rememberProOpen(Feature.Export)
     Box {
         Box(
-            Modifier.size(48.dp).clip(CircleShape).clickable(enabled = !busy, role = Role.Button) {
+            Modifier.size(48.dp).clip(RoundedCornerShape(Radii.medium)).pressClick(enabled = !busy) {
                 if (allowed) open = true else Pro.ask(Feature.Export)
             }
                 .semantics { if (busy) stateDescription = busyText },

@@ -1,5 +1,15 @@
 package com.netsentry.app.dashboard
 
+import com.netsentry.app.design.BackBar
+import com.netsentry.app.design.contentWidth
+import com.netsentry.app.design.Grotesk
+import com.netsentry.app.design.ScreenHeader
+import com.netsentry.app.design.pressClick
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -165,14 +175,23 @@ private fun vpnBox(vpnCountry: suspend (ip: String) -> String?): Pair<String, St
 @Composable
 private fun ToolBox(tool: Tool, hue: Color, value: String, caption: String, modifier: Modifier, onClick: () -> Unit) {
     val c = NetSentry.colors
+    val shape = RoundedCornerShape(Radii.medium)
+    // Min height, not a fixed ratio: at 200% font the box grows instead of clipping its numbers.
     Column(
         modifier
-            .aspectRatio(1.7f)
-            .clip(RoundedCornerShape(Radii.medium))
-            .background(hue.copy(alpha = if (c.isDark) 0.22f else 0.13f))
-            .clickable(onClick = onClick)
+            .heightIn(min = 104.dp)
+            .clip(shape)
+            .background(c.surface)
+            .drawBehind {
+                // A hue edge on the start side: identity without a heavy fill.
+                val w = 3.dp.toPx()
+                val x = if (layoutDirection == LayoutDirection.Rtl) size.width - w else 0f
+                drawRect(hue, Offset(x, 0f), Size(w, size.height))
+            }
+            .border(1.dp, c.outline, shape)
+            .pressClick(onClick = onClick)
             .padding(Spacing.m),
-        verticalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.Bottom),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(painterResource(tool.icon), null, Modifier.size(16.dp), tint = hue)
@@ -185,7 +204,7 @@ private fun ToolBox(tool: Tool, hue: Color, value: String, caption: String, modi
             )
         }
         Column {
-            Text(value, style = NetSentry.type.title.tabular(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(value, style = NetSentry.type.title.copy(fontFamily = Grotesk).tabular(), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(caption, style = NetSentry.type.label, color = c.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
@@ -201,7 +220,7 @@ internal fun ToolScreen(
     onOpenApp: (Int) -> Unit,
     onBack: () -> Unit,
 ) {
-    BackHandler(onBack = onBack)
+    // Back (and its predictive preview) is handled by DashboardScreen, which owns the open tool.
     val c = NetSentry.colors
     var picked by rememberSaveable { mutableStateOf(initialRange) }
     // Data comes from Android's counters when Usage access is on (works with NetSentry off), else NetSentry's own history.
@@ -220,28 +239,13 @@ internal fun ToolScreen(
     val most = rows.maxOfOrNull { it.value }?.coerceAtLeast(1f) ?: 1f
 
     LazyColumn(
-        Modifier.fillMaxSize(),
+        Modifier.fillMaxSize().contentWidth(),
         contentPadding = PaddingValues(horizontal = Spacing.xl),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
+        item { BackBar(stringResource(R.string.dashboard_title), onBack) }
         item {
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onBack),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-            ) {
-                Icon(
-                    painterResource(DesignR.drawable.ph_arrow_left),
-                    stringResource(R.string.tool_back),
-                    Modifier.size(20.dp),
-                    tint = c.text,
-                )
-                SectionLabel(stringResource(R.string.dashboard_title))
-            }
-        }
-        item {
-            Text(stringResource(tool.title), style = NetSentry.type.headline)
-            Text(stringResource(about(tool)), style = NetSentry.type.body, color = c.muted)
+            ScreenHeader(stringResource(tool.title), subtitle = stringResource(about(tool)))
         }
         item {
             val days = tool == Tool.Data && access

@@ -1,5 +1,6 @@
 package com.netsentry.app.settings
 
+import com.netsentry.app.design.pressClick
 import androidx.compose.foundation.background
 import com.netsentry.app.design.R as DesignR
 import androidx.compose.ui.semantics.semantics
@@ -152,7 +153,7 @@ private fun Dropdown(options: List<String>, selected: Int, label: String, onSele
                 .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(Radii.small))
                 .background(c.surfaceVariant)
-                .clickable(role = Role.DropdownList) { open = true }
+                .pressClick(role = Role.DropdownList) { open = true }
                 .semantics { contentDescription = label }
                 .padding(horizontal = Spacing.l),
             verticalAlignment = Alignment.CenterVertically,

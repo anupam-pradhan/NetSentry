@@ -1,5 +1,6 @@
 package com.netsentry.app.apps
 
+import com.netsentry.app.design.pressClick
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -227,7 +228,7 @@ private fun Breakdown(g: Grade) {
     var open by rememberSaveable { mutableStateOf(false) }
     val turn by animateFloatAsState(if (open) 90f else 0f, Motion.emphasized(Motion.MEDIUM), label = "caret")
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { open = !open },
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).pressClick(haptic = null) { open = !open },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(stringResource(R.string.report_formula), Modifier.weight(1f), style = NetSentry.type.body.copy(fontWeight = FontWeight.Medium))

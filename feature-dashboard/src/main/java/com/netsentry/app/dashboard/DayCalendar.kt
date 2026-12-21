@@ -1,5 +1,7 @@
 package com.netsentry.app.dashboard
 
+import com.netsentry.app.design.pressClick
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -70,7 +72,7 @@ internal fun CalendarButton(active: Boolean, locked: Boolean = false, onClick: (
                 .size(48.dp)
                 .clip(CircleShape)
                 .background(if (active) c.primary else c.surfaceVariant)
-                .clickable(onClick = onClick)
+                .pressClick(onClick = onClick)
                 .semantics { contentDescription = description },
             contentAlignment = Alignment.Center,
         ) {
@@ -91,7 +93,7 @@ internal fun DayStepper(day: Long, onDay: (Long) -> Unit, onOpenCalendar: () -> 
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         StepArrow(back = true, enabled = date > first, R.string.data_day_previous) { onDay(date.minusDays(1).toMillis()) }
         Column(
-            Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(Radii.small)).clickable(onClick = onOpenCalendar),
+            Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(Radii.small)).pressClick(onClick = onOpenCalendar),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
@@ -193,7 +195,7 @@ private fun RowScope.DayCell(
                     else -> Modifier
                 },
             )
-            .clickable(enabled = enabled, onClick = onClick)
+            .pressClick(enabled = enabled, haptic = HapticFeedbackType.SegmentTick, onClick = onClick)
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .semantics {
                 contentDescription = description
@@ -231,7 +233,7 @@ private fun StepArrow(back: Boolean, enabled: Boolean, label: Int, onClick: () -
         Modifier
             .size(48.dp)
             .clip(CircleShape)
-            .clickable(enabled = enabled, onClick = onClick)
+            .pressClick(enabled = enabled, haptic = HapticFeedbackType.SegmentTick, onClick = onClick)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
