@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">حالة الحماية</string>
+    <string name="engine_notif_title">NetSentry مفعّل</string>
+    <string name="engine_notif_lockdown">الإغلاق التام مفعّل</string>
+    <string name="engine_notif_text">يراقب اتصالات تطبيقاتك، على هذا الهاتف فقط.</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="zero">لم يُحظر أي اتصال منذ تشغيل NetSentry.</item>
+        <item quantity="one">حُظر اتصال واحد منذ تشغيل NetSentry.</item>
+        <item quantity="two">حُظر اتصالان منذ تشغيل NetSentry.</item>
+        <item quantity="few">حُظرت %d اتصالات منذ تشغيل NetSentry.</item>
+        <item quantity="many">حُظر %d اتصالًا منذ تشغيل NetSentry.</item>
+        <item quantity="other">حُظر %d اتصال منذ تشغيل NetSentry.</item>
+    </plurals>
+    <string name="engine_notif_stop">إيقاف</string>
+    <string name="engine_tile">الحماية</string>
+    <string name="engine_tile_on">مفعّلة</string>
+    <string name="engine_tile_off">متوقفة</string>
+    <string name="ch_new_apps">التطبيقات الجديدة</string>
+    <string name="ch_alerts">تنبيهات الأمان</string>
+    <string name="ch_digest">ملخص الخصوصية الأسبوعي</string>
+    <string name="ch_caps">حدود البيانات</string>
+    <string name="ch_focus">وضع التركيز</string>
+    <string name="n_new_app_title">تم تثبيت %1$s</string>
+    <string name="n_new_app_text">يمكنه استخدام الإنترنت. اختر ما يُسمح له به.</string>
+    <string name="n_new_app_blocked_text">محظور حسب إعدادك الافتراضي للتطبيقات الجديدة.</string>
+    <string name="n_new_app_wifi_text">Wi-Fi فقط، حسب إعدادك الافتراضي للتطبيقات الجديدة.</string>
+    <string name="n_update_internet_title">أصبح بإمكان %1$s استخدام الإنترنت</string>
+    <string name="n_update_internet_text">أضاف آخر تحديث له الوصول إلى الإنترنت.</string>
+    <string name="a_block">حظر</string>
+    <string name="a_allow">سماح</string>
+    <string name="a_wifi_only">Wi-Fi فقط</string>
+    <string name="a_allow_30">سماح 30 د</string>
+    <string name="a_end_early">إنهاء الآن</string>
+    <string name="a_turn_on">تشغيل</string>
+    <string name="n_malware_title">تم حظر موقع خطير</string>
+    <string name="n_malware_text">حاول %1$s الوصول إلى %2$s، وهو موقع معروف بالبرمجيات الضارة أو التصيّد.</string>
+    <string name="n_stopped_title">الحماية متوقفة</string>
+    <string name="n_stopped_text">توقف NetSentry. انقر لإعادة تشغيله.</string>
+    <string name="n_tamper_title">تم إيقاف الحماية</string>
+    <string name="n_tamper_text">تم إيقاف NetSentry بينما كان قفل PIN مفعّلًا.</string>
+    <string name="n_cap_warn_title">استخدم %1$s ‏80%% من حد البيانات</string>
+    <string name="n_cap_full_title">وصل %1$s إلى حد البيانات</string>
+    <string name="n_cap_text">استُخدم %1$s على %2$s هذا %3$s.</string>
+    <string name="n_cap_blocked">محظور حتى إعادة ضبط الحد.</string>
+    <string name="n_pack_warn_title">استُخدم 80%% من باقة الجوال</string>
+    <string name="n_pack_full_title">نفدت باقة الجوال</string>
+    <string name="n_pack_text">المتبقي اليوم %1$s.</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">بيانات الجوال</string>
+    <string name="period_day">اليوم</string>
+    <string name="period_month">الشهر</string>
+    <string name="n_digest_title">أسبوعك في الخصوصية</string>
+    <string name="n_digest_text">حُظر %1$d اتصال. %2$d متتبع من %3$d شركة.</string>
+    <string name="n_focus_title">وضع التركيز</string>
+    <plurals name="n_focus_text">
+        <item quantity="zero">لا توجد تطبيقات غير متصلة.</item>
+        <item quantity="one">تطبيق واحد غير متصل حتى ينتهي المؤقت.</item>
+        <item quantity="two">تطبيقان غير متصلين حتى ينتهي المؤقت.</item>
+        <item quantity="few">%d تطبيقات غير متصلة حتى ينتهي المؤقت.</item>
+        <item quantity="many">%d تطبيقًا غير متصل حتى ينتهي المؤقت.</item>
+        <item quantity="other">%d تطبيق غير متصل حتى ينتهي المؤقت.</item>
+    </plurals>
+    <string name="n_first_minute_title">الدقيقة الأولى لـ %1$s</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="zero">لم يتصل بأي خادم.</item>
+        <item quantity="one">اتصل بخادم واحد.</item>
+        <item quantity="two">اتصل بخادمين.</item>
+        <item quantity="few">اتصل بـ %d خوادم.</item>
+        <item quantity="many">اتصل بـ %d خادمًا.</item>
+        <item quantity="other">اتصل بـ %d خادم.</item>
+    </plurals>
+    <string name="panic_tile">حظر الكل</string>
+    <string name="ch_game">وضع الألعاب</string>
+    <string name="a_allow_hour">سماح لمدة ساعة</string>
+    <string name="a_end">إنهاء</string>
+    <string name="n_game_title">وضع الألعاب مفعّل</string>
+    <plurals name="n_game_text">
+        <item quantity="zero">الدردشة الصوتية فقط يمكنها الاتصال. التنزيلات والتحديثات تنتظر.</item>
+        <item quantity="one">لعبتك والدردشة الصوتية فقط يمكنهما الاتصال. التنزيلات والتحديثات تنتظر.</item>
+        <item quantity="two">لعبتاك والدردشة الصوتية فقط يمكنها الاتصال. التنزيلات والتحديثات تنتظر.</item>
+        <item quantity="few">ألعابك الـ %d والدردشة الصوتية فقط يمكنها الاتصال. التنزيلات والتحديثات تنتظر.</item>
+        <item quantity="many">ألعابك الـ %d والدردشة الصوتية فقط يمكنها الاتصال. التنزيلات والتحديثات تنتظر.</item>
+        <item quantity="other">ألعابك الـ %d والدردشة الصوتية فقط يمكنها الاتصال. التنزيلات والتحديثات تنتظر.</item>
+    </plurals>
+</resources>

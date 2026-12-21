@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">Beranda</string>
+    <string name="tab_apps">Aplikasi</string>
+    <string name="tab_map">Peta</string>
+    <string name="tab_log">Log</string>
+    <string name="tab_settings">Setelan</string>
+    <string name="uid_unknown">Tidak dikenal atau sistem</string>
+    <string name="uid_system">Sistem Android</string>
+    <string name="onb_local_title">Firewall yang ada *di ponselmu*</string>
+    <string name="onb_local_body">NetSentry memakai slot VPN Android untuk melihat setiap koneksi aplikasimu. Ini VPN lokal: trafikmu tidak pernah ke server kami, karena kami memang tidak punya server.</string>
+    <string name="onb_private_title">*Tidak ada* yang keluar dari ponselmu</string>
+    <string name="onb_private_body">Tanpa akun, tanpa analitik, tanpa cloud. Trafikmu tidak dikirim ke kami atau dipakai untuk iklan. Unduhan satu-satunya adalah daftar blokir yang kamu pilih, dan bisa kamu matikan.</string>
+    <string name="onb_tls_title">*Ke mana*, bukan isinya</string>
+    <string name="onb_tls_body">NetSentry hanya membaca tujuan, seperti graph.facebook.com. HTTPS tidak pernah didekripsi, jadi pesan dan sandimu tetap tertutup.</string>
+    <string name="onb_vpn_title">Izinkan *VPN lokal*</string>
+    <string name="onb_vpn_body">Android bertanya sekali. Hanya satu aplikasi VPN yang bisa jalan dalam satu waktu, jadi NetSentry tidak bisa jalan bersama VPN lain.</string>
+    <string name="onb_notif_title">Satu notifikasi yang *tenang*</string>
+    <string name="onb_notif_body">Android mewajibkannya selama NetSentry berjalan. Isinya apa saja yang diblokir dan ada tombol Berhenti.</string>
+    <string name="onb_battery_title">Biarkan NetSentry *tetap jalan*</string>
+    <string name="onb_battery_body">Beberapa ponsel, termasuk %1$s, menghentikan aplikasi latar belakang untuk hemat baterai. Di Info aplikasi, buka Baterai lalu pilih Tidak dibatasi agar perlindungan tidak mati diam-diam.</string>
+    <string name="onb_next">Lanjut</string>
+    <string name="onb_skip">Lewati intro</string>
+    <string name="onb_vpn_action">Izinkan VPN</string>
+    <string name="onb_notif_action">Izinkan notifikasi</string>
+    <string name="onb_battery_action">Buka Info aplikasi</string>
+    <string name="onb_not_now">Nanti saja</string>
+    <string name="onb_finish">Selesai</string>
+    <string name="onb_permission_step">Langkah %1$d dari %2$d</string>
+    <string name="onb_progress">Halaman %1$d dari %2$d</string>
+    <string name="widget_label">Perlindungan NetSentry</string>
+    <string name="widget_description">Perlindungan aktif atau mati, dan apa yang diblokir hari ini.</string>
+    <string name="widget_on">Terlindungi</string>
+    <string name="widget_off">Perlindungan mati</string>
+    <string name="widget_turn_on">Aktifkan</string>
+    <string name="widget_turn_off">Matikan</string>
+    <string name="widget_blocked_label">Diblokir hari ini</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="other">%s diblokir hari ini</item>
+    </plurals>
+</resources>

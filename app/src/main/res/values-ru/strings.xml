@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">Главная</string>
+    <string name="tab_apps">Приложения</string>
+    <string name="tab_map">Карта</string>
+    <string name="tab_log">Журнал</string>
+    <string name="tab_settings">Настройки</string>
+    <string name="uid_unknown">Неизвестно или система</string>
+    <string name="uid_system">Система Android</string>
+    <string name="onb_local_title">Файрвол, который живёт *на твоём телефоне*</string>
+    <string name="onb_local_body">NetSentry использует VPN-слот Android, чтобы видеть каждое соединение твоих приложений. Это локальный VPN: трафик не идёт на наши серверы, потому что их просто нет.</string>
+    <string name="onb_private_title">*Ничего* не покидает телефон</string>
+    <string name="onb_private_body">Ни аккаунта, ни аналитики, ни облака. Твой трафик не отправляется нам и не используется для рекламы. Скачиваются только выбранные тобой блок-листы, и их можно отключить.</string>
+    <string name="onb_tls_title">*Куда*, но не что</string>
+    <string name="onb_tls_body">NetSentry видит только адреса, например graph.facebook.com. Он никогда не расшифровывает HTTPS, так что сообщения и пароли остаются закрытыми.</string>
+    <string name="onb_vpn_title">Разреши *локальный VPN*</string>
+    <string name="onb_vpn_body">Android спросит один раз. Одновременно может работать только одно VPN-приложение, поэтому NetSentry не работает вместе с другим VPN.</string>
+    <string name="onb_notif_title">Одно *тихое* уведомление</string>
+    <string name="onb_notif_body">Android требует его, пока работает NetSentry. В нём видно, что заблокировано, и есть кнопка «Стоп».</string>
+    <string name="onb_battery_title">Не дай NetSentry *остановиться*</string>
+    <string name="onb_battery_body">Некоторые телефоны, в том числе %1$s, останавливают фоновые приложения ради экономии батареи. В разделе «О приложении» открой «Батарея» и выбери «Без ограничений», чтобы защита не отключалась незаметно.</string>
+    <string name="onb_next">Продолжить</string>
+    <string name="onb_skip">Пропустить</string>
+    <string name="onb_vpn_action">Разрешить VPN</string>
+    <string name="onb_notif_action">Разрешить уведомления</string>
+    <string name="onb_battery_action">О приложении</string>
+    <string name="onb_not_now">Не сейчас</string>
+    <string name="onb_finish">Готово</string>
+    <string name="onb_permission_step">Шаг %1$d из %2$d</string>
+    <string name="onb_progress">Страница %1$d из %2$d</string>
+    <string name="widget_label">Защита NetSentry</string>
+    <string name="widget_description">Защита вкл. или выкл. и что заблокировано сегодня.</string>
+    <string name="widget_on">Защищено</string>
+    <string name="widget_off">Защита выключена</string>
+    <string name="widget_turn_on">Включить</string>
+    <string name="widget_turn_off">Выключить</string>
+    <string name="widget_blocked_label">Заблокировано сегодня</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="one">Сегодня заблокировано: %s</item>
+        <item quantity="few">Сегодня заблокировано: %s</item>
+        <item quantity="many">Сегодня заблокировано: %s</item>
+        <item quantity="other">Сегодня заблокировано: %s</item>
+    </plurals>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_description">Koruma</string>
+    <string name="power_state_off">Kapalı</string>
+    <string name="power_state_connecting">Başlatılıyor</string>
+    <string name="power_state_on">Açık</string>
+    <string name="state_retry">Tekrar dene</string>
+    <string name="state_loading">Yükleniyor</string>
+    <string name="nav_back">Geri</string>
+    <string name="kit_done">Tamam</string>
+    <string name="kit_save">Kaydet</string>
+    <string name="kit_cancel">İptal</string>
+    <string name="kit_search_apps">Uygulama ara</string>
+    <string name="kit_no_apps">Eşleşen uygulama yok.</string>
+    <string name="kit_every_day">Her gün</string>
+    <string name="kit_from">Başlangıç: %1$s</string>
+    <string name="kit_to">Bitiş: %1$s</string>
+    <string name="kit_overnight">Gece boyunca, ertesi güne kadar sürer.</string>
+    <string name="kit_minutes">%1$d dk</string>
+    <string name="kit_hours_minutes">%1$d sa %2$d dk</string>
+</resources>

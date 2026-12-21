@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">Ke mana perginya</string>
+    <string name="map_empty">Aktifkan NetSentry dan garis lengkung muncul saat aplikasimu terhubung.</string>
+    <string name="map_hint">Seret untuk memutar. Ketuk titik atau negara untuk melihat semua trafiknya.</string>
+    <plurals name="map_globe_description">
+        <item quantity="other">Globe dengan koneksi ke %d negara. Daftar di bawah berisi detail yang sama.</item>
+    </plurals>
+    <string name="map_all_apps">Semua aplikasi</string>
+    <string name="map_search_apps">Cari aplikasi</string>
+    <string name="map_done">Selesai</string>
+    <plurals name="map_n_apps">
+        <item quantity="other">%d aplikasi</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="other">Tampilkan %d aplikasi</item>
+    </plurals>
+    <string name="map_edge">Edge %1$s</string>
+    <string name="map_edge_explain">Dilayani dari server terdekat, bukan dari negara asal perusahaan.</string>
+    <string name="map_see_all">Lihat semua</string>
+    <string name="map_countries">Negara</string>
+    <string name="map_back">Kembali ke globe</string>
+    <string name="map_apps">Aplikasi yang ke sini</string>
+    <plurals name="map_all_traffic">
+        <item quantity="other">Semua trafik · %d koneksi</item>
+    </plurals>
+    <string name="map_sq_connections">Koneksi</string>
+    <string name="map_sq_apps">Aplikasi</string>
+    <string name="map_sq_domains">Domain</string>
+    <string name="map_sq_blocked">Diblokir</string>
+    <plurals name="map_connections">
+        <item quantity="other">%d koneksi</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="other">%d diblokir</item>
+    </plurals>
+    <string name="map_scope_session">Sesi ini</string>
+    <string name="map_scope_today">Hari ini</string>
+    <string name="map_scope_week">7 hari</string>
+    <string name="map_scope_month">30 hari</string>
+    <string name="map_blocked_only">Diblokir</string>
+    <string name="map_trackers_only">Pelacak</string>
+    <string name="map_block_country">Blokir %1$s</string>
+    <string name="map_block_country_body">Tidak ada aplikasi yang boleh terhubung ke server di negara ini. Hanya untuk koneksi baru.</string>
+</resources>

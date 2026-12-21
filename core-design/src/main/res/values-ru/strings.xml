@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_description">Защита</string>
+    <string name="power_state_off">Выкл.</string>
+    <string name="power_state_connecting">Запуск</string>
+    <string name="power_state_on">Вкл.</string>
+    <string name="state_retry">Повторить</string>
+    <string name="state_loading">Загрузка</string>
+    <string name="nav_back">Назад</string>
+    <string name="kit_done">Готово</string>
+    <string name="kit_save">Сохранить</string>
+    <string name="kit_cancel">Отмена</string>
+    <string name="kit_search_apps">Поиск приложений</string>
+    <string name="kit_no_apps">Ничего не найдено.</string>
+    <string name="kit_every_day">Каждый день</string>
+    <string name="kit_from">С %1$s</string>
+    <string name="kit_to">До %1$s</string>
+    <string name="kit_overnight">Работает ночью, до следующего дня.</string>
+    <string name="kit_minutes">%1$d мин</string>
+    <string name="kit_hours_minutes">%1$d ч %2$d мин</string>
+</resources>

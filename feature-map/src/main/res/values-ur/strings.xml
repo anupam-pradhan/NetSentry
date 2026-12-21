@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">کہاں گیا</string>
+    <string name="map_empty">NetSentry آن کریں، ایپس کے جڑتے ہی لکیریں نظر آئیں گی۔</string>
+    <string name="map_hint">گھمانے کے لیے کھینچیں۔ کسی نقطے یا ملک کو ٹیپ کر کے اس کا سارا ٹریفک دیکھیں۔</string>
+    <plurals name="map_globe_description">
+        <item quantity="one">گلوب جس میں %d ملک سے کنکشن ہیں۔ نیچے کی فہرست میں یہی تفصیل ہے۔</item>
+        <item quantity="other">گلوب جس میں %d ممالک سے کنکشن ہیں۔ نیچے کی فہرست میں یہی تفصیل ہے۔</item>
+    </plurals>
+    <string name="map_all_apps">تمام ایپس</string>
+    <string name="map_search_apps">ایپس تلاش کریں</string>
+    <string name="map_done">ہو گیا</string>
+    <plurals name="map_n_apps">
+        <item quantity="one">%d ایپ</item>
+        <item quantity="other">%d ایپس</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="one">%d ایپ دکھائیں</item>
+        <item quantity="other">%d ایپس دکھائیں</item>
+    </plurals>
+    <string name="map_edge">%1$s ایج</string>
+    <string name="map_edge_explain">قریبی سرور سے آیا، کمپنی کے اپنے ملک سے نہیں۔</string>
+    <string name="map_see_all">سب دیکھیں</string>
+    <string name="map_countries">ممالک</string>
+    <string name="map_back">گلوب پر واپس</string>
+    <string name="map_apps">یہاں جانے والی ایپس</string>
+    <plurals name="map_all_traffic">
+        <item quantity="one">سارا ٹریفک · %d کنکشن</item>
+        <item quantity="other">سارا ٹریفک · %d کنکشنز</item>
+    </plurals>
+    <string name="map_sq_connections">کنکشنز</string>
+    <string name="map_sq_apps">ایپس</string>
+    <string name="map_sq_domains">ڈومینز</string>
+    <string name="map_sq_blocked">بلاک</string>
+    <plurals name="map_connections">
+        <item quantity="one">%d کنکشن</item>
+        <item quantity="other">%d کنکشنز</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="one">%d بلاک</item>
+        <item quantity="other">%d بلاک</item>
+    </plurals>
+    <string name="map_scope_session">یہ سیشن</string>
+    <string name="map_scope_today">آج</string>
+    <string name="map_scope_week">7 دن</string>
+    <string name="map_scope_month">30 دن</string>
+    <string name="map_blocked_only">بلاک شدہ</string>
+    <string name="map_trackers_only">ٹریکرز</string>
+    <string name="map_block_country">%1$s بلاک کریں</string>
+    <string name="map_block_country_body">کوئی ایپ اس ملک کے سرورز سے نہیں جڑ سکے گی۔ صرف نئے کنکشنز پر لاگو۔</string>
+</resources>

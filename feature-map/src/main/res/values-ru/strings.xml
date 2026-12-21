@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">Куда всё ушло</string>
+    <string name="map_empty">Включи NetSentry, и дуги появятся, когда приложения начнут подключаться.</string>
+    <string name="map_hint">Потяни, чтобы вращать. Нажми на точку или страну, чтобы увидеть весь её трафик.</string>
+    <plurals name="map_globe_description">
+        <item quantity="one">Глобус с соединениями в %d страну. В списке ниже те же данные.</item>
+        <item quantity="few">Глобус с соединениями в %d страны. В списке ниже те же данные.</item>
+        <item quantity="many">Глобус с соединениями в %d стран. В списке ниже те же данные.</item>
+        <item quantity="other">Глобус с соединениями в %d страны. В списке ниже те же данные.</item>
+    </plurals>
+    <string name="map_all_apps">Все приложения</string>
+    <string name="map_search_apps">Поиск приложений</string>
+    <string name="map_done">Готово</string>
+    <plurals name="map_n_apps">
+        <item quantity="one">%d приложение</item>
+        <item quantity="few">%d приложения</item>
+        <item quantity="many">%d приложений</item>
+        <item quantity="other">%d приложения</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="one">Показать %d приложение</item>
+        <item quantity="few">Показать %d приложения</item>
+        <item quantity="many">Показать %d приложений</item>
+        <item quantity="other">Показать %d приложения</item>
+    </plurals>
+    <string name="map_edge">Узел %1$s рядом</string>
+    <string name="map_edge_explain">Отдано с ближайшего сервера, а не из родной страны компании.</string>
+    <string name="map_see_all">Все</string>
+    <string name="map_countries">Страны</string>
+    <string name="map_back">Назад к глобусу</string>
+    <string name="map_apps">Приложения, которые сюда подключались</string>
+    <plurals name="map_all_traffic">
+        <item quantity="one">Весь трафик · %d соединение</item>
+        <item quantity="few">Весь трафик · %d соединения</item>
+        <item quantity="many">Весь трафик · %d соединений</item>
+        <item quantity="other">Весь трафик · %d соединения</item>
+    </plurals>
+    <string name="map_sq_connections">Соединения</string>
+    <string name="map_sq_apps">Приложения</string>
+    <string name="map_sq_domains">Домены</string>
+    <string name="map_sq_blocked">Блок</string>
+    <plurals name="map_connections">
+        <item quantity="one">%d соединение</item>
+        <item quantity="few">%d соединения</item>
+        <item quantity="many">%d соединений</item>
+        <item quantity="other">%d соединения</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="one">%d заблокировано</item>
+        <item quantity="few">%d заблокировано</item>
+        <item quantity="many">%d заблокировано</item>
+        <item quantity="other">%d заблокировано</item>
+    </plurals>
+    <string name="map_scope_session">Этот сеанс</string>
+    <string name="map_scope_today">Сегодня</string>
+    <string name="map_scope_week">7 дней</string>
+    <string name="map_scope_month">30 дней</string>
+    <string name="map_blocked_only">Заблокированные</string>
+    <string name="map_trackers_only">Трекеры</string>
+    <string name="map_block_country">Блокировать: %1$s</string>
+    <string name="map_block_country_body">Ни одно приложение не сможет подключиться к серверам в этой стране. Только для новых соединений.</string>
+</resources>

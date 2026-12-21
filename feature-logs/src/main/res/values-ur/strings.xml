@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">لائیو لاگ</string>
+    <string name="log_live">لائیو · %1$d ایونٹس · %2$d بلاک</string>
+    <string name="log_paused">رکا ہوا · %1$d ایونٹس · %2$d بلاک</string>
+    <string name="log_filter_all">سب</string>
+    <string name="log_filter_blocked">بلاک شدہ</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">کنکشنز</string>
+    <string name="log_blocked">بلاک شدہ</string>
+    <string name="log_empty_title">فی الحال خاموشی ہے</string>
+    <string name="log_empty_body">NetSentry آن کریں، ہر کنکشن ہوتے ہی یہاں نظر آئے گا۔</string>
+    <string name="log_filtered_title">یہاں ابھی کچھ نہیں</string>
+    <string name="log_filtered_body">کوئی حالیہ ایونٹ اس فلٹر سے میل نہیں کھاتا۔</string>
+    <string name="rule_default">ڈیفالٹ</string>
+    <string name="rule_allow_here">اس ایپ کے لیے اجازت دیں</string>
+    <string name="rule_block_here">اس ایپ کے لیے بلاک کریں</string>
+    <string name="rule_allow_everywhere">ہر جگہ اجازت دیں</string>
+    <string name="rule_block_everywhere">ہر جگہ بلاک کریں</string>
+    <string name="log_export">ہسٹری CSV میں ایکسپورٹ کریں</string>
+    <string name="log_export_share">کاپی شیئر کریں</string>
+    <string name="log_export_save">ڈیوائس میں محفوظ کریں</string>
+    <string name="log_export_busy">فائل تیار ہو رہی ہے</string>
+    <string name="log_export_failed">فائل محفوظ نہیں ہو سکی</string>
+    <plurals name="log_exported">
+        <item quantity="one">%1$d قطار محفوظ ہوئی</item>
+        <item quantity="other">%1$d قطاریں محفوظ ہوئیں</item>
+    </plurals>
+</resources>

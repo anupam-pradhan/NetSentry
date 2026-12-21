@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">Log langsung</string>
+    <string name="log_live">Langsung · %1$d peristiwa · %2$d diblokir</string>
+    <string name="log_paused">Dijeda · %1$d peristiwa · %2$d diblokir</string>
+    <string name="log_filter_all">Semua</string>
+    <string name="log_filter_blocked">Diblokir</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">Koneksi</string>
+    <string name="log_blocked">Diblokir</string>
+    <string name="log_empty_title">Masih sepi</string>
+    <string name="log_empty_body">Aktifkan NetSentry dan setiap koneksi akan muncul di sini saat terjadi.</string>
+    <string name="log_filtered_title">Belum ada apa-apa</string>
+    <string name="log_filtered_body">Tidak ada peristiwa terbaru yang cocok dengan filter ini.</string>
+    <string name="rule_default">Default</string>
+    <string name="rule_allow_here">Izinkan untuk aplikasi ini</string>
+    <string name="rule_block_here">Blokir untuk aplikasi ini</string>
+    <string name="rule_allow_everywhere">Izinkan di mana saja</string>
+    <string name="rule_block_everywhere">Blokir di mana saja</string>
+    <string name="log_export">Ekspor riwayat sebagai CSV</string>
+    <string name="log_export_share">Bagikan salinan</string>
+    <string name="log_export_save">Simpan ke perangkat</string>
+    <string name="log_export_busy">Menyiapkan file</string>
+    <string name="log_export_failed">Gagal menyimpan file</string>
+    <plurals name="log_exported">
+        <item quantity="other">%1$d baris disimpan</item>
+    </plurals>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">Ana sayfa</string>
+    <string name="tab_apps">Uygulamalar</string>
+    <string name="tab_map">Harita</string>
+    <string name="tab_log">Kayıt</string>
+    <string name="tab_settings">Ayarlar</string>
+    <string name="uid_unknown">Bilinmeyen veya sistem</string>
+    <string name="uid_system">Android sistemi</string>
+    <string name="onb_local_title">*Telefonunda* çalışan bir güvenlik duvarı</string>
+    <string name="onb_local_body">NetSentry, uygulamalarının kurduğu her bağlantıyı görmek için Android\'in VPN yuvasını kullanır. Bu yerel bir VPN: trafiğin hiçbir sunucumuza gitmez, çünkü sunucumuz yok.</string>
+    <string name="onb_private_title">Telefonundan *hiçbir şey* çıkmaz</string>
+    <string name="onb_private_body">Hesap yok, analiz yok, bulut yok. Trafiğin bize gönderilmez ve reklam için kullanılmaz. Tek indirme, seçtiğin engel listeleridir; onları da kapatabilirsin.</string>
+    <string name="onb_tls_title">Sadece *nereye*, asla ne</string>
+    <string name="onb_tls_body">NetSentry yalnızca hedefleri okur, örneğin graph.facebook.com. HTTPS şifresini asla çözmez; mesajların ve şifrelerin kapalı kalır.</string>
+    <string name="onb_vpn_title">*Yerel VPN*\'e izin ver</string>
+    <string name="onb_vpn_body">Android bir kez sorar. Aynı anda yalnızca bir VPN uygulaması çalışabilir, bu yüzden NetSentry başka bir VPN ile birlikte çalışamaz.</string>
+    <string name="onb_notif_title">Tek bir *sessiz* bildirim</string>
+    <string name="onb_notif_body">NetSentry çalışırken Android bunu zorunlu tutar. Neyin engellendiğini gösterir ve bir Durdur düğmesi içerir.</string>
+    <string name="onb_battery_title">NetSentry\'yi *açık* tut</string>
+    <string name="onb_battery_body">%1$s dahil bazı telefonlar, pil tasarrufu için arka plandaki uygulamaları durdurur. Uygulama bilgisinde Pil\'i aç ve Kısıtlanmamış\'ı seç; böylece koruma sessizce kapanmaz.</string>
+    <string name="onb_next">Devam</string>
+    <string name="onb_skip">Tanıtımı geç</string>
+    <string name="onb_vpn_action">VPN\'e izin ver</string>
+    <string name="onb_notif_action">Bildirimlere izin ver</string>
+    <string name="onb_battery_action">Uygulama bilgisini aç</string>
+    <string name="onb_not_now">Şimdi değil</string>
+    <string name="onb_finish">Bitir</string>
+    <string name="onb_permission_step">Adım %1$d / %2$d</string>
+    <string name="onb_progress">Sayfa %1$d / %2$d</string>
+    <string name="widget_label">NetSentry koruması</string>
+    <string name="widget_description">Koruma açık mı kapalı mı ve bugün neler engellendi.</string>
+    <string name="widget_on">Korunuyor</string>
+    <string name="widget_off">Koruma kapalı</string>
+    <string name="widget_turn_on">Aç</string>
+    <string name="widget_turn_off">Kapat</string>
+    <string name="widget_blocked_label">Bugün engellenen</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="one">Bugün %s engellendi</item>
+        <item quantity="other">Bugün %s engellendi</item>
+    </plurals>
+</resources>

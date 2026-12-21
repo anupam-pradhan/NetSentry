@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">Nereye gitti</string>
+    <string name="map_empty">NetSentry\'yi aç; uygulamaların bağlandıkça yaylar belirir.</string>
+    <string name="map_hint">Döndürmek için sürükle. Tüm trafiği için bir noktaya veya ülkeye dokun.</string>
+    <plurals name="map_globe_description">
+        <item quantity="one">%d ülkeye bağlantı gösteren küre. Aşağıdaki liste aynı ayrıntıları içerir.</item>
+        <item quantity="other">%d ülkeye bağlantı gösteren küre. Aşağıdaki liste aynı ayrıntıları içerir.</item>
+    </plurals>
+    <string name="map_all_apps">Tüm uygulamalar</string>
+    <string name="map_search_apps">Uygulama ara</string>
+    <string name="map_done">Tamam</string>
+    <plurals name="map_n_apps">
+        <item quantity="one">%d uygulama</item>
+        <item quantity="other">%d uygulama</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="one">%d uygulamayı göster</item>
+        <item quantity="other">%d uygulamayı göster</item>
+    </plurals>
+    <string name="map_edge">%1$s uç sunucusu</string>
+    <string name="map_edge_explain">Şirketin kendi ülkesinden değil, yakındaki bir sunucudan sunuldu.</string>
+    <string name="map_see_all">Tümünü gör</string>
+    <string name="map_countries">Ülkeler</string>
+    <string name="map_back">Küreye dön</string>
+    <string name="map_apps">Buraya giden uygulamalar</string>
+    <plurals name="map_all_traffic">
+        <item quantity="one">Tüm trafik · %d bağlantı</item>
+        <item quantity="other">Tüm trafik · %d bağlantı</item>
+    </plurals>
+    <string name="map_sq_connections">Bağlantı</string>
+    <string name="map_sq_apps">Uygulama</string>
+    <string name="map_sq_domains">Alan adı</string>
+    <string name="map_sq_blocked">Engellenen</string>
+    <plurals name="map_connections">
+        <item quantity="one">%d bağlantı</item>
+        <item quantity="other">%d bağlantı</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="one">%d engellendi</item>
+        <item quantity="other">%d engellendi</item>
+    </plurals>
+    <string name="map_scope_session">Bu oturum</string>
+    <string name="map_scope_today">Bugün</string>
+    <string name="map_scope_week">7 gün</string>
+    <string name="map_scope_month">30 gün</string>
+    <string name="map_blocked_only">Engellenen</string>
+    <string name="map_trackers_only">İzleyiciler</string>
+    <string name="map_block_country">Engelle: %1$s</string>
+    <string name="map_block_country_body">Hiçbir uygulama bu ülkedeki sunuculara bağlanamaz. Yalnızca yeni bağlantılar için geçerli.</string>
+</resources>

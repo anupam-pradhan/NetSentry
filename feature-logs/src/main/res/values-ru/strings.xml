@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">Журнал в реальном времени</string>
+    <string name="log_live">В эфире · событий: %1$d · заблокировано: %2$d</string>
+    <string name="log_paused">Пауза · событий: %1$d · заблокировано: %2$d</string>
+    <string name="log_filter_all">Все</string>
+    <string name="log_filter_blocked">Заблокированные</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">Соединения</string>
+    <string name="log_blocked">Заблокировано</string>
+    <string name="log_empty_title">Пока тихо</string>
+    <string name="log_empty_body">Включи NetSentry, и каждое соединение появится здесь в момент подключения.</string>
+    <string name="log_filtered_title">Пока пусто</string>
+    <string name="log_filtered_body">Нет недавних событий под этот фильтр.</string>
+    <string name="rule_default">По умолчанию</string>
+    <string name="rule_allow_here">Разрешить этому приложению</string>
+    <string name="rule_block_here">Блокировать для этого приложения</string>
+    <string name="rule_allow_everywhere">Разрешить везде</string>
+    <string name="rule_block_everywhere">Блокировать везде</string>
+    <string name="log_export">Экспорт истории в CSV</string>
+    <string name="log_export_share">Поделиться копией</string>
+    <string name="log_export_save">Сохранить на устройство</string>
+    <string name="log_export_busy">Готовим файл</string>
+    <string name="log_export_failed">Не удалось сохранить файл</string>
+    <plurals name="log_exported">
+        <item quantity="one">Сохранена %1$d строка</item>
+        <item quantity="few">Сохранено %1$d строки</item>
+        <item quantity="many">Сохранено %1$d строк</item>
+        <item quantity="other">Сохранено %1$d строки</item>
+    </plurals>
+</resources>

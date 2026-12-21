@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">Status perlindungan</string>
+    <string name="engine_notif_title">NetSentry aktif</string>
+    <string name="engine_notif_lockdown">Kunci total aktif</string>
+    <string name="engine_notif_text">Memantau koneksi aplikasimu, hanya di ponsel ini.</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="other">%d koneksi diblokir sejak NetSentry dimulai.</item>
+    </plurals>
+    <string name="engine_notif_stop">Berhenti</string>
+    <string name="engine_tile">Perlindungan</string>
+    <string name="engine_tile_on">Aktif</string>
+    <string name="engine_tile_off">Mati</string>
+    <string name="ch_new_apps">Aplikasi baru</string>
+    <string name="ch_alerts">Peringatan keamanan</string>
+    <string name="ch_digest">Ringkasan privasi mingguan</string>
+    <string name="ch_caps">Batas data</string>
+    <string name="ch_focus">Mode fokus</string>
+    <string name="n_new_app_title">%1$s telah dipasang</string>
+    <string name="n_new_app_text">Aplikasi ini bisa memakai internet. Pilih apa yang boleh dilakukannya.</string>
+    <string name="n_new_app_blocked_text">Diblokir sesuai default-mu untuk aplikasi baru.</string>
+    <string name="n_new_app_wifi_text">Hanya Wi-Fi, sesuai default-mu untuk aplikasi baru.</string>
+    <string name="n_update_internet_title">%1$s kini bisa memakai internet</string>
+    <string name="n_update_internet_text">Update terbarunya menambahkan akses internet.</string>
+    <string name="a_block">Blokir</string>
+    <string name="a_allow">Izinkan</string>
+    <string name="a_wifi_only">Hanya Wi-Fi</string>
+    <string name="a_allow_30">Izinkan 30 mnt</string>
+    <string name="a_end_early">Akhiri sekarang</string>
+    <string name="a_turn_on">Aktifkan</string>
+    <string name="n_malware_title">Situs berbahaya diblokir</string>
+    <string name="n_malware_text">%1$s mencoba mengakses %2$s, situs malware atau phishing yang dikenal.</string>
+    <string name="n_stopped_title">Perlindungan mati</string>
+    <string name="n_stopped_text">NetSentry berhenti. Ketuk untuk mengaktifkannya lagi.</string>
+    <string name="n_tamper_title">Perlindungan dimatikan</string>
+    <string name="n_tamper_text">NetSentry dihentikan saat kunci PIN-mu aktif.</string>
+    <string name="n_cap_warn_title">%1$s sudah memakai 80%% batas datanya</string>
+    <string name="n_cap_full_title">%1$s mencapai batas datanya</string>
+    <string name="n_cap_text">%1$s terpakai lewat %2$s %3$s ini.</string>
+    <string name="n_cap_blocked">Diblokir sampai batas direset.</string>
+    <string name="n_pack_warn_title">80%% paket selulermu terpakai</string>
+    <string name="n_pack_full_title">Paket seluler habis</string>
+    <string name="n_pack_text">Sisa %1$s hari ini.</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">data seluler</string>
+    <string name="period_day">hari</string>
+    <string name="period_month">bulan</string>
+    <string name="n_digest_title">Minggu privasimu</string>
+    <string name="n_digest_text">%1$d koneksi diblokir. %2$d pelacak dari %3$d perusahaan.</string>
+    <string name="n_focus_title">Mode fokus</string>
+    <plurals name="n_focus_text">
+        <item quantity="other">%d aplikasi offline sampai timer selesai.</item>
+    </plurals>
+    <string name="n_first_minute_title">Menit pertama %1$s</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="other">Menghubungi %d server.</item>
+    </plurals>
+    <string name="panic_tile">Blokir semua</string>
+    <string name="ch_game">Mode game</string>
+    <string name="a_allow_hour">Izinkan 1 jam</string>
+    <string name="a_end">Akhiri</string>
+    <string name="n_game_title">Mode game aktif</string>
+    <plurals name="n_game_text">
+        <item quantity="other">Hanya %d game-mu dan voice chat yang bisa online. Unduhan dan update menunggu.</item>
+    </plurals>
+</resources>

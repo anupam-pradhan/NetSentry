@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_description">Perlindungan</string>
+    <string name="power_state_off">Mati</string>
+    <string name="power_state_connecting">Memulai</string>
+    <string name="power_state_on">Aktif</string>
+    <string name="state_retry">Coba lagi</string>
+    <string name="state_loading">Memuat</string>
+    <string name="nav_back">Kembali</string>
+    <string name="kit_done">Selesai</string>
+    <string name="kit_save">Simpan</string>
+    <string name="kit_cancel">Batal</string>
+    <string name="kit_search_apps">Cari aplikasi</string>
+    <string name="kit_no_apps">Tidak ada aplikasi yang cocok.</string>
+    <string name="kit_every_day">Setiap hari</string>
+    <string name="kit_from">Dari %1$s</string>
+    <string name="kit_to">Sampai %1$s</string>
+    <string name="kit_overnight">Berjalan semalaman hingga hari berikutnya.</string>
+    <string name="kit_minutes">%1$d mnt</string>
+    <string name="kit_hours_minutes">%1$d j %2$d mnt</string>
+</resources>

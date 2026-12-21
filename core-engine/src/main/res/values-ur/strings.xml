@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">حفاظت کی حالت</string>
+    <string name="engine_notif_title">NetSentry آن ہے</string>
+    <string name="engine_notif_lockdown">لاک ڈاؤن آن ہے</string>
+    <string name="engine_notif_text">آپ کی ایپس کے کنکشنز پر نظر، صرف اسی فون پر۔</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="one">NetSentry شروع ہونے کے بعد سے %d کنکشن بلاک ہوا۔</item>
+        <item quantity="other">NetSentry شروع ہونے کے بعد سے %d کنکشن بلاک ہوئے۔</item>
+    </plurals>
+    <string name="engine_notif_stop">روکیں</string>
+    <string name="engine_tile">حفاظت</string>
+    <string name="engine_tile_on">آن</string>
+    <string name="engine_tile_off">بند</string>
+    <string name="ch_new_apps">نئی ایپس</string>
+    <string name="ch_alerts">سیکیورٹی الرٹس</string>
+    <string name="ch_digest">ہفتہ وار پرائیویسی خلاصہ</string>
+    <string name="ch_caps">ڈیٹا کی حدیں</string>
+    <string name="ch_focus">فوکس موڈ</string>
+    <string name="n_new_app_title">%1$s انسٹال ہوئی</string>
+    <string name="n_new_app_text">یہ انٹرنیٹ استعمال کر سکتی ہے۔ چنیں کہ اسے کیا کرنے دینا ہے۔</string>
+    <string name="n_new_app_blocked_text">نئی ایپس کے لیے آپ کی ڈیفالٹ ترتیب سے بلاک۔</string>
+    <string name="n_new_app_wifi_text">نئی ایپس کے لیے آپ کی ڈیفالٹ ترتیب سے صرف Wi-Fi۔</string>
+    <string name="n_update_internet_title">%1$s اب انٹرنیٹ استعمال کر سکتی ہے</string>
+    <string name="n_update_internet_text">اس کی تازہ اپڈیٹ نے انٹرنیٹ رسائی شامل کی۔</string>
+    <string name="a_block">بلاک کریں</string>
+    <string name="a_allow">اجازت دیں</string>
+    <string name="a_wifi_only">صرف Wi-Fi</string>
+    <string name="a_allow_30">30 منٹ اجازت</string>
+    <string name="a_end_early">ابھی ختم کریں</string>
+    <string name="a_turn_on">آن کریں</string>
+    <string name="n_malware_title">خطرناک سائٹ بلاک ہوئی</string>
+    <string name="n_malware_text">%1$s نے %2$s تک پہنچنے کی کوشش کی، جو معروف میلویئر یا فشنگ سائٹ ہے۔</string>
+    <string name="n_stopped_title">حفاظت بند ہے</string>
+    <string name="n_stopped_text">NetSentry رک گیا۔ دوبارہ آن کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="n_tamper_title">حفاظت بند کر دی گئی</string>
+    <string name="n_tamper_text">آپ کا PIN لاک آن ہوتے ہوئے NetSentry روک دیا گیا۔</string>
+    <string name="n_cap_warn_title">%1$s نے اپنی ڈیٹا کی حد کا 80%% استعمال کر لیا</string>
+    <string name="n_cap_full_title">%1$s اپنی ڈیٹا کی حد تک پہنچ گئی</string>
+    <string name="n_cap_text">اس %3$s %2$s پر %1$s استعمال ہوا۔</string>
+    <string name="n_cap_blocked">حد ری سیٹ ہونے تک بلاک۔</string>
+    <string name="n_pack_warn_title">آپ کے موبائل پیک کا 80%% استعمال ہو گیا</string>
+    <string name="n_pack_full_title">موبائل پیک ختم ہو گیا</string>
+    <string name="n_pack_text">آج %1$s باقی ہے۔</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">موبائل ڈیٹا</string>
+    <string name="period_day">دن</string>
+    <string name="period_month">مہینے</string>
+    <string name="n_digest_title">پرائیویسی میں آپ کا ہفتہ</string>
+    <string name="n_digest_text">%1$d کنکشن بلاک ہوئے۔ %3$d کمپنیوں کے %2$d ٹریکرز۔</string>
+    <string name="n_focus_title">فوکس موڈ</string>
+    <plurals name="n_focus_text">
+        <item quantity="one">ٹائمر ختم ہونے تک %d ایپ آف لائن ہے۔</item>
+        <item quantity="other">ٹائمر ختم ہونے تک %d ایپس آف لائن ہیں۔</item>
+    </plurals>
+    <string name="n_first_minute_title">%1$s کا پہلا منٹ</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="one">%d سرور سے رابطہ کیا۔</item>
+        <item quantity="other">%d سرورز سے رابطہ کیا۔</item>
+    </plurals>
+    <string name="panic_tile">سب بلاک کریں</string>
+    <string name="ch_game">گیم موڈ</string>
+    <string name="a_allow_hour">1 گھنٹہ اجازت</string>
+    <string name="a_end">ختم کریں</string>
+    <string name="n_game_title">گیم موڈ آن ہے</string>
+    <plurals name="n_game_text">
+        <item quantity="one">صرف آپ کی گیم اور وائس چیٹ آن لائن جا سکتی ہیں۔ ڈاؤن لوڈز اور اپڈیٹس انتظار کریں گے۔</item>
+        <item quantity="other">صرف آپ کی %d گیمز اور وائس چیٹ آن لائن جا سکتی ہیں۔ ڈاؤن لوڈز اور اپڈیٹس انتظار کریں گے۔</item>
+    </plurals>
+</resources>

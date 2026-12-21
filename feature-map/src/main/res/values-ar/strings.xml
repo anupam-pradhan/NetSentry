@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">إلى أين ذهبت</string>
+    <string name="map_empty">شغّل NetSentry وستظهر الأقواس مع اتصال تطبيقاتك.</string>
+    <string name="map_hint">اسحب للتدوير. انقر على نقطة أو دولة لرؤية كل حركتها.</string>
+    <plurals name="map_globe_description">
+        <item quantity="zero">كرة أرضية بلا اتصالات. القائمة أدناه فيها التفاصيل نفسها.</item>
+        <item quantity="one">كرة أرضية مع اتصالات بدولة واحدة. القائمة أدناه فيها التفاصيل نفسها.</item>
+        <item quantity="two">كرة أرضية مع اتصالات بدولتين. القائمة أدناه فيها التفاصيل نفسها.</item>
+        <item quantity="few">كرة أرضية مع اتصالات بـ %d دول. القائمة أدناه فيها التفاصيل نفسها.</item>
+        <item quantity="many">كرة أرضية مع اتصالات بـ %d دولة. القائمة أدناه فيها التفاصيل نفسها.</item>
+        <item quantity="other">كرة أرضية مع اتصالات بـ %d دولة. القائمة أدناه فيها التفاصيل نفسها.</item>
+    </plurals>
+    <string name="map_all_apps">كل التطبيقات</string>
+    <string name="map_search_apps">البحث في التطبيقات</string>
+    <string name="map_done">تم</string>
+    <plurals name="map_n_apps">
+        <item quantity="zero">لا تطبيقات</item>
+        <item quantity="one">تطبيق واحد</item>
+        <item quantity="two">تطبيقان</item>
+        <item quantity="few">%d تطبيقات</item>
+        <item quantity="many">%d تطبيقًا</item>
+        <item quantity="other">%d تطبيق</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="zero">لا تطبيقات للعرض</item>
+        <item quantity="one">عرض تطبيق واحد</item>
+        <item quantity="two">عرض تطبيقين</item>
+        <item quantity="few">عرض %d تطبيقات</item>
+        <item quantity="many">عرض %d تطبيقًا</item>
+        <item quantity="other">عرض %d تطبيق</item>
+    </plurals>
+    <string name="map_edge">خادم %1$s القريب</string>
+    <string name="map_edge_explain">يُقدَّم من خادم قريب، وليس من بلد الشركة الأصلي.</string>
+    <string name="map_see_all">عرض الكل</string>
+    <string name="map_countries">الدول</string>
+    <string name="map_back">العودة إلى الكرة الأرضية</string>
+    <string name="map_apps">التطبيقات التي وصلت إلى هنا</string>
+    <plurals name="map_all_traffic">
+        <item quantity="zero">كل الحركة · لا اتصالات</item>
+        <item quantity="one">كل الحركة · اتصال واحد</item>
+        <item quantity="two">كل الحركة · اتصالان</item>
+        <item quantity="few">كل الحركة · %d اتصالات</item>
+        <item quantity="many">كل الحركة · %d اتصالًا</item>
+        <item quantity="other">كل الحركة · %d اتصال</item>
+    </plurals>
+    <string name="map_sq_connections">الاتصالات</string>
+    <string name="map_sq_apps">التطبيقات</string>
+    <string name="map_sq_domains">النطاقات</string>
+    <string name="map_sq_blocked">المحظور</string>
+    <plurals name="map_connections">
+        <item quantity="zero">لا اتصالات</item>
+        <item quantity="one">اتصال واحد</item>
+        <item quantity="two">اتصالان</item>
+        <item quantity="few">%d اتصالات</item>
+        <item quantity="many">%d اتصالًا</item>
+        <item quantity="other">%d اتصال</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="zero">لا شيء محظور</item>
+        <item quantity="one">%d محظور</item>
+        <item quantity="two">%d محظوران</item>
+        <item quantity="few">%d محظورة</item>
+        <item quantity="many">%d محظورًا</item>
+        <item quantity="other">%d محظور</item>
+    </plurals>
+    <string name="map_scope_session">هذه الجلسة</string>
+    <string name="map_scope_today">اليوم</string>
+    <string name="map_scope_week">7 أيام</string>
+    <string name="map_scope_month">30 يومًا</string>
+    <string name="map_blocked_only">المحظور</string>
+    <string name="map_trackers_only">المتتبعات</string>
+    <string name="map_block_country">حظر %1$s</string>
+    <string name="map_block_country_body">لن يتمكن أي تطبيق من الاتصال بخوادم في هذه الدولة. ينطبق على الاتصالات الجديدة فقط.</string>
+</resources>

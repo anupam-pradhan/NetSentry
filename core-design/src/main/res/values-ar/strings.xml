@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_description">الحماية</string>
+    <string name="power_state_off">متوقفة</string>
+    <string name="power_state_connecting">جارٍ البدء</string>
+    <string name="power_state_on">مفعّلة</string>
+    <string name="state_retry">إعادة المحاولة</string>
+    <string name="state_loading">جارٍ التحميل</string>
+    <string name="nav_back">رجوع</string>
+    <string name="kit_done">تم</string>
+    <string name="kit_save">حفظ</string>
+    <string name="kit_cancel">إلغاء</string>
+    <string name="kit_search_apps">البحث في التطبيقات</string>
+    <string name="kit_no_apps">لا توجد تطبيقات مطابقة.</string>
+    <string name="kit_every_day">كل يوم</string>
+    <string name="kit_from">من %1$s</string>
+    <string name="kit_to">إلى %1$s</string>
+    <string name="kit_overnight">يعمل طوال الليل حتى اليوم التالي.</string>
+    <string name="kit_minutes">%1$d د</string>
+    <string name="kit_hours_minutes">%1$d س %2$d د</string>
+</resources>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">Состояние защиты</string>
+    <string name="engine_notif_title">NetSentry включён</string>
+    <string name="engine_notif_lockdown">Полная блокировка включена</string>
+    <string name="engine_notif_text">Слежу за соединениями приложений, только на этом телефоне.</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="one">С запуска NetSentry заблокировано %d соединение.</item>
+        <item quantity="few">С запуска NetSentry заблокировано %d соединения.</item>
+        <item quantity="many">С запуска NetSentry заблокировано %d соединений.</item>
+        <item quantity="other">С запуска NetSentry заблокировано %d соединения.</item>
+    </plurals>
+    <string name="engine_notif_stop">Стоп</string>
+    <string name="engine_tile">Защита</string>
+    <string name="engine_tile_on">Вкл.</string>
+    <string name="engine_tile_off">Выкл.</string>
+    <string name="ch_new_apps">Новые приложения</string>
+    <string name="ch_alerts">Оповещения безопасности</string>
+    <string name="ch_digest">Еженедельная сводка</string>
+    <string name="ch_caps">Лимиты трафика</string>
+    <string name="ch_focus">Режим фокусировки</string>
+    <string name="n_new_app_title">Установлено %1$s</string>
+    <string name="n_new_app_text">Оно может выходить в интернет. Выбери, что ему можно.</string>
+    <string name="n_new_app_blocked_text">Заблокировано по умолчанию для новых приложений.</string>
+    <string name="n_new_app_wifi_text">Только Wi-Fi по умолчанию для новых приложений.</string>
+    <string name="n_update_internet_title">%1$s теперь может выходить в интернет</string>
+    <string name="n_update_internet_text">Последнее обновление добавило доступ в интернет.</string>
+    <string name="a_block">Блокировать</string>
+    <string name="a_allow">Разрешить</string>
+    <string name="a_wifi_only">Только Wi-Fi</string>
+    <string name="a_allow_30">Разрешить на 30 мин</string>
+    <string name="a_end_early">Завершить</string>
+    <string name="a_turn_on">Включить</string>
+    <string name="n_malware_title">Опасный сайт заблокирован</string>
+    <string name="n_malware_text">%1$s пыталось открыть %2$s — известный сайт с вредоносным ПО или фишингом.</string>
+    <string name="n_stopped_title">Защита выключена</string>
+    <string name="n_stopped_text">NetSentry остановлен. Нажми, чтобы включить снова.</string>
+    <string name="n_tamper_title">Защиту отключили</string>
+    <string name="n_tamper_text">NetSentry был остановлен при включённой PIN-блокировке.</string>
+    <string name="n_cap_warn_title">%1$s израсходовало 80%% лимита трафика</string>
+    <string name="n_cap_full_title">%1$s исчерпало лимит трафика</string>
+    <string name="n_cap_text">%1$s через %2$s за этот %3$s.</string>
+    <string name="n_cap_blocked">Заблокировано до сброса лимита.</string>
+    <string name="n_pack_warn_title">Израсходовано 80%% мобильного пакета</string>
+    <string name="n_pack_full_title">Мобильный пакет израсходован</string>
+    <string name="n_pack_text">Сегодня осталось %1$s.</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">мобильный интернет</string>
+    <string name="period_day">день</string>
+    <string name="period_month">месяц</string>
+    <string name="n_digest_title">Твоя неделя приватности</string>
+    <string name="n_digest_text">Заблокировано соединений: %1$d. Трекеров: %2$d от компаний: %3$d.</string>
+    <string name="n_focus_title">Режим фокусировки</string>
+    <plurals name="n_focus_text">
+        <item quantity="one">%d приложение офлайн до конца таймера.</item>
+        <item quantity="few">%d приложения офлайн до конца таймера.</item>
+        <item quantity="many">%d приложений офлайн до конца таймера.</item>
+        <item quantity="other">%d приложения офлайн до конца таймера.</item>
+    </plurals>
+    <string name="n_first_minute_title">Первая минута %1$s</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="one">Связалось с %d сервером.</item>
+        <item quantity="few">Связалось с %d серверами.</item>
+        <item quantity="many">Связалось с %d серверами.</item>
+        <item quantity="other">Связалось с %d сервера.</item>
+    </plurals>
+    <string name="panic_tile">Блокировать всё</string>
+    <string name="ch_game">Игровой режим</string>
+    <string name="a_allow_hour">Разрешить на 1 час</string>
+    <string name="a_end">Завершить</string>
+    <string name="n_game_title">Игровой режим включён</string>
+    <plurals name="n_game_text">
+        <item quantity="one">В сеть выходят только твоя игра и голосовой чат. Загрузки и обновления подождут.</item>
+        <item quantity="few">В сеть выходят только твои %d игры и голосовой чат. Загрузки и обновления подождут.</item>
+        <item quantity="many">В сеть выходят только твои %d игр и голосовой чат. Загрузки и обновления подождут.</item>
+        <item quantity="other">В сеть выходят только твои %d игры и голосовой чат. Загрузки и обновления подождут.</item>
+    </plurals>
+</resources>

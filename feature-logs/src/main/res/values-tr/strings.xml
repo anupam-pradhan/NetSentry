@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">Canlı kayıt</string>
+    <string name="log_live">Canlı · %1$d olay · %2$d engellendi</string>
+    <string name="log_paused">Duraklatıldı · %1$d olay · %2$d engellendi</string>
+    <string name="log_filter_all">Tümü</string>
+    <string name="log_filter_blocked">Engellenen</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">Bağlantılar</string>
+    <string name="log_blocked">Engellendi</string>
+    <string name="log_empty_title">Şimdilik sessiz</string>
+    <string name="log_empty_body">NetSentry\'yi aç; her bağlantı gerçekleştiği anda burada görünür.</string>
+    <string name="log_filtered_title">Burada henüz bir şey yok</string>
+    <string name="log_filtered_body">Bu filtreyle eşleşen yeni olay yok.</string>
+    <string name="rule_default">Varsayılan</string>
+    <string name="rule_allow_here">Bu uygulamada izin ver</string>
+    <string name="rule_block_here">Bu uygulamada engelle</string>
+    <string name="rule_allow_everywhere">Her yerde izin ver</string>
+    <string name="rule_block_everywhere">Her yerde engelle</string>
+    <string name="log_export">Geçmişi CSV olarak dışa aktar</string>
+    <string name="log_export_share">Kopya paylaş</string>
+    <string name="log_export_save">Cihaza kaydet</string>
+    <string name="log_export_busy">Dosya hazırlanıyor</string>
+    <string name="log_export_failed">Dosya kaydedilemedi</string>
+    <plurals name="log_exported">
+        <item quantity="one">%1$d satır kaydedildi</item>
+        <item quantity="other">%1$d satır kaydedildi</item>
+    </plurals>
+</resources>

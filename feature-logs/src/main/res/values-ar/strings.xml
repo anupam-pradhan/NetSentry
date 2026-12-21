@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">السجل المباشر</string>
+    <string name="log_live">مباشر · %1$d حدث · %2$d محظور</string>
+    <string name="log_paused">متوقف مؤقتًا · %1$d حدث · %2$d محظور</string>
+    <string name="log_filter_all">الكل</string>
+    <string name="log_filter_blocked">المحظور</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">الاتصالات</string>
+    <string name="log_blocked">محظور</string>
+    <string name="log_empty_title">هادئ حاليًا</string>
+    <string name="log_empty_body">شغّل NetSentry وسيظهر هنا كل اتصال لحظة حدوثه.</string>
+    <string name="log_filtered_title">لا شيء هنا بعد</string>
+    <string name="log_filtered_body">لا توجد أحداث حديثة تطابق هذا الفلتر.</string>
+    <string name="rule_default">افتراضي</string>
+    <string name="rule_allow_here">السماح لهذا التطبيق</string>
+    <string name="rule_block_here">الحظر لهذا التطبيق</string>
+    <string name="rule_allow_everywhere">السماح في كل مكان</string>
+    <string name="rule_block_everywhere">الحظر في كل مكان</string>
+    <string name="log_export">تصدير السجل كملف CSV</string>
+    <string name="log_export_share">مشاركة نسخة</string>
+    <string name="log_export_save">حفظ على الجهاز</string>
+    <string name="log_export_busy">جارٍ تجهيز الملف</string>
+    <string name="log_export_failed">تعذّر حفظ الملف</string>
+    <plurals name="log_exported">
+        <item quantity="zero">لم يُحفظ أي صف</item>
+        <item quantity="one">تم حفظ صف واحد</item>
+        <item quantity="two">تم حفظ صفين</item>
+        <item quantity="few">تم حفظ %1$d صفوف</item>
+        <item quantity="many">تم حفظ %1$d صفًا</item>
+        <item quantity="other">تم حفظ %1$d صف</item>
+    </plurals>
+</resources>

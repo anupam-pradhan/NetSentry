@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">Koruma durumu</string>
+    <string name="engine_notif_title">NetSentry açık</string>
+    <string name="engine_notif_lockdown">Tam kilit açık</string>
+    <string name="engine_notif_text">Uygulamalarının bağlantıları izleniyor, yalnızca bu telefonda.</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="one">NetSentry başladığından beri %d bağlantı engellendi.</item>
+        <item quantity="other">NetSentry başladığından beri %d bağlantı engellendi.</item>
+    </plurals>
+    <string name="engine_notif_stop">Durdur</string>
+    <string name="engine_tile">Koruma</string>
+    <string name="engine_tile_on">Açık</string>
+    <string name="engine_tile_off">Kapalı</string>
+    <string name="ch_new_apps">Yeni uygulamalar</string>
+    <string name="ch_alerts">Güvenlik uyarıları</string>
+    <string name="ch_digest">Haftalık gizlilik özeti</string>
+    <string name="ch_caps">Veri sınırları</string>
+    <string name="ch_focus">Odak modu</string>
+    <string name="n_new_app_title">%1$s yüklendi</string>
+    <string name="n_new_app_text">İnternet kullanabilir. Neye izin vereceğini seç.</string>
+    <string name="n_new_app_blocked_text">Yeni uygulamalar için varsayılan ayarınla engellendi.</string>
+    <string name="n_new_app_wifi_text">Yeni uygulamalar için varsayılan ayarınla yalnızca Wi-Fi.</string>
+    <string name="n_update_internet_title">%1$s artık internet kullanabilir</string>
+    <string name="n_update_internet_text">Son güncellemesi internet erişimi ekledi.</string>
+    <string name="a_block">Engelle</string>
+    <string name="a_allow">İzin ver</string>
+    <string name="a_wifi_only">Yalnızca Wi-Fi</string>
+    <string name="a_allow_30">30 dk izin ver</string>
+    <string name="a_end_early">Şimdi bitir</string>
+    <string name="a_turn_on">Aç</string>
+    <string name="n_malware_title">Tehlikeli site engellendi</string>
+    <string name="n_malware_text">%1$s, bilinen bir kötü amaçlı yazılım veya oltalama sitesi olan %2$s adresine ulaşmaya çalıştı.</string>
+    <string name="n_stopped_title">Koruma kapalı</string>
+    <string name="n_stopped_text">NetSentry durdu. Tekrar açmak için dokun.</string>
+    <string name="n_tamper_title">Koruma kapatıldı</string>
+    <string name="n_tamper_text">PIN kilidin açıkken NetSentry durduruldu.</string>
+    <string name="n_cap_warn_title">%1$s veri sınırının %%80\'ini kullandı</string>
+    <string name="n_cap_full_title">%1$s veri sınırına ulaştı</string>
+    <string name="n_cap_text">Bu %3$s %2$s üzerinden %1$s kullanıldı.</string>
+    <string name="n_cap_blocked">Sınır sıfırlanana kadar engellendi.</string>
+    <string name="n_pack_warn_title">Mobil paketinin %%80\'i kullanıldı</string>
+    <string name="n_pack_full_title">Mobil paket bitti</string>
+    <string name="n_pack_text">Bugün %1$s kaldı.</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">mobil veri</string>
+    <string name="period_day">gün</string>
+    <string name="period_month">ay</string>
+    <string name="n_digest_title">Gizlilik haftan</string>
+    <string name="n_digest_text">%1$d bağlantı engellendi. %3$d şirketten %2$d izleyici.</string>
+    <string name="n_focus_title">Odak modu</string>
+    <plurals name="n_focus_text">
+        <item quantity="one">Zamanlayıcı bitene kadar %d uygulama çevrimdışı.</item>
+        <item quantity="other">Zamanlayıcı bitene kadar %d uygulama çevrimdışı.</item>
+    </plurals>
+    <string name="n_first_minute_title">%1$s: ilk dakika</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="one">%d sunucuya bağlandı.</item>
+        <item quantity="other">%d sunucuya bağlandı.</item>
+    </plurals>
+    <string name="panic_tile">Tümünü engelle</string>
+    <string name="ch_game">Oyun modu</string>
+    <string name="a_allow_hour">1 saat izin ver</string>
+    <string name="a_end">Bitir</string>
+    <string name="n_game_title">Oyun modu açık</string>
+    <plurals name="n_game_text">
+        <item quantity="one">Yalnızca oyunun ve sesli sohbet internete çıkabilir. İndirmeler ve güncellemeler bekler.</item>
+        <item quantity="other">Yalnızca %d oyunun ve sesli sohbet internete çıkabilir. İndirmeler ve güncellemeler bekler.</item>
+    </plurals>
+</resources>

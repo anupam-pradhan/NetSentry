@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_description">حفاظت</string>
+    <string name="power_state_off">بند</string>
+    <string name="power_state_connecting">شروع ہو رہا ہے</string>
+    <string name="power_state_on">آن</string>
+    <string name="state_retry">دوبارہ کوشش کریں</string>
+    <string name="state_loading">لوڈ ہو رہا ہے</string>
+    <string name="nav_back">واپس</string>
+    <string name="kit_done">ہو گیا</string>
+    <string name="kit_save">محفوظ کریں</string>
+    <string name="kit_cancel">منسوخ</string>
+    <string name="kit_search_apps">ایپس تلاش کریں</string>
+    <string name="kit_no_apps">کوئی ایپ نہیں ملی۔</string>
+    <string name="kit_every_day">روزانہ</string>
+    <string name="kit_from">%1$s سے</string>
+    <string name="kit_to">%1$s تک</string>
+    <string name="kit_overnight">رات بھر، اگلے دن تک چلتا ہے۔</string>
+    <string name="kit_minutes">%1$d منٹ</string>
+    <string name="kit_hours_minutes">%1$d گھنٹے %2$d منٹ</string>
+</resources>

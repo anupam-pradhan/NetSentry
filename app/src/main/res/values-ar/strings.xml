@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_apps">التطبيقات</string>
+    <string name="tab_map">الخريطة</string>
+    <string name="tab_log">السجل</string>
+    <string name="tab_settings">الإعدادات</string>
+    <string name="uid_unknown">غير معروف أو النظام</string>
+    <string name="uid_system">نظام Android</string>
+    <string name="onb_local_title">جدار حماية يعمل على *هاتفك*</string>
+    <string name="onb_local_body">يستخدم NetSentry منفذ VPN في Android ليرى كل اتصال تجريه تطبيقاتك. إنها VPN محلية: لا تذهب بياناتك إلى أي خادم لنا، لأنه لا يوجد خادم أصلًا.</string>
+    <string name="onb_private_title">*لا شيء* يغادر هاتفك</string>
+    <string name="onb_private_body">لا حساب ولا تحليلات ولا سحابة. لا تُرسل بياناتك إلينا ولا تُستخدم للإعلانات. التنزيلات الوحيدة هي قوائم الحظر التي تختارها، ويمكنك إيقافها.</string>
+    <string name="onb_tls_title">*إلى أين* فقط، وليس المحتوى</string>
+    <string name="onb_tls_body">يقرأ NetSentry الوجهات فقط، مثل graph.facebook.com. لا يفك تشفير HTTPS أبدًا، فتبقى رسائلك وكلمات مرورك مغلقة.</string>
+    <string name="onb_vpn_title">اسمح بـ *VPN المحلية*</string>
+    <string name="onb_vpn_body">يطلب Android الإذن مرة واحدة. يمكن تشغيل تطبيق VPN واحد فقط في كل مرة، لذا لا يعمل NetSentry مع VPN آخر.</string>
+    <string name="onb_notif_title">إشعار واحد *هادئ*</string>
+    <string name="onb_notif_body">يتطلبه Android أثناء عمل NetSentry. يعرض ما تم حظره ويحتوي على زر إيقاف.</string>
+    <string name="onb_battery_title">أبقِ NetSentry *قيد التشغيل*</string>
+    <string name="onb_battery_body">بعض الهواتف، ومنها %1$s، توقف التطبيقات في الخلفية لتوفير البطارية. في معلومات التطبيق، افتح البطارية واختر «غير مقيّد» حتى لا تتوقف الحماية بصمت.</string>
+    <string name="onb_next">متابعة</string>
+    <string name="onb_skip">تخطي المقدمة</string>
+    <string name="onb_vpn_action">السماح بـ VPN</string>
+    <string name="onb_notif_action">السماح بالإشعارات</string>
+    <string name="onb_battery_action">فتح معلومات التطبيق</string>
+    <string name="onb_not_now">ليس الآن</string>
+    <string name="onb_finish">إنهاء</string>
+    <string name="onb_permission_step">الخطوة %1$d من %2$d</string>
+    <string name="onb_progress">الصفحة %1$d من %2$d</string>
+    <string name="widget_label">حماية NetSentry</string>
+    <string name="widget_description">الحماية مفعّلة أو متوقفة، وما حُظر اليوم.</string>
+    <string name="widget_on">محمي</string>
+    <string name="widget_off">الحماية متوقفة</string>
+    <string name="widget_turn_on">تشغيل</string>
+    <string name="widget_turn_off">إيقاف</string>
+    <string name="widget_blocked_label">المحظور اليوم</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="zero">لا شيء محظور اليوم</item>
+        <item quantity="one">%s محظور اليوم</item>
+        <item quantity="two">%s محظور اليوم</item>
+        <item quantity="few">%s محظورة اليوم</item>
+        <item quantity="many">%s محظورًا اليوم</item>
+        <item quantity="other">%s محظور اليوم</item>
+    </plurals>
+</resources>
