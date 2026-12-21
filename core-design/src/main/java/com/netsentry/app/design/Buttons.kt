@@ -30,12 +30,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 enum class ButtonKind { Primary, Tonal, Destructive, Text }
 
 /**
- * Solid, flat button. 52dp tall (48dp for [ButtonKind.Text]), 16dp radius, no ripple or shadow:
- * the press feel is a 0.96 spring scale plus a light haptic.
+ * Squared-off instrument button: 50dp tall (48dp for [ButtonKind.Text]), 12dp corners, flat.
+ * Tonal and destructive kinds carry a 1dp hairline instead of a heavy fill. Press feel: a 0.97
+ * spring scale, the scan indication and a light haptic.
  */
 @Composable
 fun NetSentryButton(
@@ -50,7 +52,7 @@ fun NetSentryButton(
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        targetValue = if (pressed && !NetSentry.reduceMotion) 0.96f else 1f,
+        targetValue = if (pressed && !NetSentry.reduceMotion) 0.97f else 1f,
         animationSpec = Motion.press(),
         label = "press",
     )
@@ -67,7 +69,11 @@ fun NetSentryButton(
         ButtonKind.Destructive -> c.blocked
         ButtonKind.Text -> c.accentInk
     }
-    val border = if (kind == ButtonKind.Destructive) BorderStroke(1.5.dp, c.blocked) else null
+    val border = when (kind) {
+        ButtonKind.Destructive -> BorderStroke(1.dp, c.blocked)
+        ButtonKind.Tonal -> BorderStroke(1.dp, c.outline)
+        else -> null
+    }
 
     Row(
         modifier
@@ -76,7 +82,7 @@ fun NetSentryButton(
                 scaleY = scale
                 alpha = if (enabled) 1f else DISABLED_ALPHA
             }
-            .heightIn(min = if (kind == ButtonKind.Text) 48.dp else 52.dp)
+            .heightIn(min = if (kind == ButtonKind.Text) 48.dp else 50.dp)
             .clip(shape)
             .background(fill)
             .then(if (border != null) Modifier.border(border, shape) else Modifier)
@@ -84,12 +90,16 @@ fun NetSentryButton(
                 haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
                 onClick()
             }
-            .padding(horizontal = if (kind == ButtonKind.Text) Spacing.m else Spacing.xl),
+            .padding(horizontal = if (kind == ButtonKind.Text) Spacing.m else Spacing.l + Spacing.xs),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (icon != null) Icon(painterResource(icon), null, Modifier.size(20.dp), tint = content)
-        Text(text, style = NetSentry.type.body.copy(fontWeight = FontWeight.Medium), color = content)
+        if (icon != null) Icon(painterResource(icon), null, Modifier.size(18.dp), tint = content)
+        Text(
+            text,
+            style = NetSentry.type.body.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.2.sp),
+            color = content,
+        )
     }
 }
 

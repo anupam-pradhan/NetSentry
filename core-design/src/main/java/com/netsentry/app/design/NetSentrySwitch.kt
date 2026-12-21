@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
@@ -25,8 +26,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 /**
- * Custom switch: 52x32 track inside a 56x48 touch target. The thumb rides a spring
- * (damping 0.6) so it overshoots slightly and settles. Off = outlined track, on = filled accent.
+ * Custom switch: a squared 50x28 track (8dp corners) inside a 56x48 touch target, with a rounded-square
+ * thumb that carries a small notch. The thumb rides a spring so it overshoots slightly and settles.
+ * Off = hairline track and muted thumb, on = filled accent with an ink thumb.
  */
 @Composable
 fun NetSentrySwitch(
@@ -59,26 +61,33 @@ fun NetSentrySwitch(
             },
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.size(52.dp, 32.dp)) {
-            val r = size.height / 2
+        Canvas(Modifier.size(50.dp, 28.dp)) {
+            val corner = CornerRadius(8.dp.toPx())
             val fraction = t.coerceIn(0f, 1f)
-            drawRoundRect(track, cornerRadius = CornerRadius(r))
+            val stroke = 1.dp.toPx()
+            drawRoundRect(track, cornerRadius = corner)
             if (fraction < 1f) {
                 drawRoundRect(
                     c.muted.copy(alpha = 1f - fraction),
-                    topLeft = Offset(0.75.dp.toPx(), 0.75.dp.toPx()),
-                    size = size.copy(size.width - 1.5.dp.toPx(), size.height - 1.5.dp.toPx()),
-                    cornerRadius = CornerRadius(r),
-                    style = Stroke(1.5.dp.toPx()),
+                    topLeft = Offset(stroke / 2, stroke / 2),
+                    size = Size(size.width - stroke, size.height - stroke),
+                    cornerRadius = corner,
+                    style = Stroke(stroke),
                 )
             }
-            // Thumb grows from 16dp to 24dp; t (not fraction) drives position so the spring overshoot shows.
-            val thumb = (8.dp + 4.dp * fraction).toPx()
-            val inset = 4.dp.toPx() + thumb
-            drawCircle(
-                lerp(c.muted, c.onPrimary, fraction),
-                radius = thumb,
-                center = Offset(inset + (size.width - 2 * inset) * t, center.y),
+            // Thumb: 20dp rounded square; t (not fraction) drives position so the spring overshoot shows.
+            val inset = 4.dp.toPx()
+            val thumb = size.height - 2 * inset
+            val x = inset + (size.width - 2 * inset - thumb) * t
+            val ink = lerp(c.muted, c.onPrimary, fraction)
+            drawRoundRect(ink, topLeft = Offset(x, inset), size = Size(thumb, thumb), cornerRadius = CornerRadius(5.dp.toPx()))
+            // Notch: a short vertical groove in the track colour, so the thumb reads as a physical slider.
+            val notch = 2.dp.toPx()
+            drawRoundRect(
+                if (fraction > 0.5f) track else c.background,
+                topLeft = Offset(x + thumb / 2 - notch / 2, inset + thumb * 0.3f),
+                size = Size(notch, thumb * 0.4f),
+                cornerRadius = CornerRadius(notch / 2),
             )
         }
     }

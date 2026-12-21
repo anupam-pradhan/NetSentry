@@ -22,10 +22,10 @@ data class NetSentryColors(
     val outline: Color,
     val text: Color,
     val muted: Color,
-    /** Lime: the one main colour. Fills only (buttons, pills, switch track, power button). */
+    /** Teal: the one main colour. Fills only (buttons, pills, switch track, power button). */
     val primary: Color,
     val onPrimary: Color,
-    /** The accent as text, strokes and icons on the background: olive on light (lime vanishes there), lime on dark. */
+    /** The accent as text, strokes and icons on the background: deep teal on light (bright teal vanishes there), teal on dark. */
     val accentInk: Color,
     val blocked: Color,
     val onBlocked: Color,
@@ -76,12 +76,18 @@ val DarkColors = NetSentryColors(
     isDark = true,
 )
 
-/** All fonts are bundled TTFs in res/font (OFL): no downloadable fonts, no network. */
-val Rubik = FontFamily(
-    Font(R.font.rubik, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
-    Font(R.font.rubik, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
-    Font(R.font.rubik, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
-)
+/** All fonts are bundled variable TTFs in res/font (SIL OFL 1.1): no downloadable fonts, no network. */
+private fun manrope(weight: Int) =
+    Font(R.font.manrope, FontWeight(weight), variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
+
+/** Manrope: the UI face. Open, geometric-humanist, very legible at small sizes. */
+val Manrope = FontFamily(manrope(400), manrope(500), manrope(600), manrope(700), manrope(800))
+
+private fun grotesk(weight: Int) =
+    Font(R.font.space_grotesk, FontWeight(weight), variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
+
+/** Space Grotesk: the technical display face for big numbers, screen titles and highlighted words. */
+val Grotesk = FontFamily(grotesk(400), grotesk(500), grotesk(600), grotesk(700))
 
 @Immutable
 data class NetSentryType(
@@ -90,45 +96,71 @@ data class NetSentryType(
     val title: TextStyle,
     val body: TextStyle,
     val label: TextStyle,
-    /** Small uppercase Rubik for section labels and metadata. */
+    /** Small, wide-tracked uppercase for section labels and metadata. */
     val caption: TextStyle,
 )
 
 val NetSentryTypography = NetSentryType(
-    display = TextStyle(fontFamily = Rubik, fontWeight = FontWeight.Medium, fontSize = 44.sp, lineHeight = 48.sp),
-    headline = TextStyle(fontFamily = Rubik, fontWeight = FontWeight.SemiBold, fontSize = 28.sp, lineHeight = 34.sp),
-    title = TextStyle(fontFamily = Rubik, fontWeight = FontWeight.Medium, fontSize = 20.sp, lineHeight = 26.sp),
-    body = TextStyle(fontFamily = Rubik, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp),
-    label = TextStyle(
-        fontFamily = Rubik,
-        fontWeight = FontWeight.Medium,
-        fontSize = 13.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.2.sp,
+    display = TextStyle(
+        fontFamily = Grotesk,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 46.sp,
+        lineHeight = 50.sp,
+        letterSpacing = (-1.2).sp,
     ),
-    caption = TextStyle(fontFamily = Rubik, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 14.sp, letterSpacing = 0.8.sp),
+    headline = TextStyle(
+        fontFamily = Manrope,
+        fontWeight = FontWeight.ExtraBold,
+        fontSize = 26.sp,
+        lineHeight = 32.sp,
+        letterSpacing = (-0.4).sp,
+    ),
+    title = TextStyle(
+        fontFamily = Manrope,
+        fontWeight = FontWeight.Bold,
+        fontSize = 19.sp,
+        lineHeight = 25.sp,
+        letterSpacing = (-0.15).sp,
+    ),
+    body = TextStyle(fontFamily = Manrope, fontWeight = FontWeight.Medium, fontSize = 15.sp, lineHeight = 23.sp),
+    label = TextStyle(
+        fontFamily = Manrope,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 13.sp,
+        lineHeight = 17.sp,
+        letterSpacing = 0.1.sp,
+    ),
+    caption = TextStyle(
+        fontFamily = Manrope,
+        fontWeight = FontWeight.Bold,
+        fontSize = 10.5.sp,
+        lineHeight = 14.sp,
+        letterSpacing = 1.4.sp,
+    ),
 )
 
 /** Tabular figures, so counters don't jitter as digits change. Use on every number. */
 fun TextStyle.tabular() = copy(fontFeatureSettings = "tnum")
 
+/** 4dp grid with a tighter large end: dense, instrument-like layouts. */
 object Spacing {
     val xs = 4.dp
     val s = 8.dp
     val m = 12.dp
     val l = 16.dp
-    val xl = 24.dp
-    val xxl = 32.dp
+    val xl = 20.dp
+    val xxl = 28.dp
 }
 
+/** Tight, technical corners: nothing pill-shaped except status dots. */
 object Radii {
-    val small = 10.dp // chips, inputs
-    val medium = 16.dp // buttons, cards
-    val large = 28.dp // sheets
+    val small = 6.dp // chips, inputs, badges
+    val medium = 12.dp // buttons, cards
+    val large = 20.dp // sheets
 }
 
 object Motion {
-    val Emphasized = CubicBezierEasing(0.2f, 0f, 0f, 1f)
+    val Emphasized = CubicBezierEasing(0.3f, 0f, 0.1f, 1f)
     const val SHORT = 150
     const val MEDIUM = 200
     const val LONG = 320
@@ -140,5 +172,5 @@ object Motion {
         tween(durationMillis, delayMillis, Emphasized)
 
     /** Press feel for buttons and the switch thumb. */
-    fun <T> press(): FiniteAnimationSpec<T> = spring(dampingRatio = 0.6f, stiffness = 500f)
+    fun <T> press(): FiniteAnimationSpec<T> = spring(dampingRatio = 0.72f, stiffness = 650f)
 }

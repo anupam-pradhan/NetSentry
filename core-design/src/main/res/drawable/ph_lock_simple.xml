@@ -1,10 +1,21 @@
-<!-- Phosphor Icons "lock-simple", MIT License, https://github.com/phosphor-icons/core -->
+<!-- Lucide "lock" (stroke 2), ISC License, https://github.com/lucide-icons/lucide -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="256"
-    android:viewportHeight="256">
+    android:viewportWidth="24"
+    android:viewportHeight="24">
     <path
-        android:fillColor="#FF000000"
-        android:pathData="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M5,11h14a2,2 0 0,1 2,2v7a2,2 0 0,1 -2,2h-14a2,2 0 0,1 -2,-2v-7a2,2 0 0,1 2,-2Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M7 11V7a5 5 0 0 1 10 0v4" />
 </vector>

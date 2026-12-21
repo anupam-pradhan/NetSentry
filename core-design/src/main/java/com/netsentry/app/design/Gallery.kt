@@ -45,10 +45,13 @@ fun ComponentGallery(modifier: Modifier = Modifier) {
     ) {
         Section("Type") {
             CountUpText(1284, NetSentry.type.display)
-            Text("Headline 28/34", style = NetSentry.type.headline)
-            Text("Title 20/26", style = NetSentry.type.title)
-            Text("Body 16/24. Nothing blocked yet. Give it a few minutes.", style = NetSentry.type.body)
-            Text("LABEL 13/16 +0.2", style = NetSentry.type.label, color = c.muted)
+            ScreenTitle("Screen title")
+            Text(highlighted("Traffic is *guarded*."), style = NetSentry.type.title)
+            SectionLabel("Section label")
+            Text("Headline 26/32 ExtraBold", style = NetSentry.type.headline)
+            Text("Title 19/25 Bold", style = NetSentry.type.title)
+            Text("Body 15/23. Nothing blocked yet. Give it a few minutes.", style = NetSentry.type.body)
+            Text("LABEL 13/17 SemiBold", style = NetSentry.type.label, color = c.muted)
         }
         Section("Colour") {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -86,6 +89,22 @@ fun ComponentGallery(modifier: Modifier = Modifier) {
             Text("Tap to cycle", style = NetSentry.type.label, color = c.muted)
             PowerButton(PowerState.entries[step % 3], { step++ })
         }
+        Section("Tiles") {
+            Tile(Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    IconBadge(R.drawable.ph_shield_check, c.palette[0])
+                    StatusChip(true, "Guarded")
+                    StatusChip(false, "Paused")
+                }
+                ChoiceChips(listOf("Day", "Week", "Month"), 0, {})
+                SegmentedControl(listOf("Auto", "Light", "Dark"), 1, {})
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                StatSquare(R.drawable.ph_prohibit, c.palette[1], 1126, "Blocked", Modifier.weight(1f))
+                StatSquare(R.drawable.ph_globe_hemisphere_west, c.palette[3], 42, "Countries", Modifier.weight(1f))
+                StatSquare(R.drawable.ph_pulse, c.palette[4], 950, "Requests", Modifier.weight(1f))
+            }
+        }
         Section("Empty state") {
             EmptyState(R.drawable.ph_pulse_light, "Nothing blocked yet.", "Give it a few minutes.")
         }
@@ -95,7 +114,7 @@ fun ComponentGallery(modifier: Modifier = Modifier) {
 @Composable
 private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        Text(title.uppercase(), style = NetSentry.type.label, color = NetSentry.colors.muted)
+        SectionLabel(title)
         HorizontalDivider(color = NetSentry.colors.outline)
         content()
     }

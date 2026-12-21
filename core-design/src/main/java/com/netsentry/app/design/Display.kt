@@ -11,38 +11,52 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.sp
 
-/** Pixelify Sans (SIL OFL 1.1), bundled: the display face for screen titles and a few key words. */
-val Pixel = FontFamily(Font(R.font.pixelify_sans))
+/**
+ * The display face for screen titles and a few key words: Space Grotesk SemiBold (SIL OFL 1.1, bundled).
+ * Kept under the name `Pixel` so existing call sites compile unchanged.
+ */
+val Pixel = FontFamily(
+    Font(R.font.space_grotesk, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+)
 
 /**
- * Pastel left-to-right gradient for display text: sky blue, lilac, pink, peach. Deeper tones on the
- * light theme so the words keep their contrast on paper.
+ * "Signal" gradient for display text: teal into cyan into a cool indigo, the NetSentry spectrum.
+ * Deeper tones on the light theme so every stop keeps 4.5:1 on the light surfaces.
  */
 @Composable
 fun displayGradient(): Brush {
     val colors = if (NetSentry.colors.isDark) {
-        listOf(Color(0xFF9FD3F5), Color(0xFFC6B7E8), Color(0xFFF3A9C4), Color(0xFFF7A97E))
+        listOf(Color(0xFF3FE0C5), Color(0xFF5CC8F2), Color(0xFF9AA8FF))
     } else {
-        listOf(Color(0xFF2F78B7), Color(0xFF7A5BB8), Color(0xFFC94A7C), Color(0xFFC9632F))
+        listOf(Color(0xFF00695A), Color(0xFF0A6A93), Color(0xFF3F4FBF))
     }
-    return remember(colors) { Brush.horizontalGradient(colors) }
+    return remember(colors) { Brush.linearGradient(colors) }
 }
 
-/** A screen's title in the pixel display face with the pastel gradient. */
+/** A screen's title in the display face with the signal gradient. */
 @Composable
 fun ScreenTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
         modifier,
-        style = NetSentry.type.headline.copy(fontFamily = Pixel, fontSize = 32.sp, lineHeight = 38.sp, brush = displayGradient()),
+        style = NetSentry.type.headline.copy(
+            fontFamily = Pixel,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 30.sp,
+            lineHeight = 36.sp,
+            letterSpacing = (-0.6).sp,
+            brush = displayGradient(),
+        ),
     )
 }
 
 /**
- * Text where words wrapped in asterisks (*like this*) are set in the pixel face with the gradient, for
+ * Text where words wrapped in asterisks (*like this*) are set in the display face with the gradient, for
  * the one or two words in a sentence that carry it. The asterisks are removed.
  */
 @Composable
