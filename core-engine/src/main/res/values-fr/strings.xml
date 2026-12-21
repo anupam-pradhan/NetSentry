@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">État de la protection</string>
+    <string name="engine_notif_title">NetSentry est activé</string>
+    <string name="engine_notif_lockdown">Le verrouillage est activé</string>
+    <string name="engine_notif_text">Surveille les connexions de vos apps, sur ce téléphone uniquement.</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="one">%d connexion bloquée depuis le démarrage de NetSentry.</item>
+        <item quantity="many">%d connexions bloquées depuis le démarrage de NetSentry.</item>
+        <item quantity="other">%d connexions bloquées depuis le démarrage de NetSentry.</item>
+    </plurals>
+    <string name="engine_notif_stop">Arrêter</string>
+    <string name="engine_tile">Protection</string>
+    <string name="engine_tile_on">Activée</string>
+    <string name="engine_tile_off">Désactivée</string>
+    <string name="ch_new_apps">Nouvelles apps</string>
+    <string name="ch_alerts">Alertes de sécurité</string>
+    <string name="ch_digest">Bilan confidentialité hebdo</string>
+    <string name="ch_caps">Limites de données</string>
+    <string name="ch_focus">Mode concentration</string>
+    <string name="n_new_app_title">%1$s a été installée</string>
+    <string name="n_new_app_text">Elle peut utiliser Internet. Choisissez ce qu\'elle peut faire.</string>
+    <string name="n_new_app_blocked_text">Bloquée selon votre réglage par défaut pour les nouvelles apps.</string>
+    <string name="n_new_app_wifi_text">Wi-Fi uniquement, selon votre réglage pour les nouvelles apps.</string>
+    <string name="n_update_internet_title">%1$s peut désormais utiliser Internet</string>
+    <string name="n_update_internet_text">Sa dernière mise à jour a ajouté l\'accès à Internet.</string>
+    <string name="a_block">Bloquer</string>
+    <string name="a_allow">Autoriser</string>
+    <string name="a_wifi_only">Wi-Fi seul</string>
+    <string name="a_allow_30">Autoriser 30 min</string>
+    <string name="a_end_early">Arrêter</string>
+    <string name="a_turn_on">Activer</string>
+    <string name="n_malware_title">Site dangereux bloqué</string>
+    <string name="n_malware_text">%1$s a tenté de joindre %2$s, un site connu de malware ou d\'hameçonnage.</string>
+    <string name="n_stopped_title">La protection est désactivée</string>
+    <string name="n_stopped_text">NetSentry s\'est arrêté. Touchez pour le réactiver.</string>
+    <string name="n_tamper_title">La protection a été désactivée</string>
+    <string name="n_tamper_text">NetSentry a été arrêté alors que le verrouillage par PIN était actif.</string>
+    <string name="n_cap_warn_title">%1$s a utilisé 80 %% de sa limite de données</string>
+    <string name="n_cap_full_title">%1$s a atteint sa limite de données</string>
+    <string name="n_cap_text">%1$s utilisés en %2$s ce %3$s.</string>
+    <string name="n_cap_blocked">Bloquée jusqu\'à la réinitialisation de la limite.</string>
+    <string name="n_pack_warn_title">80 %% de votre forfait mobile utilisé</string>
+    <string name="n_pack_full_title">Forfait mobile épuisé</string>
+    <string name="n_pack_text">Il reste %1$s aujourd\'hui.</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">données mobiles</string>
+    <string name="period_day">jour</string>
+    <string name="period_month">mois</string>
+    <string name="n_digest_title">Votre semaine côté confidentialité</string>
+    <string name="n_digest_text">%1$d connexions bloquées. %2$d traqueurs de %3$d entreprises.</string>
+    <string name="n_focus_title">Mode concentration</string>
+    <plurals name="n_focus_text">
+        <item quantity="one">%d app est hors ligne jusqu\'à la fin du minuteur.</item>
+        <item quantity="many">%d apps sont hors ligne jusqu\'à la fin du minuteur.</item>
+        <item quantity="other">%d apps sont hors ligne jusqu\'à la fin du minuteur.</item>
+    </plurals>
+    <string name="n_first_minute_title">La première minute de %1$s</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="one">A contacté %d serveur.</item>
+        <item quantity="many">A contacté %d serveurs.</item>
+        <item quantity="other">A contacté %d serveurs.</item>
+    </plurals>
+    <string name="panic_tile">Tout bloquer</string>
+    <string name="ch_game">Mode jeu</string>
+    <string name="a_allow_hour">Autoriser 1 heure</string>
+    <string name="a_end">Terminer</string>
+    <string name="n_game_title">Le mode jeu est activé</string>
+    <plurals name="n_game_text">
+        <item quantity="one">Seuls votre jeu et le chat vocal peuvent se connecter. Téléchargements et mises à jour attendent.</item>
+        <item quantity="many">Seuls vos %d jeux et le chat vocal peuvent se connecter. Téléchargements et mises à jour attendent.</item>
+        <item quantity="other">Seuls vos %d jeux et le chat vocal peuvent se connecter. Téléchargements et mises à jour attendent.</item>
+    </plurals>
+</resources>

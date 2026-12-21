@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">Accueil</string>
+    <string name="tab_apps">Apps</string>
+    <string name="tab_map">Carte</string>
+    <string name="tab_log">Journal</string>
+    <string name="tab_settings">Réglages</string>
+    <string name="uid_unknown">Inconnu ou système</string>
+    <string name="uid_system">Système Android</string>
+    <string name="onb_local_title">Un pare-feu qui vit sur *votre téléphone*</string>
+    <string name="onb_local_body">NetSentry utilise l\'emplacement VPN d\'Android pour voir chaque connexion de vos apps. C\'est un VPN local : votre trafic ne passe jamais par un de nos serveurs, car nous n\'en avons pas.</string>
+    <string name="onb_private_title">*Rien* ne quitte votre téléphone</string>
+    <string name="onb_private_body">Pas de compte, pas de statistiques, pas de cloud. Votre trafic ne nous est jamais envoyé ni utilisé pour la pub. Seules les listes de blocage que vous choisissez sont téléchargées, et vous pouvez les désactiver.</string>
+    <string name="onb_tls_title">*Où*, jamais quoi</string>
+    <string name="onb_tls_body">NetSentry lit les destinations, comme graph.facebook.com. Il ne déchiffre jamais le HTTPS : vos messages et mots de passe restent scellés.</string>
+    <string name="onb_vpn_title">Autorisez le *VPN local*</string>
+    <string name="onb_vpn_body">Android le demande une seule fois. Une seule app VPN peut tourner à la fois, donc NetSentry ne peut pas fonctionner avec un autre VPN.</string>
+    <string name="onb_notif_title">Une notification *discrète*</string>
+    <string name="onb_notif_body">Android l\'exige tant que NetSentry tourne. Elle montre ce qui a été bloqué et a un bouton Arrêter.</string>
+    <string name="onb_battery_title">Gardez NetSentry *actif*</string>
+    <string name="onb_battery_body">Certains téléphones, dont %1$s, arrêtent les apps en arrière-plan pour économiser la batterie. Dans Infos sur l\'app, ouvrez Batterie et choisissez Non restreinte pour que la protection ne se coupe pas en douce.</string>
+    <string name="onb_next">Continuer</string>
+    <string name="onb_skip">Passer l\'intro</string>
+    <string name="onb_vpn_action">Autoriser le VPN</string>
+    <string name="onb_notif_action">Autoriser les notifications</string>
+    <string name="onb_battery_action">Ouvrir Infos sur l\'app</string>
+    <string name="onb_not_now">Pas maintenant</string>
+    <string name="onb_finish">Terminer</string>
+    <string name="onb_permission_step">Étape %1$d sur %2$d</string>
+    <string name="onb_progress">Page %1$d sur %2$d</string>
+    <string name="widget_label">Protection NetSentry</string>
+    <string name="widget_description">Protection activée ou non, et ce qui a été bloqué aujourd\'hui.</string>
+    <string name="widget_on">Protégé</string>
+    <string name="widget_off">Protection désactivée</string>
+    <string name="widget_turn_on">Activer</string>
+    <string name="widget_turn_off">Désactiver</string>
+    <string name="widget_blocked_label">Bloqués aujourd\'hui</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="one">%s bloqué aujourd\'hui</item>
+        <item quantity="many">%s bloqués aujourd\'hui</item>
+        <item quantity="other">%s bloqués aujourd\'hui</item>
+    </plurals>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_description">Protezione</string>
+    <string name="power_state_off">Disattivata</string>
+    <string name="power_state_connecting">Avvio</string>
+    <string name="power_state_on">Attiva</string>
+    <string name="state_retry">Riprova</string>
+    <string name="state_loading">Caricamento</string>
+    <string name="nav_back">Indietro</string>
+    <string name="kit_done">Fatto</string>
+    <string name="kit_save">Salva</string>
+    <string name="kit_cancel">Annulla</string>
+    <string name="kit_search_apps">Cerca app</string>
+    <string name="kit_no_apps">Nessuna app corrisponde.</string>
+    <string name="kit_every_day">Ogni giorno</string>
+    <string name="kit_from">Dalle %1$s</string>
+    <string name="kit_to">Alle %1$s</string>
+    <string name="kit_overnight">Prosegue di notte, fino al giorno dopo.</string>
+    <string name="kit_minutes">%1$d min</string>
+    <string name="kit_hours_minutes">%1$d h %2$d min</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_apps">App</string>
+    <string name="tab_map">Mappa</string>
+    <string name="tab_log">Registro</string>
+    <string name="tab_settings">Impostazioni</string>
+    <string name="uid_unknown">Sconosciuta o di sistema</string>
+    <string name="uid_system">Sistema Android</string>
+    <string name="onb_local_title">Un firewall che vive sul *tuo telefono*</string>
+    <string name="onb_local_body">NetSentry usa lo slot VPN di Android per vedere ogni connessione delle tue app. È una VPN locale: il tuo traffico non va mai su un nostro server, perché non ne abbiamo.</string>
+    <string name="onb_private_title">*Niente* esce dal tuo telefono</string>
+    <string name="onb_private_body">Nessun account, nessuna analisi, nessun cloud. Il tuo traffico non ci viene mai inviato né usato per la pubblicità. Si scaricano solo le blocklist che scegli tu, e puoi disattivarle.</string>
+    <string name="onb_tls_title">*Dove*, mai cosa</string>
+    <string name="onb_tls_body">NetSentry legge le destinazioni, come graph.facebook.com. Non decifra mai HTTPS, quindi messaggi e password restano protetti.</string>
+    <string name="onb_vpn_title">Consenti la *VPN locale*</string>
+    <string name="onb_vpn_body">Android lo chiede una volta sola. Può funzionare una sola app VPN alla volta, quindi NetSentry non può girare insieme a un\'altra VPN.</string>
+    <string name="onb_notif_title">Una notifica *discreta*</string>
+    <string name="onb_notif_body">Android la richiede mentre NetSentry è attivo. Mostra cosa è stato bloccato e ha un pulsante Ferma.</string>
+    <string name="onb_battery_title">Tieni NetSentry *attivo*</string>
+    <string name="onb_battery_body">Alcuni telefoni, tra cui %1$s, chiudono le app in background per risparmiare batteria. In Info app, apri Batteria e scegli Senza restrizioni, così la protezione non si spegne da sola.</string>
+    <string name="onb_next">Continua</string>
+    <string name="onb_skip">Salta intro</string>
+    <string name="onb_vpn_action">Consenti VPN</string>
+    <string name="onb_notif_action">Consenti notifiche</string>
+    <string name="onb_battery_action">Apri Info app</string>
+    <string name="onb_not_now">Non ora</string>
+    <string name="onb_finish">Fine</string>
+    <string name="onb_permission_step">Passo %1$d di %2$d</string>
+    <string name="onb_progress">Pagina %1$d di %2$d</string>
+    <string name="widget_label">Protezione NetSentry</string>
+    <string name="widget_description">Protezione attiva o no, e cosa è stato bloccato oggi.</string>
+    <string name="widget_on">Protetto</string>
+    <string name="widget_off">Protezione disattivata</string>
+    <string name="widget_turn_on">Attiva</string>
+    <string name="widget_turn_off">Disattiva</string>
+    <string name="widget_blocked_label">Bloccati oggi</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="one">%s bloccato oggi</item>
+        <item quantity="many">%s bloccati oggi</item>
+        <item quantity="other">%s bloccati oggi</item>
+    </plurals>
+</resources>

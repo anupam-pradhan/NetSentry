@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">Live-Protokoll</string>
+    <string name="log_live">Live · %1$d Ereignisse · %2$d blockiert</string>
+    <string name="log_paused">Pausiert · %1$d Ereignisse · %2$d blockiert</string>
+    <string name="log_filter_all">Alle</string>
+    <string name="log_filter_blocked">Blockiert</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">Verbindungen</string>
+    <string name="log_blocked">Blockiert</string>
+    <string name="log_empty_title">Noch alles ruhig</string>
+    <string name="log_empty_body">Schalte NetSentry ein und jede Verbindung erscheint hier in Echtzeit.</string>
+    <string name="log_filtered_title">Noch nichts da</string>
+    <string name="log_filtered_body">Keine aktuellen Ereignisse passen zu diesem Filter.</string>
+    <string name="rule_default">Standard</string>
+    <string name="rule_allow_here">Für diese App erlauben</string>
+    <string name="rule_block_here">Für diese App blockieren</string>
+    <string name="rule_allow_everywhere">Überall erlauben</string>
+    <string name="rule_block_everywhere">Überall blockieren</string>
+    <string name="log_export">Verlauf als CSV exportieren</string>
+    <string name="log_export_share">Kopie teilen</string>
+    <string name="log_export_save">Auf dem Gerät speichern</string>
+    <string name="log_export_busy">Datei wird vorbereitet</string>
+    <string name="log_export_failed">Datei konnte nicht gespeichert werden</string>
+    <plurals name="log_exported">
+        <item quantity="one">%1$d Zeile gespeichert</item>
+        <item quantity="other">%1$d Zeilen gespeichert</item>
+    </plurals>
+</resources>

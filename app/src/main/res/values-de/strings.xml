@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetSentry</string>
+    <string name="tab_home">Start</string>
+    <string name="tab_apps">Apps</string>
+    <string name="tab_map">Karte</string>
+    <string name="tab_log">Protokoll</string>
+    <string name="tab_settings">Einstellungen</string>
+    <string name="uid_unknown">Unbekannt oder System</string>
+    <string name="uid_system">Android-System</string>
+    <string name="onb_local_title">Eine Firewall direkt auf *deinem Handy*</string>
+    <string name="onb_local_body">NetSentry nutzt den VPN-Platz von Android, um jede Verbindung deiner Apps zu sehen. Es ist ein lokales VPN: Dein Traffic geht nie an einen Server von uns, denn es gibt keinen.</string>
+    <string name="onb_private_title">*Nichts* verlässt dein Handy</string>
+    <string name="onb_private_body">Kein Konto, keine Analysen, keine Cloud. Dein Traffic wird nie an uns gesendet oder für Werbung genutzt. Heruntergeladen werden nur Blocklisten, die du auswählst, und die kannst du abschalten.</string>
+    <string name="onb_tls_title">*Wohin*, nie was</string>
+    <string name="onb_tls_body">NetSentry liest Ziele wie graph.facebook.com. HTTPS wird nie entschlüsselt, deine Nachrichten und Passwörter bleiben also versiegelt.</string>
+    <string name="onb_vpn_title">Erlaube das *lokale VPN*</string>
+    <string name="onb_vpn_body">Android fragt einmal. Es kann immer nur eine VPN-App laufen, daher funktioniert NetSentry nicht neben einem anderen VPN.</string>
+    <string name="onb_notif_title">Eine *dezente* Benachrichtigung</string>
+    <string name="onb_notif_body">Android verlangt sie, solange NetSentry läuft. Sie zeigt, was blockiert wurde, und hat einen Stopp-Button.</string>
+    <string name="onb_battery_title">Lass NetSentry *laufen*</string>
+    <string name="onb_battery_body">Manche Handys, auch %1$s, beenden Apps im Hintergrund, um Akku zu sparen. Öffne in den App-Infos den Punkt Akku und wähle Nicht eingeschränkt, damit der Schutz nicht still abschaltet.</string>
+    <string name="onb_next">Weiter</string>
+    <string name="onb_skip">Intro überspringen</string>
+    <string name="onb_vpn_action">VPN erlauben</string>
+    <string name="onb_notif_action">Benachrichtigungen erlauben</string>
+    <string name="onb_battery_action">App-Infos öffnen</string>
+    <string name="onb_not_now">Nicht jetzt</string>
+    <string name="onb_finish">Fertig</string>
+    <string name="onb_permission_step">Schritt %1$d von %2$d</string>
+    <string name="onb_progress">Seite %1$d von %2$d</string>
+    <string name="widget_label">NetSentry-Schutz</string>
+    <string name="widget_description">Schutz an oder aus und was heute blockiert wurde.</string>
+    <string name="widget_on">Geschützt</string>
+    <string name="widget_off">Schutz aus</string>
+    <string name="widget_turn_on">Einschalten</string>
+    <string name="widget_turn_off">Ausschalten</string>
+    <string name="widget_blocked_label">Heute blockiert</string>
+    <plurals name="widget_blocked_today">
+        <item quantity="one">%s heute blockiert</item>
+        <item quantity="other">%s heute blockiert</item>
+    </plurals>
+</resources>

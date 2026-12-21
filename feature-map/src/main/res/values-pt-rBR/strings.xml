@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">Para onde foi</string>
+    <string name="map_empty">Ligue o NetSentry e os arcos aparecem conforme seus apps se conectam.</string>
+    <string name="map_hint">Arraste para girar. Toque em um ponto ou país para ver todo o tráfego.</string>
+    <plurals name="map_globe_description">
+        <item quantity="one">Globo com conexões para %d país. A lista abaixo tem os mesmos detalhes.</item>
+        <item quantity="many">Globo com conexões para %d países. A lista abaixo tem os mesmos detalhes.</item>
+        <item quantity="other">Globo com conexões para %d países. A lista abaixo tem os mesmos detalhes.</item>
+    </plurals>
+    <string name="map_all_apps">Todos os apps</string>
+    <string name="map_search_apps">Pesquisar apps</string>
+    <string name="map_done">Concluído</string>
+    <plurals name="map_n_apps">
+        <item quantity="one">%d app</item>
+        <item quantity="many">%d apps</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="one">Mostrar %d app</item>
+        <item quantity="many">Mostrar %d apps</item>
+        <item quantity="other">Mostrar %d apps</item>
+    </plurals>
+    <string name="map_edge">Borda em %1$s</string>
+    <string name="map_edge_explain">Servido por um servidor próximo, não pelo país de origem da empresa.</string>
+    <string name="map_see_all">Ver tudo</string>
+    <string name="map_countries">Países</string>
+    <string name="map_back">Voltar ao globo</string>
+    <string name="map_apps">Apps que foram para cá</string>
+    <plurals name="map_all_traffic">
+        <item quantity="one">Todo o tráfego · %d conexão</item>
+        <item quantity="many">Todo o tráfego · %d conexões</item>
+        <item quantity="other">Todo o tráfego · %d conexões</item>
+    </plurals>
+    <string name="map_sq_connections">Conexões</string>
+    <string name="map_sq_apps">Apps</string>
+    <string name="map_sq_domains">Domínios</string>
+    <string name="map_sq_blocked">Bloqueados</string>
+    <plurals name="map_connections">
+        <item quantity="one">%d conexão</item>
+        <item quantity="many">%d conexões</item>
+        <item quantity="other">%d conexões</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="one">%d bloqueada</item>
+        <item quantity="many">%d bloqueadas</item>
+        <item quantity="other">%d bloqueadas</item>
+    </plurals>
+    <string name="map_scope_session">Esta sessão</string>
+    <string name="map_scope_today">Hoje</string>
+    <string name="map_scope_week">7 dias</string>
+    <string name="map_scope_month">30 dias</string>
+    <string name="map_blocked_only">Bloqueados</string>
+    <string name="map_trackers_only">Rastreadores</string>
+    <string name="map_block_country">Bloquear %1$s</string>
+    <string name="map_block_country_body">Nenhum app poderá se conectar a servidores deste país. Só novas conexões.</string>
+</resources>

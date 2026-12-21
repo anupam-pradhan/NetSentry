@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title_sans">Wohin es ging</string>
+    <string name="map_empty">Schalte NetSentry ein und Bögen erscheinen, sobald deine Apps sich verbinden.</string>
+    <string name="map_hint">Ziehen zum Drehen. Tippe auf einen Punkt oder ein Land für den gesamten Traffic.</string>
+    <plurals name="map_globe_description">
+        <item quantity="one">Globus mit Verbindungen in %d Land. Die Liste unten zeigt dieselben Details.</item>
+        <item quantity="other">Globus mit Verbindungen in %d Länder. Die Liste unten zeigt dieselben Details.</item>
+    </plurals>
+    <string name="map_all_apps">Alle Apps</string>
+    <string name="map_search_apps">Apps suchen</string>
+    <string name="map_done">Fertig</string>
+    <plurals name="map_n_apps">
+        <item quantity="one">%d App</item>
+        <item quantity="other">%d Apps</item>
+    </plurals>
+    <plurals name="map_show_n">
+        <item quantity="one">%d App anzeigen</item>
+        <item quantity="other">%d Apps anzeigen</item>
+    </plurals>
+    <string name="map_edge">Edge-Server %1$s</string>
+    <string name="map_edge_explain">Von einem nahen Server ausgeliefert, nicht aus dem Heimatland der Firma.</string>
+    <string name="map_see_all">Alle ansehen</string>
+    <string name="map_countries">Länder</string>
+    <string name="map_back">Zurück zum Globus</string>
+    <string name="map_apps">Apps mit Ziel hier</string>
+    <plurals name="map_all_traffic">
+        <item quantity="one">Gesamter Traffic · %d Verbindung</item>
+        <item quantity="other">Gesamter Traffic · %d Verbindungen</item>
+    </plurals>
+    <string name="map_sq_connections">Verbind.</string>
+    <string name="map_sq_apps">Apps</string>
+    <string name="map_sq_domains">Domains</string>
+    <string name="map_sq_blocked">Blockiert</string>
+    <plurals name="map_connections">
+        <item quantity="one">%d Verbindung</item>
+        <item quantity="other">%d Verbindungen</item>
+    </plurals>
+    <plurals name="map_blocked">
+        <item quantity="one">%d blockiert</item>
+        <item quantity="other">%d blockiert</item>
+    </plurals>
+    <string name="map_scope_session">Diese Sitzung</string>
+    <string name="map_scope_today">Heute</string>
+    <string name="map_scope_week">7 Tage</string>
+    <string name="map_scope_month">30 Tage</string>
+    <string name="map_blocked_only">Blockiert</string>
+    <string name="map_trackers_only">Tracker</string>
+    <string name="map_block_country">%1$s blockieren</string>
+    <string name="map_block_country_body">Keine App darf sich mit Servern in diesem Land verbinden. Gilt nur für neue Verbindungen.</string>
+</resources>

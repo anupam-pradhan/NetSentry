@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">Schutzstatus</string>
+    <string name="engine_notif_title">NetSentry ist an</string>
+    <string name="engine_notif_lockdown">Sperrmodus ist an</string>
+    <string name="engine_notif_text">Überwacht die Verbindungen deiner Apps, nur auf diesem Handy.</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="one">%d Verbindung blockiert, seit NetSentry läuft.</item>
+        <item quantity="other">%d Verbindungen blockiert, seit NetSentry läuft.</item>
+    </plurals>
+    <string name="engine_notif_stop">Stopp</string>
+    <string name="engine_tile">Schutz</string>
+    <string name="engine_tile_on">An</string>
+    <string name="engine_tile_off">Aus</string>
+    <string name="ch_new_apps">Neue Apps</string>
+    <string name="ch_alerts">Sicherheitswarnungen</string>
+    <string name="ch_digest">Wöchentlicher Datenschutzbericht</string>
+    <string name="ch_caps">Datenlimits</string>
+    <string name="ch_focus">Fokusmodus</string>
+    <string name="n_new_app_title">%1$s wurde installiert</string>
+    <string name="n_new_app_text">Die App kann aufs Internet zugreifen. Lege fest, was sie darf.</string>
+    <string name="n_new_app_blocked_text">Blockiert durch deine Vorgabe für neue Apps.</string>
+    <string name="n_new_app_wifi_text">Nur Wi-Fi laut deiner Vorgabe für neue Apps.</string>
+    <string name="n_update_internet_title">%1$s kann jetzt aufs Internet zugreifen</string>
+    <string name="n_update_internet_text">Das letzte Update hat Internetzugriff hinzugefügt.</string>
+    <string name="a_block">Blockieren</string>
+    <string name="a_allow">Erlauben</string>
+    <string name="a_wifi_only">Nur Wi-Fi</string>
+    <string name="a_allow_30">30 Min. erlauben</string>
+    <string name="a_end_early">Jetzt beenden</string>
+    <string name="a_turn_on">Einschalten</string>
+    <string name="n_malware_title">Gefährliche Seite blockiert</string>
+    <string name="n_malware_text">%1$s wollte %2$s erreichen, eine bekannte Malware- oder Phishing-Seite.</string>
+    <string name="n_stopped_title">Schutz ist aus</string>
+    <string name="n_stopped_text">NetSentry wurde beendet. Tippe, um es wieder einzuschalten.</string>
+    <string name="n_tamper_title">Schutz wurde ausgeschaltet</string>
+    <string name="n_tamper_text">NetSentry wurde beendet, während deine PIN-Sperre aktiv war.</string>
+    <string name="n_cap_warn_title">%1$s hat 80 %% des Datenlimits verbraucht</string>
+    <string name="n_cap_full_title">%1$s hat das Datenlimit erreicht</string>
+    <string name="n_cap_text">Diesen %3$s %1$s über %2$s verbraucht.</string>
+    <string name="n_cap_blocked">Blockiert, bis das Limit zurückgesetzt wird.</string>
+    <string name="n_pack_warn_title">80 %% deines Mobilpakets verbraucht</string>
+    <string name="n_pack_full_title">Mobilpaket aufgebraucht</string>
+    <string name="n_pack_text">Heute noch %1$s übrig.</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">mobile Daten</string>
+    <string name="period_day">Tag</string>
+    <string name="period_month">Monat</string>
+    <string name="n_digest_title">Deine Datenschutz-Woche</string>
+    <string name="n_digest_text">%1$d Verbindungen blockiert. %2$d Tracker von %3$d Firmen.</string>
+    <string name="n_focus_title">Fokusmodus</string>
+    <plurals name="n_focus_text">
+        <item quantity="one">%d App ist offline, bis der Timer abläuft.</item>
+        <item quantity="other">%d Apps sind offline, bis der Timer abläuft.</item>
+    </plurals>
+    <string name="n_first_minute_title">Die erste Minute von %1$s</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="one">Hat %d Server kontaktiert.</item>
+        <item quantity="other">Hat %d Server kontaktiert.</item>
+    </plurals>
+    <string name="panic_tile">Alles blockieren</string>
+    <string name="ch_game">Spielmodus</string>
+    <string name="a_allow_hour">1 Stunde erlauben</string>
+    <string name="a_end">Beenden</string>
+    <string name="n_game_title">Spielmodus ist an</string>
+    <plurals name="n_game_text">
+        <item quantity="one">Nur dein Spiel und der Sprachchat dürfen online. Downloads und Updates warten.</item>
+        <item quantity="other">Nur deine %d Spiele und der Sprachchat dürfen online. Downloads und Updates warten.</item>
+    </plurals>
+</resources>

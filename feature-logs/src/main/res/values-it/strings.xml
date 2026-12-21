@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="log_title">Registro live</string>
+    <string name="log_live">Live · %1$d eventi · %2$d bloccati</string>
+    <string name="log_paused">In pausa · %1$d eventi · %2$d bloccati</string>
+    <string name="log_filter_all">Tutti</string>
+    <string name="log_filter_blocked">Bloccati</string>
+    <string name="log_filter_dns">DNS</string>
+    <string name="log_filter_connections">Connessioni</string>
+    <string name="log_blocked">Bloccato</string>
+    <string name="log_empty_title">Tutto tranquillo</string>
+    <string name="log_empty_body">Attiva NetSentry e ogni connessione comparirà qui in tempo reale.</string>
+    <string name="log_filtered_title">Ancora niente qui</string>
+    <string name="log_filtered_body">Nessun evento recente corrisponde a questo filtro.</string>
+    <string name="rule_default">Predefinito</string>
+    <string name="rule_allow_here">Consenti per questa app</string>
+    <string name="rule_block_here">Blocca per questa app</string>
+    <string name="rule_allow_everywhere">Consenti ovunque</string>
+    <string name="rule_block_everywhere">Blocca ovunque</string>
+    <string name="log_export">Esporta cronologia in CSV</string>
+    <string name="log_export_share">Condividi una copia</string>
+    <string name="log_export_save">Salva sul dispositivo</string>
+    <string name="log_export_busy">Preparazione del file</string>
+    <string name="log_export_failed">Impossibile salvare il file</string>
+    <plurals name="log_exported">
+        <item quantity="one">%1$d riga salvata</item>
+        <item quantity="many">%1$d righe salvate</item>
+        <item quantity="other">%1$d righe salvate</item>
+    </plurals>
+</resources>

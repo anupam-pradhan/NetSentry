@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="engine_session">NetSentry</string>
+    <string name="engine_channel">Stato della protezione</string>
+    <string name="engine_notif_title">NetSentry è attivo</string>
+    <string name="engine_notif_lockdown">Il blocco totale è attivo</string>
+    <string name="engine_notif_text">Controllo le connessioni delle tue app, solo su questo telefono.</string>
+    <plurals name="engine_notif_blocked">
+        <item quantity="one">%d connessione bloccata da quando NetSentry è partito.</item>
+        <item quantity="many">%d connessioni bloccate da quando NetSentry è partito.</item>
+        <item quantity="other">%d connessioni bloccate da quando NetSentry è partito.</item>
+    </plurals>
+    <string name="engine_notif_stop">Ferma</string>
+    <string name="engine_tile">Protezione</string>
+    <string name="engine_tile_on">Attiva</string>
+    <string name="engine_tile_off">Disattiva</string>
+    <string name="ch_new_apps">Nuove app</string>
+    <string name="ch_alerts">Avvisi di sicurezza</string>
+    <string name="ch_digest">Riepilogo privacy settimanale</string>
+    <string name="ch_caps">Limiti dati</string>
+    <string name="ch_focus">Modalità concentrazione</string>
+    <string name="n_new_app_title">%1$s è stata installata</string>
+    <string name="n_new_app_text">Può usare internet. Scegli cosa può fare.</string>
+    <string name="n_new_app_blocked_text">Bloccata dalla tua impostazione per le nuove app.</string>
+    <string name="n_new_app_wifi_text">Solo Wi-Fi, secondo la tua impostazione per le nuove app.</string>
+    <string name="n_update_internet_title">%1$s ora può usare internet</string>
+    <string name="n_update_internet_text">L\'ultimo aggiornamento ha aggiunto l\'accesso a internet.</string>
+    <string name="a_block">Blocca</string>
+    <string name="a_allow">Consenti</string>
+    <string name="a_wifi_only">Solo Wi-Fi</string>
+    <string name="a_allow_30">Consenti 30 min</string>
+    <string name="a_end_early">Termina ora</string>
+    <string name="a_turn_on">Attiva</string>
+    <string name="n_malware_title">Sito pericoloso bloccato</string>
+    <string name="n_malware_text">%1$s ha provato a raggiungere %2$s, un noto sito di malware o phishing.</string>
+    <string name="n_stopped_title">La protezione è disattivata</string>
+    <string name="n_stopped_text">NetSentry si è fermato. Tocca per riattivarlo.</string>
+    <string name="n_tamper_title">La protezione è stata disattivata</string>
+    <string name="n_tamper_text">NetSentry è stato fermato mentre il blocco PIN era attivo.</string>
+    <string name="n_cap_warn_title">%1$s ha usato l\'80%% del limite dati</string>
+    <string name="n_cap_full_title">%1$s ha raggiunto il limite dati</string>
+    <string name="n_cap_text">%1$s usati su %2$s in questo %3$s.</string>
+    <string name="n_cap_blocked">Bloccata finché il limite non si azzera.</string>
+    <string name="n_pack_warn_title">Hai usato l\'80%% del pacchetto mobile</string>
+    <string name="n_pack_full_title">Pacchetto mobile esaurito</string>
+    <string name="n_pack_text">Restano %1$s oggi.</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_mobile">dati mobili</string>
+    <string name="period_day">giorno</string>
+    <string name="period_month">mese</string>
+    <string name="n_digest_title">La tua settimana di privacy</string>
+    <string name="n_digest_text">%1$d connessioni bloccate. %2$d tracker da %3$d aziende.</string>
+    <string name="n_focus_title">Modalità concentrazione</string>
+    <plurals name="n_focus_text">
+        <item quantity="one">%d app è offline fino alla fine del timer.</item>
+        <item quantity="many">%d app sono offline fino alla fine del timer.</item>
+        <item quantity="other">%d app sono offline fino alla fine del timer.</item>
+    </plurals>
+    <string name="n_first_minute_title">Il primo minuto di %1$s</string>
+    <plurals name="n_first_minute_text">
+        <item quantity="one">Ha contattato %d server.</item>
+        <item quantity="many">Ha contattato %d server.</item>
+        <item quantity="other">Ha contattato %d server.</item>
+    </plurals>
+    <string name="panic_tile">Blocca tutto</string>
+    <string name="ch_game">Modalità gioco</string>
+    <string name="a_allow_hour">Consenti 1 ora</string>
+    <string name="a_end">Termina</string>
+    <string name="n_game_title">La modalità gioco è attiva</string>
+    <plurals name="n_game_text">
+        <item quantity="one">Solo il tuo gioco e la chat vocale vanno online. Download e aggiornamenti aspettano.</item>
+        <item quantity="many">Solo i tuoi %d giochi e la chat vocale vanno online. Download e aggiornamenti aspettano.</item>
+        <item quantity="other">Solo i tuoi %d giochi e la chat vocale vanno online. Download e aggiornamenti aspettano.</item>
+    </plurals>
+</resources>
