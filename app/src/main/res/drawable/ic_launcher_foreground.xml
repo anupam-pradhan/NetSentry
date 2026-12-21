@@ -1,18 +1,8 @@
-<!-- NetSentry mark: teal hexagon with a navy signal beacon. 108dp canvas, art inside the 66dp safe zone. -->
+<!-- NetSentry mark: a watchful eye (white sclera, plum iris, orange pupil). 108dp canvas, art inside the 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#3FE0C5"
-        android:pathData="M54,29 L75.65,41.5 L75.65,66.5 L54,79 L32.35,66.5 L32.35,41.5 Z" />
-    <path
-        android:fillColor="#0B0F14"
-        android:pathData="M54,57 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
-    <path
-        android:strokeColor="#0B0F14"
-        android:strokeWidth="4"
-        android:strokeLineCap="round"
-        android:pathData="M46.2,49.2 A11,11 0 0,1 61.8,49.2 M41.2,44.2 A18,18 0 0,1 66.8,44.2" />
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M30,54 C40,37 68,37 78,54 C68,71 40,71 30,54 Z" />
+    <path android:fillColor="#2A0F2E" android:pathData="M54,54 m-10.5,0 a10.5,10.5 0 1,0 21,0 a10.5,10.5 0 1,0 -21,0" />
+    <path android:fillColor="#FF8A3D" android:pathData="M54,54 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M57.5,50.5 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" />
 </vector>

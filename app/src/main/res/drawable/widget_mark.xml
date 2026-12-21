@@ -1,21 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- NetSentry hex mark cropped to its art (same paths as the launcher foreground). -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="28dp"
-    android:height="28dp"
-    android:viewportWidth="52"
-    android:viewportHeight="52">
+<!-- NetSentry eye mark on its sunset tile, cropped for the widget. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="28dp" android:height="28dp" android:viewportWidth="52" android:viewportHeight="52">
+    <path android:pathData="M12,0 H40 A12,12 0 0,1 52,12 V40 A12,12 0 0,1 40,52 H12 A12,12 0 0,1 0,40 V12 A12,12 0 0,1 12,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="52" android:endY="52"
+                android:startColor="#FF8A3D" android:endColor="#F0386B" />
+        </aapt:attr>
+    </path>
     <group android:translateX="-28" android:translateY="-28">
-        <path
-            android:fillColor="#3FE0C5"
-            android:pathData="M54,29 L75.65,41.5 L75.65,66.5 L54,79 L32.35,66.5 L32.35,41.5 Z" />
-        <path
-            android:fillColor="#0B0F14"
-            android:pathData="M54,57 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
-        <path
-            android:strokeColor="#0B0F14"
-            android:strokeWidth="4"
-            android:strokeLineCap="round"
-            android:pathData="M46.2,49.2 A11,11 0 0,1 61.8,49.2 M41.2,44.2 A18,18 0 0,1 66.8,44.2" />
+        <path android:fillColor="#FFFFFF" android:pathData="M30,54 C40,37 68,37 78,54 C68,71 40,71 30,54 Z" />
+        <path android:fillColor="#2A0F2E" android:pathData="M54,54 m-10.5,0 a10.5,10.5 0 1,0 21,0 a10.5,10.5 0 1,0 -21,0" />
+        <path android:fillColor="#FF8A3D" android:pathData="M54,54 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
     </group>
 </vector>
