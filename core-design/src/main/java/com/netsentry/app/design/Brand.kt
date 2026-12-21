@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
@@ -15,11 +14,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.clearAndSetSemantics
 
 /**
- * The NetSentry mark (teal hexagon, navy beacon with two signal arcs), the same geometry as the
- * launcher icon, drawn live so it can animate:
- * [outline] 0..1 traces the hexagon's edge, [fill] 0..1 floods it, [arcs] 0..1 is one signal pulse
- * (arcs brighten and the outer arc swells, then settle). Every parameter is a lambda read in the
- * draw phase, so animating it never recomposes. Decorative.
+ * The NetSentry mark (the "sunset eye": white eye, plum iris, orange pupil), the same geometry as
+ * the launcher icon, drawn live so it can animate:
+ * [outline] 0..1 traces the eye's edge, [fill] 0..1 fills it, [arcs] 0..1 is one soft pupil pulse
+ * (the pupil swells, then settles). Every parameter is a lambda read in the draw phase, so animating
+ * it never recomposes; callers keep reduce-motion by passing fixed values. Decorative.
+ * [hexColor] / [inkColor] keep their names for API compatibility: eye white and iris colour.
  */
 @Composable
 fun HexMark(
@@ -27,10 +27,10 @@ fun HexMark(
     outline: () -> Float = { 1f },
     fill: () -> Float = { 1f },
     arcs: () -> Float = { 0f },
-    hexColor: Color = BrandTeal,
-    inkColor: Color = BrandInk,
+    hexColor: Color = EyeWhite,
+    inkColor: Color = EyeIris,
 ) {
-    val hex = remember { Path() }
+    val eye = remember { Path() }
     val traced = remember { Path() }
     val measure = remember { PathMeasure() }
     Canvas(modifier.clearAndSetSemantics {}) {
@@ -38,38 +38,34 @@ fun HexMark(
         val ox = (size.width - MARK_SPAN * u) / 2 - MARK_MIN * u
         val oy = (size.height - MARK_SPAN * u) / 2 - MARK_MIN * u
         fun pt(x: Float, y: Float) = Offset(ox + x * u, oy + y * u)
-        hex.reset()
-        HEX.forEachIndexed { i, (x, y) -> pt(x, y).let { if (i == 0) hex.moveTo(it.x, it.y) else hex.lineTo(it.x, it.y) } }
-        hex.close()
+        eye.reset()
+        pt(EYE_LEFT, EYE_Y).let { eye.moveTo(it.x, it.y) }
+        listOf(EYE_TOP, EYE_BOTTOM).forEachIndexed { i, cy ->
+            val (fromX, toX) = if (i == 0) EYE_LEFT to EYE_RIGHT else EYE_RIGHT to EYE_LEFT
+            val a = pt(fromX + (toX - fromX) * CTRL_IN, cy)
+            val b = pt(toX - (toX - fromX) * CTRL_IN, cy)
+            val e = pt(toX, EYE_Y)
+            eye.cubicTo(a.x, a.y, b.x, b.y, e.x, e.y)
+        }
+        eye.close()
 
         val f = fill().coerceIn(0f, 1f)
-        if (f > 0f) drawPath(hex, hexColor.copy(alpha = f))
+        if (f > 0f) drawPath(eye, hexColor.copy(alpha = f))
         val o = outline().coerceIn(0f, 1f)
         if (o in 0.001f..0.999f || (o >= 0.999f && f < 1f)) {
-            measure.setPath(hex, true)
+            measure.setPath(eye, true)
             traced.reset()
             measure.getSegment(0f, measure.length * o, traced, true)
             drawPath(traced, hexColor, style = Stroke(2.5f * u, cap = StrokeCap.Round, join = StrokeJoin.Round))
         }
         if (f <= 0f) return@Canvas
-        // Beacon and arcs, in ink on the filled hexagon.
-        val ink = inkColor.copy(alpha = f)
-        val c = pt(BEACON_X, BEACON_Y)
-        drawCircle(ink, 4f * u, c)
+        // Iris, pupil and highlight on the filled eye.
+        val c = pt(EYE_CX, EYE_Y)
+        drawCircle(inkColor.copy(alpha = f), IRIS_R * u, c)
         val pulse = arcs().coerceIn(0f, 1f)
-        val swell = 1f + 0.12f * kotlin.math.sin(pulse * Math.PI).toFloat()
-        ARC_RADII.forEachIndexed { i, r ->
-            val rr = r * u * (if (i == 1) swell else 1f)
-            drawArc(
-                ink,
-                startAngle = ARC_START,
-                sweepAngle = ARC_SWEEP,
-                useCenter = false,
-                topLeft = Offset(c.x - rr, c.y - rr),
-                size = Size(rr * 2, rr * 2),
-                style = Stroke(4f * u, cap = StrokeCap.Round),
-            )
-        }
+        val swell = 1f + 0.22f * kotlin.math.sin(pulse * Math.PI).toFloat()
+        drawCircle(EyePupil.copy(alpha = f), PUPIL_R * u * swell, c)
+        drawCircle(EyeWhite.copy(alpha = f), GLINT_R * u, pt(GLINT_X, GLINT_Y))
     }
 }
 
@@ -77,12 +73,22 @@ fun HexMark(
 val BrandTeal = Color(0xFF3FE0C5)
 val BrandInk = Color(0xFF0B0F14)
 
-// Geometry from res/drawable/ic_launcher_foreground.xml (108-unit canvas).
-private val HEX = listOf(54f to 29f, 75.65f to 41.5f, 75.65f to 66.5f, 54f to 79f, 32.35f to 66.5f, 32.35f to 41.5f)
-private const val MARK_MIN = 29f
-private const val MARK_SPAN = 50f
-private const val BEACON_X = 54f
-private const val BEACON_Y = 57f
-private val ARC_RADII = listOf(11f, 18f)
-private const val ARC_START = 225f
-private const val ARC_SWEEP = 90f
+// Geometry from res/drawable/ic_launcher_foreground.xml (108-unit canvas):
+// eye M30,54 C40,37 68,37 78,54 C68,71 40,71 30,54 Z, iris r10.5, pupil r4.5, highlight r1.9 at (57.5,50.5).
+private val EyeWhite = Color(0xFFFFFFFF)
+private val EyeIris = Color(0xFF2A0F2E)
+private val EyePupil = Color(0xFFFF8A3D)
+private const val EYE_LEFT = 30f
+private const val EYE_RIGHT = 78f
+private const val EYE_CX = 54f
+private const val EYE_Y = 54f
+private const val EYE_TOP = 37f
+private const val EYE_BOTTOM = 71f
+private const val CTRL_IN = 10f / 48f // control points sit 10 units in from each corner
+private const val IRIS_R = 10.5f
+private const val PUPIL_R = 4.5f
+private const val GLINT_R = 1.9f
+private const val GLINT_X = 57.5f
+private const val GLINT_Y = 50.5f
+private const val MARK_MIN = 30f
+private const val MARK_SPAN = 48f
